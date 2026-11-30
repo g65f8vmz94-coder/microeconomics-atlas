@@ -1,0 +1,50 @@
+name: Publish the course library mirror
+on:
+  push:
+    branches: [course-library]
+    paths:
+      - 'courses/**'
+      - 'tools/pages/**'
+      - 'tools/build-pages.py'
+      - 'tools/check-pages.py'
+      - 'catalog.json'
+      - 'materials.json'
+      - 'MATERIALS.md'
+      - '.github/workflows/publish-course-mirror.yml'
+concurrency:
+  group: course-library-mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: source
+          persist-credentials: false
+      - name: Build the six courses and validate the project mount
+        working-directory: source
+        run: |
+          python3 tools/build-pages.py --output _site
+          python3 tools/check-pages.py _site
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: gh-pages
+          path: mirror
+      - name: Update the static mirror
+        run: |
+          rsync -rt --checksum source/_site/ mirror/
+          cd mirror
+          git add --all
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publish course library from ${GITHUB_SHA}"
+            git push origin HEAD:gh-pages
+          fi
+      - name: Request branch-based GitHub Pages publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
