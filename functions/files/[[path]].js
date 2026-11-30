@@ -1,4 +1,4 @@
-import catalog from '../../catalog.json' with { type: 'json' };
+import catalog from '../../catalog.json';
 
 const release = 'https://github.com/g65f8vmz94-coder/microeconomics-atlas/releases/download/course-library-2026-11-30/';
 const files = new Map(catalog.items.map(item => [item.sha256 + '/' + item.name, item]));
