@@ -118,7 +118,7 @@ async function load() {
   retry.hidden = true;
   status.textContent = '正在读取讲稿记录…';
   try {
-    const response = await fetch('/course-reviews.json');
+    const response = await fetch('./course-reviews.json');
     if (!response.ok) throw Error('manifest');
     const data = await response.json();
     container.replaceChildren();

@@ -13,13 +13,13 @@ export function materialsURL(filters, originId) {
   copyFilters(filters, params);
   const query = params.size ? '?' + params : '';
   const anchor = originId ? '#material-' + encodeURIComponent(originId) : '';
-  return '/materials.html' + query + anchor;
+  return './materials.html' + query + anchor;
 }
 
 export function readerURL(id, filters, originId) {
   const params = new URLSearchParams({id, from:originId});
   copyFilters(filters, params);
-  return '/reader.html?' + params;
+  return './reader.html?' + params;
 }
 
 export function returnContext(params, item) {

@@ -1,0 +1,58 @@
+.course-actions {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(.65rem, 2vw, 1rem);
+}
+.course-actions .materials-link { position: static }
+.pages-backup {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--forest);
+  font-size: .92rem;
+  text-underline-offset: .22em;
+  text-decoration-color: #92a796;
+}
+.pages-reader {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.reader-bar {
+  padding: 0 max(.75rem, env(safe-area-inset-right)) 0 max(.75rem, env(safe-area-inset-left));
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.reader-bar nav, .reader-options {
+  display: flex;
+  align-items: center;
+  gap: clamp(.45rem, 2.5vw, 1.3rem);
+}
+.reader-bar nav {
+  max-width: 1200px;
+  margin-inline: auto;
+  justify-content: space-between;
+}
+.reader-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .91rem;
+  color: var(--forest);
+}
+.reader-body { position: relative; min-height: 0 }
+.reader-body iframe { display: block; width: 100%; height: 100%; border: 0 }
+.reader-body > p, .reader-body noscript { margin: 1rem }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

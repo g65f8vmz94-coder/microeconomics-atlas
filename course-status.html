@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>讲稿与审核 · 课程书房</title>
+  <link rel="icon" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./assets/library.css">
+  <link rel="stylesheet" href="./assets/course-status.css">
+  <script type="module" src="./assets/course-status.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到审核记录</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="./"><span class="book-mark" aria-hidden="true"><i></i><i></i><i></i></span>课程书房</a>
+      <nav class="sections" aria-label="书房导航"><a href="./#courses">选课</a><a href="./materials.html">资料库</a><a href="./course-status.html" aria-current="page">讲稿审核</a></nav>
+    </div>
+  </header>
+  <main id="main" class="frame status-main" tabindex="-1">
+    <h1>讲稿与审核</h1>
+    <p class="status-intro">按科目查看已审范围、待补讲稿和可复制的 Antigravity 任务。</p>
+    <p id="load-status" role="status">正在读取讲稿记录…</p>
+    <button type="button" id="retry" hidden>重新加载</button>
+    <nav id="review-index" class="review-index" aria-label="跳到课程审核记录" hidden></nav>
+    <div id="courses"></div>
+    <noscript>请启用 JavaScript 查看审核记录，或<a href="./#courses">返回选课</a>。</noscript>
+  </main>
+</body>
+</html>

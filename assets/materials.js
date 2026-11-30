@@ -60,10 +60,10 @@ function cardFor(item, filters) {
   if (/\.(pdf|md|txt|png|jpe?g)$/i.test(item.name)) {
     actions.append(link('在线阅览', readerURL(item.id, filters, item.id), 'primary'));
   }
-  const file = '/files/' + item.sha256 + '/' + encodeURIComponent(item.name);
+  const file = item.originalUrl;
   const download = link('下载原件', file + '?download=1');
   download.download = item.name;
-  actions.append(download);
+  actions.append(download, link('GitHub 备用下载', item.githubUrl));
   card.append(body, actions);
 
   const related = element('nav', '', 'related');
@@ -83,12 +83,12 @@ function render() {
   const filters = new FormData(form);
   const course = filters.get('course'), kind = filters.get('kind'), q = filters.get('q').trim().toLowerCase();
   form.querySelector('[type="reset"]').disabled = !course && !kind && !filters.get('q');
-  document.getElementById('back-to-courses').href = course ? '/#course-' + course : '/#courses';
+  document.getElementById('back-to-courses').href = course ? './#course-' + course : './#courses';
   if (!loaded) return;
   const found = materials.filter(item => (!course || item.course === course) && (!kind || item.kind === kind)
     && (!q || [item.title, item.note, item.name, subjects[item.course]].join(' ').toLowerCase().includes(q)));
   summary.textContent = materials.length ? '共 ' + found.length + ' 份' +
-    (found.length !== materials.length ? '，云端已保存 ' + materials.length + ' 份' : '') +
+    (found.length !== materials.length ? '，目录共收录 ' + materials.length + ' 份' : '') +
     (pending ? '，另有 ' + pending + ' 份正在上传' : '') : '资料正在入库，完成后会显示在这里。';
   document.getElementById('empty').hidden = found.length > 0 || materials.length === 0;
   const note = document.getElementById('course-note');
@@ -110,9 +110,9 @@ function focusLinkedItem() {
 
 async function load() {
   error.hidden = true;
-  summary.textContent = '正在读取云端资料目录…';
+  summary.textContent = '正在读取资料目录…';
   try {
-    const response = await fetch('/api/materials');
+    const response = await fetch('./catalog.json');
     if (!response.ok) throw Error('catalog');
     const data = await response.json();
     pending = Math.max(0, Number(data.pendingVisible) || 0);
