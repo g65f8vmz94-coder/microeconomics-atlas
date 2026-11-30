@@ -1,3 +1,4 @@
+import {fileURL} from './reader-links.mjs';
 import {materialsURL, readerURL} from './material-navigation.mjs';
 
 const subjects = {
@@ -60,7 +61,7 @@ function cardFor(item, filters) {
   if (/\.(pdf|md|txt|png|jpe?g)$/i.test(item.name)) {
     actions.append(link('在线阅览', readerURL(item.id, filters, item.id), 'primary'));
   }
-  const file = item.originalUrl;
+  const file = fileURL(item);
   const download = link('下载原件', file + '?download=1');
   download.download = item.name;
   actions.append(download, link('GitHub 备用下载', item.githubUrl));
@@ -72,7 +73,7 @@ function cardFor(item, filters) {
     const other = byId.get(id);
     if (other) related.append(link('对应资料 · ' + other.title, readerURL(id, filters, item.id)));
   }
-  if (item.lessonUrl && (/^https:\/\//.test(item.lessonUrl) || /^\/courses\//.test(item.lessonUrl))) {
+  if (item.lessonUrl && item.lessonUrl.startsWith('./courses/')) {
     related.append(link('对应课程讲解', item.lessonUrl));
   }
   if (related.children.length) card.append(related);

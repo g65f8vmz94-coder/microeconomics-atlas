@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="按步核对两种状态的财富，写出公平保险与加价保险的完整证明。">
+<title>少交一元保费，会怎样？ · 习题 3.9 · 中微动态模型图谱</title>
+<style>:root {
+  color-scheme: light;
+  --paper: #f6f1e5;
+  --page: #fffbf2;
+  --ink: #173b32;
+  --green: #164c3e;
+  --muted: #536151;
+  --brass: #85622e;
+  --rule: #d3c6a9;
+  --serif: "Iowan Old Style", "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft Yahei", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 var(--sans); font-variant-numeric: tabular-nums; line-break: strict; }
+.wrap { width: min(1100px, calc(100% - 64px)); margin-inline: auto; }
+a { color: var(--green); text-underline-offset: .23em; }
+button, input, select { color: inherit; font: inherit; }
+button, summary, .notes-control { cursor: pointer; }
+button, .action { min-height: 44px; padding: 6px 14px; font-weight: 650; border: 1px solid var(--rule); border-radius: 4px; background: var(--page); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #a56516; outline-offset: 3px; }
+.reading :focus-visible, .mast :focus-visible { outline-color: #f9d389; }
+[hidden] { display: none !important; }
+.skip, .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip:focus { width: auto; height: auto; padding: 6px 12px; clip-path: none; z-index: 2; background: var(--page); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.32; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); }
+.eyebrow, .source { color: var(--brass); font-size: .85rem; }
+.eyebrow { font-weight: 650; letter-spacing: .075em; }
+.mast { color: var(--page); background: #123c32; border-bottom: 2px solid #c2a16b; }
+.mast nav, .sheet-head, .proof-head, .foot { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.mast a { display: inline-flex; min-height: 50px; align-items: center; color: inherit; font-size: .9rem; text-decoration: none; }
+.mast .brand { font: 700 1.12rem var(--serif); letter-spacing: .055em; }
+.mast a:hover { text-decoration: underline; }
+h1 { margin: 6px 0 12px; font-size: clamp(2rem, 4.8vw, 3.6rem); line-height: 1.16; }
+h1 span { display: inline-block; }
+[id] { scroll-margin-top: 12px; }
+.condition { border-block: 1px solid var(--rule); }
+summary { padding: 10px 2px; font-size: .94rem; font-weight: 650; }
+summary::marker { color: var(--brass); }
+.insurance-layout {
+  width: min(1240px, calc(100% - 64px));
+  margin-block: clamp(16px, 3vw, 36px);
+}
+.problem-card {
+  max-width: 56rem;
+  margin-inline: auto;
+  background: var(--page);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--brass);
+  padding: clamp(18px, 3vw, 38px);
+}
+.problem-head { border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+.problem-head h1 { margin-bottom: 0; }
+.question-body { padding-block: 14px 4px; }
+.question-body p + p { margin-top: 10px; }
+.question-body b { color: var(--green); }
+.question-body:focus-visible { outline-offset: 2px; }
+.scroll-cue { display: none; }
+.problem-start { margin-top: 20px; }
+
+/* The question stays outside the routed panels. Only their own fragments dock it. */
+.insurance-layout:has(> .lesson-panel:target, > .lesson-panel :target) {
+  display: grid;
+  grid-template-columns: minmax(15rem, .82fr) minmax(0, 2fr);
+  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+
+  & > .problem-card {
+    position: sticky;
+    top: 12px;
+    z-index: 1;
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    display: flex;
+    flex-direction: column;
+    padding: 14px 18px;
+  }
+  & .problem-head h1 { font-size: clamp(1.22rem, 1.8vw, 1.6rem); margin-top: 4px; }
+  & .question-body { overflow-y: auto; min-height: 0; padding-right: 4px; }
+  & .problem-start { display: none; }
+}
+.lesson-panel { min-width: 0; }
+@keyframes insurance-dock {
+  from { translate: var(--dock-x, 12px) var(--dock-y, 0); }
+  to { translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="normal"] .insurance-layout:has(> .lesson-panel:target, > .lesson-panel :target) > .problem-card {
+    animation: insurance-dock 160ms ease-out;
+  }
+}
+/* Native fragment navigation selects one panel and one ledger step, also offline without scripts. */
+.lesson-panel, .ledger-step, .skip, .return-to-proof { display: none; }
+.lesson-panel:where(:target, :has(:target)),
+.worksheet:not(:has(.ledger-step:target, .ledger-step :target)) > .ledger-step:first-of-type,
+.ledger-step:where(:target, :has(:target)),
+body:not(:has(.lesson-panel:target, .lesson-panel :target)) .problem-skip,
+body:has(.ledger-panel :target) .ledger-skip,
+body:has(.proof-section :target) .proof-skip,
+body:has(.practice-panel:target, .practice-panel :target) .practice-skip,
+.sheet-grid:target .return-to-proof { display: block; }
+.sheet-grid:target .actions { display: none; }
+.panel-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 16px 0 30px; }
+.worksheet { margin: 0 0 22px; border: 1px solid var(--rule); border-top: 3px solid var(--brass); background: var(--page); }
+.sheet-head { padding: 20px 24px 0; }
+.sheet-head h2 { margin: 2px 0; }
+.primary { background: var(--green); color: #fffaf0; }
+.action { display: inline-flex; align-items: center; text-decoration: none; }
+.action:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.terms { margin: 8px 24px 18px; color: var(--muted); font-size: .94rem; }
+.sheet-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.35fr); border-top: 1px solid var(--rule); }
+.reading { background: var(--green); color: var(--page); padding: clamp(18px, 2.4vw, 30px); display: flex; flex-direction: column; align-items: flex-start; }
+.step-label { display: flex; align-items: center; gap: 12px; color: #e7c995; font-size: .86rem; }
+progress { appearance: none; width: 68px; height: 4px; background: #537265; border: 0; color: #e7c995; }
+progress::-webkit-progress-bar { background: #537265; }
+progress::-webkit-progress-value { background: #e7c995; }
+progress::-moz-progress-bar { background: #e7c995; }
+.reading h3 { font-size: clamp(1.28rem, 2.3vw, 1.72rem); margin: 12px 0 7px; text-wrap: pretty; }
+.reading > p { color: #f1f1df; }
+.step-equation { margin: 12px 0 18px; color: #ffe2aa; }
+.actions, .practice-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.actions { margin-top: auto; }
+.reading .action { border-color: #789686; background: transparent; color: var(--page); }
+.reading .primary { background: #f5e4bf; color: #143f32; border-color: #f5e4bf; }
+button:hover:enabled { box-shadow: inset 0 0 0 1px currentColor; }
+.return-to-proof { color: #f0dfbd; font-size: .84rem; padding-block: 6px; }
+.accounts { align-self: center; min-width: 0; padding: 18px clamp(12px, 2.4vw, 28px); }
+.account-top, .cashline { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+.account-top { margin-bottom: 12px; font-weight: 600; }
+.account-top strong, .metrics strong { font: 700 1.45rem/1.4 Georgia, serif; }
+small { font: 500 .79rem var(--sans); }
+.accounts-pair, .metrics, .answer-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.account { --accent: #24604b; padding: 12px; background: #eaf0e4; border-top: 2px solid var(--accent); }
+.accident { --accent: #805b2a; background: #f3ead4; }
+.account h3 { font: 650 .97rem var(--sans); }
+.balance { display: flex; gap: 4px; align-items: baseline; color: var(--accent); font-size: .84rem; }
+.balance strong { font: 600 clamp(1.62rem, 3.2vw, 2.8rem)/1.4 Georgia, serif; letter-spacing: -.045em; }
+.bar { display: flex; height: 6px; margin: 0 0 10px; background: rgb(51 63 43 / 12%); }
+.bar i { display: block; background: var(--accent); }
+.bar .payout { background: repeating-linear-gradient(120deg,#e5c790 0 3px,#836033 3px 5px); }
+.cashline, .delta, .metrics > div > span, .receipt { font-size: .86rem; }
+.delta { border-top: 1px solid rgb(51 63 43 / 20%); margin-top: 6px; padding-top: 5px; color: var(--accent); }
+.metrics { margin-top: 10px; }
+.metrics > div > span, .metrics strong { display: block; }
+.metrics > div > span { color: var(--muted); }
+.metrics strong { font-size: 1.3rem; }
+.receipt { margin-top: 9px; padding-left: 10px; border-left: 2px solid var(--brass); }
+.receipt > div { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.practice { margin: 0 0 22px; padding: 0 0 22px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(16px, 5vw, 68px); }
+.practice h2 { margin: 4px 0 9px; }
+.practice label { display: block; font-size: .9rem; }
+.practice input, .practice select { display: block; width: 100%; min-height: 44px; margin: 3px 0 8px; padding: 6px 8px; background: var(--page); border: 1px solid #aa9e84; border-radius: 3px; font-size: 16px; }
+.feedback:not(:empty), #worked { margin-top: 10px; padding-left: 10px; border-left: 2px solid var(--brass); }
+.proof-section { margin-bottom: 24px; }
+.proof-head { margin-bottom: 14px; align-items: end; }
+.notes-control { display: flex; align-items: center; gap: 5px; min-height: 44px; color: var(--muted); font-size: .9rem; }
+.notes-control input { width: 17px; height: 17px; accent-color: var(--green); }
+.manuscript { padding: 0 clamp(12px, 3vw, 36px) 8px; background: var(--page); border: 1px solid var(--rule); border-top: 3px solid var(--green); }
+.manuscript h3 { font-size: clamp(1.15rem, 2vw, 1.5rem); padding: 20px 0 9px; }
+.answer-line { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 58px); padding: 14px 0; border-top: 1px solid var(--rule); }
+.proof-section:has(#notes:not(:checked)) .answer-line { grid-template-columns: 1fr; }
+.answer-line > div { font-family: var(--serif); font-size: 1.1rem; }
+.aside { align-self: start; padding-left: 12px; border-left: 2px solid #c1a371; color: #675537; font-size: .92rem; }
+.proof-section:has(#notes:not(:checked)) .aside { display: none; }
+.aside a { display: block; width: fit-content; padding-top: 4px; }
+.equations { display: flex; flex-direction: column; align-items: start; gap: 5px; margin: 7px 0; }
+math { font-family: "STIX Two Math", "Cambria Math", math; }
+.condition { margin-top: 12px; }
+.condition[open] { padding-bottom: 12px; }
+.foot { align-items: start; border-top: 1px solid var(--rule); padding: 16px 0 28px; font-size: .85rem; color: var(--muted); }
+.foot > div { max-width: 40em; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+@media (min-width: 901px) and (max-width: 1120px) {
+  .sheet-grid, .practice { grid-template-columns: minmax(0, 1fr); }
+  .answer-line { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 900px) {
+  :root { --dock-height: min(31dvh, 13.5rem); }
+  :root:has(.lesson-panel:target, .lesson-panel :target) { scroll-padding-top: calc(var(--dock-height) + 6px); }
+  .wrap { width: calc(100% - 28px); }
+  .insurance-layout:has(> .lesson-panel:target, > .lesson-panel :target) {
+    display: block;
+    margin-top: 0;
+
+    & > .problem-card {
+      --dock-x: 0;
+      --dock-y: 6px;
+      top: 0;
+      height: var(--dock-height);
+      max-width: none;
+      padding: 6px 12px 8px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 0 rgb(113 86 44 / 12%);
+    }
+    & .problem-head { padding-bottom: 4px; }
+    & .problem-head h1 { font-size: 1.12rem; margin: 0; }
+    & .problem-head .eyebrow { display: flex; align-items: baseline; justify-content: space-between; font-size: .77rem; }
+    & .scroll-cue { display: inline; color: var(--muted); font-weight: 500; letter-spacing: normal; }
+    & .question-body { padding-block: 6px; font-size: .94rem; line-height: 1.55; }
+  }
+}
+@media (max-width: 760px) {
+  .sheet-grid, .practice { grid-template-columns: minmax(0, 1fr); }
+  .reading { padding: 16px; }
+  .reading h3 { margin: 6px 0; }
+  .step-equation { margin: 8px 0 12px; }
+  .accounts { padding: 14px; }
+  .sheet-head { flex-wrap: wrap; gap: 8px; padding: 14px 14px 0; }
+  .terms { margin: 7px 14px 12px; }
+  .practice { gap: 12px; }
+  .foot { flex-direction: column; }
+}
+@media (max-width: 580px) {
+  .answer-line { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .aside { margin-left: 3px; }
+  .answer-line > div { font-size: 1rem; }
+  .sheet-head { align-items: center; }
+  .sheet-head h2 { font-size: 1.2rem; }
+  .cashline, .delta { font-size: .8rem; }
+  .account { padding: 8px; }
+  .practice-actions button { padding-inline: 10px; }
+}
+@media print {
+  body { background: white; color: black; }
+  .wrap { width: 100%; }
+  .insurance-layout:has(> .lesson-panel:target, > .lesson-panel :target) {
+    display: block;
+    & > .problem-card { position: static; height: auto; max-height: none; max-width: none; box-shadow: none; margin-bottom: 16px; }
+    & .question-body { overflow: visible; }
+  }
+  .mast, .problem-start, .skip, .actions, .return-to-proof, .panel-nav, .practice-actions, .notes-control, .aside a, .foot { display: none; }
+  .proof-section { margin: 0; }
+  .answer-line { break-inside: avoid; }
+}
+</style>
+<style>@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+@view-transition { navigation: none; }
+}
+@keyframes atlas-enter {
+from { opacity: 0; transform: translateX(var(--atlas-in, 10px)); }
+}
+@keyframes atlas-leave {
+to { opacity: 0; transform: translateX(var(--atlas-out, -8px)); }
+}
+:root:active-view-transition-type(atlas-back) {
+--atlas-in: -10px;
+--atlas-out: 8px;
+}
+::view-transition { background: var(--paper, #f8f7f1); }
+::view-transition-group(root) { animation-duration: 210ms; }
+::view-transition-old(root) { animation: atlas-leave 85ms ease-out both; }
+::view-transition-new(root) { animation: atlas-enter 125ms ease-out 85ms both; }
+[data-atlas-route-title] { view-transition-name: atlas-route-title; }
+h1[data-atlas-route-title], h2[data-atlas-route-title], h3[data-atlas-route-title] {
+width: fit-content; max-width: 100%;
+}
+strong[data-atlas-route-title], a[data-atlas-route-title]:not(.home-open), span[data-atlas-route-title] {
+display: inline-block; max-width: 100%;
+}
+[data-atlas-route-title="cover"] { view-transition-name: atlas-cover-entry; }
+::view-transition-group(atlas-cover-entry),
+::view-transition-group(atlas-route-title) {
+animation-duration: 230ms;
+animation-timing-function: ease-out;
+}
+::view-transition-old(atlas-route-title),
+::view-transition-new(atlas-route-title) {
+animation-duration: 85ms; animation-timing-function: step-end; animation-fill-mode: both;
+}
+::view-transition-old(atlas-cover-entry), ::view-transition-new(atlas-cover-entry) {
+width: auto; height: auto; max-width: none; max-height: none;
+object-fit: none; object-position: left top; mix-blend-mode: normal; animation-fill-mode: both;
+}
+::view-transition-old(atlas-cover-entry) { animation-duration: 105ms; }
+::view-transition-new(atlas-cover-entry) {
+animation-duration: 145ms; animation-delay: 70ms;
+}</style><script>(function install() {
+const root = document.documentElement;
+const mark = 'data-atlas-route-title';
+let marked;
+let revision = 0;
+function reduced() {
+if (matchMedia('(prefers-reduced-motion: reduce)').matches ||
+root.dataset.motion === 'reduced' || window.microMotion?.reduced.matches) return true;
+try { return localStorage.getItem('micro-motion-preference') === 'reduce'; }
+catch { return false; }
+}
+function route(href) {
+if (!href) return;
+const url = new URL(href, location.href);
+if (!/^https?:$/.test(url.protocol) || url.origin !== location.origin) return;
+const path = url.pathname.replace(/\.html\/?$/i, '').replace(/\/$/, '');
+const slash = path.lastIndexOf('/');
+const name = path.slice(slash + 1);
+const slug = name === 'market' ? 'index' : name;
+const chapter = /^learn-(\d+)$/.exec(slug);
+const unit = /^(?:learn-[sp]|lesson-)(\d+)-\d+$/.exec(slug);
+const insurance = slug === 'insurance-3-9';
+if (chapter || unit || insurance || /^(index|book-en|book-zh|about|exercises|learn)$/.test(slug)) {
+return { base: path.slice(0, slash + 1), slug, depth: chapter ? 1 : unit || insurance ? 2 : 0,
+chapter: Number((chapter || unit)?.[1] || (insurance ? 3 : 0)) };
+}
+if (url.pathname.endsWith('/')) return { base: url.pathname, slug: 'index', depth: 0 };
+}
+function visible(el) {
+if (!el) return false;
+const r = el.getBoundingClientRect();
+return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight &&
+r.right > 0 && r.left < innerWidth;
+}
+function listingTitle(target, cover) {
+const selector = cover ? 'a.home-open' : '.chapter-card,.unit-row,a.lesson-row,.section-heading a,' +
+'.lesson-row h3 a,.situation-list a,#matches a';
+for (const link of document.querySelectorAll(selector)) {
+if (link.target && link.target !== '_self' || link.hasAttribute('download')) continue;
+const dest = route(link.href);
+if (dest?.base !== target.base || dest.slug !== target.slug) continue;
+const title = cover ? link : link.querySelector('strong,h3') || link.closest('.section-heading')?.querySelector('h2') ||
+link.querySelector('span:last-child') || link;
+if (visible(title)) return title;
+}
+}
+function clear() {
+marked?.removeAttribute(mark);
+marked = undefined;
+}
+function prepare(event, outgoing) {
+const token = ++revision;
+clear();
+const transition = event.viewTransition;
+if (!transition) return;
+const nav = outgoing ? event.activation : window.navigation?.activation;
+const from = route(nav?.from?.url);
+const to = route(nav?.entry?.url);
+if (reduced() || !from || !to || from.base !== to.base ||
+from.slug === to.slug || nav.navigationType === 'reload') {
+transition.skipTransition();
+return;
+}
+const cover = (from.slug === 'index' && to.slug === 'learn') ||
+(from.slug === 'learn' && to.slug === 'index');
+const back = nav.navigationType === 'traverse'
+? nav.entry.index < nav.from.index : to.depth < from.depth || (cover && to.slug === 'index');
+if (back) transition.types?.add('atlas-back');
+const list = cover ? (from.slug === 'index' ? from : to) : (from.depth < to.depth ? from : to);
+const detail = list === from ? to : from;
+if ((!cover && detail.depth === list.depth) || list.slug === 'about' ||
+(list.chapter && list.chapter !== detail.chapter)) return;
+const here = outgoing ? from : to;
+const title = here === list ? listingTitle(detail, cover) : document.querySelector('h1');
+if (!visible(title)) return;
+marked = title;
+title.setAttribute(mark, cover ? 'cover' : 'title');
+const release = () => { if (revision === token) clear(); };
+transition.finished.then(release, release);
+}
+addEventListener('pageswap', event => prepare(event, true));
+addEventListener('pagereveal', event => prepare(event, false));
+})();</script></head>
+<body>
+<a class="skip problem-skip" href="#problem">跳到完整题目</a>
+<a class="skip ledger-skip" href="#ledger">跳到保险账本</a>
+<a class="skip proof-skip" href="#solution">跳到书写答案</a>
+<a class="skip practice-skip" href="#practice-title">跳到迁移练习</a>
+<header class="mast"><nav class="wrap" aria-label="课程导航"><a class="brand" href="index.html">中微动态模型图谱</a><a href="learn-03.html#problems">第三章习题 ↗</a><a href="review-3.html#p3.9">4h 速通批注 ↗</a></nav></header>
+<main class="wrap insurance-layout">
+<aside class="problem-card" id="problem" tabindex="-1" aria-labelledby="problem-title">
+  <header class="problem-head">
+    <p class="eyebrow">习题 3.9 · 题目条件 <span class="scroll-cue" aria-hidden="true">上下滑动读全题</span></p>
+    <h1 id="problem-title"><span>少交一元保费，</span><span>会怎样？</span></h1>
+  </header>
+  <div class="question-body" tabindex="0" role="region" aria-label="原题条件与两问"><p>一个人拥有财富 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>，事故以概率 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> 发生，造成损失 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>。他可以选择保费 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>，一旦出险，保险公司按给定的赔付系数 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> 支付 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\lambda x</annotation></semantics></math></span>。</p>
+  <p><b>（a）公平保险。</b>保险公司的期望利润为 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>p</mi><mi>λ</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">x-p\lambda x</annotation></semantics></math></span>。设费率使期望利润为零，即 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mfrac><mn>1</mn><mi>p</mi></mfrac></mrow><annotation encoding="application/x-tex">\lambda=\frac{1}{p}</annotation></semantics></math></span>。证明风险厌恶者选择 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>p</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">x=pD</annotation></semantics></math></span> 可以达到最优，且无论事故是否发生，净财富相同。</p>
+  <p><b>（b）有加价的保险。</b>设 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>λ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p\lambda&lt;1</annotation></semantics></math></span>，保险公司出售保险可获正的期望利润。题目要求证明，严格风险厌恶者选择不足额保险，即 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi>x</mi><mo>&lt;</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\lambda x&lt;D</annotation></semantics></math></span>。</p>
+  <p class="source">据 Osborne–Rubinstein 原题译述，印刷页 43。<a href="https://doi.org/10.11647/OBP.0204">原著出版页 ↗</a></p></div>
+  <div class="problem-start"><a class="action primary" href="#ledger">进入保险账本 →</a></div>
+</aside>
+
+<div class="lesson-panel ledger-panel">
+<section class="worksheet" aria-labelledby="ledger">
+  <header class="sheet-head"><div><p class="eyebrow">手机维修算例</p><h2 id="ledger" tabindex="-1">两种日子的账本</h2></div>
+  </header>
+  <article class="ledger-step" id="fair-1" tabindex="-1" aria-labelledby="title-fair-1">
+  <p class="terms">本金 100 元，出险概率一半。修理费 40 元，每交 1 元保费，出险赔 2 元。</p>
+  <div class="sheet-grid" >
+    <section class="reading" aria-labelledby="title-fair-1">
+      <div class="step-label"><span>公平价 · 第 1 / 4 步</span><progress aria-hidden="true" value="1" max="4"></progress></div>
+      <h3 id="title-fair-1">先算不买保险时的余额</h3><p>初始 100 元、保费 x=0：平安剩 100−0=100 元，摔坏付 40 元修理费剩 100−40=60 元。两种情况各一半概率，平均剩 (100+60)/2=80 元。</p>
+      <div class="step-equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>100</mn><mo>+</mo><mn>60</mn><mo stretchy="false">)</mo><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">\tfrac12(100+60)=80</annotation></semantics></math></span></div>
+      <div class="actions">
+        <a class="action primary" data-forward href="#fair-2" aria-keyshortcuts="ArrowRight">试交 10 元 →</a>
+      </div>
+      
+    </section>
+    <section class="accounts" aria-label="两种状态下的财富">
+      <div class="account-top"><span>交给保险公司的保费</span><strong><span data-field="premium">0</span> <small>元</small></strong></div>
+      <div class="accounts-pair">
+        <article class="account safe"><h3><i aria-hidden="true"></i>平安无事</h3>
+          <div class="balance"><strong data-field="safe">100</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="safe" style="width:100%"></i></div>
+          <p class="cashline"><span>本金 100 − 保费</span><b data-field="safe">100</b></p>
+          <p class="cashline"><span>保险赔款</span><b>0</b></p>
+          <p class="delta" data-field="safeDelta">比全保多 20 元</p>
+        </article>
+        <article class="account accident"><h3><i aria-hidden="true"></i>手机摔坏</h3>
+          <div class="balance"><strong data-field="accident">60</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="own" style="width:60%"></i><i class="payout" data-bar="payout" style="width:0%"></i></div>
+          <p class="cashline"><span>扣修理费与保费后</span><b data-field="ownAfterLoss">60</b></p>
+          <p class="cashline"><span>保险赔款</span><b data-field="payout">0</b></p>
+          <p class="delta" data-field="accidentDelta">比全保少 20 元</p>
+        </article>
+      </div>
+      <div class="receipt" hidden><strong>出险余额相对全保的变化</strong><div><span>省保费 <b>+20</b></span><span>减赔款 <b>−40</b></span><span>净变化 <b>−20</b> 元</span></div></div>
+      <div class="metrics"><div><span>平均财富</span><strong><span data-field="mean">80</span> <small>元</small></strong></div><div><span>期望效用 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>W</mi></msqrt></mrow><annotation encoding="application/x-tex">v(W)=\sqrt W</annotation></semantics></math></span></span><strong data-field="utility">8.87298</strong></div></div>
+    </section>
+  </div>
+</article>
+<article class="ledger-step" id="fair-2" tabindex="-1" aria-labelledby="title-fair-2">
+  <p class="terms">本金 100 元，出险概率一半。修理费 40 元，每交 1 元保费，出险赔 2 元。</p>
+  <div class="sheet-grid" >
+    <section class="reading" aria-labelledby="title-fair-2">
+      <div class="step-label"><span>公平价 · 第 2 / 4 步</span><progress aria-hidden="true" value="2" max="4"></progress></div>
+      <h3 id="title-fair-2">把 10 元移到更缺钱的日子</h3><p>交 10 元保费，出险可领 2×10=20 元。于是平安剩 100−10=90 元，出险剩 100−40−10+20=70 元。注意平均还是 (90+70)/2=80 元，只是差距从 40 元缩到 20 元。</p>
+      <div class="step-equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>90</mn><mo>+</mo><mn>70</mn><mo stretchy="false">)</mo><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">\tfrac12(90+70)=80</annotation></semantics></math></span></div>
+      <div class="actions">
+        <a class="action primary" data-forward href="#fair-3" aria-keyshortcuts="ArrowRight">把修理费保足 →</a><a class="action" data-previous href="#fair-1" aria-keyshortcuts="ArrowLeft">上一步</a>
+      </div>
+      
+    </section>
+    <section class="accounts" aria-label="两种状态下的财富">
+      <div class="account-top"><span>交给保险公司的保费</span><strong><span data-field="premium">10</span> <small>元</small></strong></div>
+      <div class="accounts-pair">
+        <article class="account safe"><h3><i aria-hidden="true"></i>平安无事</h3>
+          <div class="balance"><strong data-field="safe">90</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="safe" style="width:90%"></i></div>
+          <p class="cashline"><span>本金 100 − 保费</span><b data-field="safe">90</b></p>
+          <p class="cashline"><span>保险赔款</span><b>0</b></p>
+          <p class="delta" data-field="safeDelta">比全保多 10 元</p>
+        </article>
+        <article class="account accident"><h3><i aria-hidden="true"></i>手机摔坏</h3>
+          <div class="balance"><strong data-field="accident">70</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="own" style="width:50%"></i><i class="payout" data-bar="payout" style="width:20%"></i></div>
+          <p class="cashline"><span>扣修理费与保费后</span><b data-field="ownAfterLoss">50</b></p>
+          <p class="cashline"><span>保险赔款</span><b data-field="payout">20</b></p>
+          <p class="delta" data-field="accidentDelta">比全保少 10 元</p>
+        </article>
+      </div>
+      <div class="receipt" hidden><strong>出险余额相对全保的变化</strong><div><span>省保费 <b>+10</b></span><span>减赔款 <b>−20</b></span><span>净变化 <b>−10</b> 元</span></div></div>
+      <div class="metrics"><div><span>平均财富</span><strong><span data-field="mean">80</span> <small>元</small></strong></div><div><span>期望效用 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>W</mi></msqrt></mrow><annotation encoding="application/x-tex">v(W)=\sqrt W</annotation></semantics></math></span></span><strong data-field="utility">8.92672</strong></div></div>
+    </section>
+  </div>
+</article>
+<article class="ledger-step" id="fair-3" tabindex="-1" aria-labelledby="title-fair-3">
+  <p class="terms">本金 100 元，出险概率一半。修理费 40 元，每交 1 元保费，出险赔 2 元。</p>
+  <div class="sheet-grid" id="check-fair" tabindex="-1">
+    <section class="reading" aria-labelledby="title-fair-3">
+      <div class="step-label"><span>公平价 · 第 3 / 4 步</span><progress aria-hidden="true" value="3" max="4"></progress></div>
+      <h3 id="title-fair-3">全保让两边的余额相等</h3><p>交 x_F=D/λ=40/2=20 元，出险赔款 2×20=40 元刚好抵掉全部修理费。平安剩 100−20=80 元，出险也剩 100−40−20+40=80 元，风险完全消除。</p>
+      <div class="step-equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>20</mn><mo>−</mo><mn>40</mn><mo>+</mo><mn>40</mn><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">100-20-40+40=80</annotation></semantics></math></span></div>
+      <div class="actions">
+        <a class="action primary" data-forward href="#fair-4" aria-keyshortcuts="ArrowRight">比较三种买法 →</a><a class="action" data-previous href="#fair-2" aria-keyshortcuts="ArrowLeft">上一步</a>
+      </div>
+      <a class="return-to-proof" href="#proof-fair">← 回到刚才的算式</a>
+    </section>
+    <section class="accounts" aria-label="两种状态下的财富">
+      <div class="account-top"><span>交给保险公司的保费</span><strong><span data-field="premium">20</span> <small>元</small></strong></div>
+      <div class="accounts-pair">
+        <article class="account safe"><h3><i aria-hidden="true"></i>平安无事</h3>
+          <div class="balance"><strong data-field="safe">80</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="safe" style="width:80%"></i></div>
+          <p class="cashline"><span>本金 100 − 保费</span><b data-field="safe">80</b></p>
+          <p class="cashline"><span>保险赔款</span><b>0</b></p>
+          <p class="delta" data-field="safeDelta">与全保相同</p>
+        </article>
+        <article class="account accident"><h3><i aria-hidden="true"></i>手机摔坏</h3>
+          <div class="balance"><strong data-field="accident">80</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="own" style="width:40%"></i><i class="payout" data-bar="payout" style="width:40%"></i></div>
+          <p class="cashline"><span>扣修理费与保费后</span><b data-field="ownAfterLoss">40</b></p>
+          <p class="cashline"><span>保险赔款</span><b data-field="payout">40</b></p>
+          <p class="delta" data-field="accidentDelta">与全保相同</p>
+        </article>
+      </div>
+      <div class="receipt" hidden><strong>出险余额相对全保的变化</strong><div><span>省保费 <b>+0</b></span><span>减赔款 <b>−0</b></span><span>净变化 <b>−0</b> 元</span></div></div>
+      <div class="metrics"><div><span>平均财富</span><strong><span data-field="mean">80</span> <small>元</small></strong></div><div><span>期望效用 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>W</mi></msqrt></mrow><annotation encoding="application/x-tex">v(W)=\sqrt W</annotation></semantics></math></span></span><strong data-field="utility">8.94427</strong></div></div>
+    </section>
+  </div>
+</article>
+<article class="ledger-step" id="fair-4" tabindex="-1" aria-labelledby="title-fair-4">
+  <p class="terms">本金 100 元，出险概率一半。修理费 40 元，每交 1 元保费，出险赔 2 元。</p>
+  <div class="sheet-grid" >
+    <section class="reading" aria-labelledby="title-fair-4">
+      <div class="step-label"><span>公平价 · 第 4 / 4 步</span><progress aria-hidden="true" value="4" max="4"></progress></div>
+      <h3 id="title-fair-4">同一个均值，全保取到效用上界</h3><p>因为期望利润为零（pλ=1），无论买多少，平均财富都恒等于 80 元。对风险厌恶者（凹函数 v），詹森不等式保证 E[v(W)] ≤ v(E[W])=v(80)，而全保恰在无风险点取到等号！</p>
+      <div class="step-equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>≤</mo><mi>v</mi><mo stretchy="false">(</mo><mn>80</mn><mo stretchy="false">)</mo><mo>=</mo><mi>U</mi><mo stretchy="false">(</mo><mn>20</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">E[v(W)]\le v(80)=U(20)</annotation></semantics></math></span></div>
+      <div class="actions">
+        <a class="action primary" data-forward href="#loaded-1" aria-keyshortcuts="ArrowRight">换有加价的保单 →</a><a class="action" data-previous href="#fair-3" aria-keyshortcuts="ArrowLeft">上一步</a>
+      </div>
+      
+    </section>
+    <section class="accounts" aria-label="两种状态下的财富">
+      <div class="account-top"><span>交给保险公司的保费</span><strong><span data-field="premium">20</span> <small>元</small></strong></div>
+      <div class="accounts-pair">
+        <article class="account safe"><h3><i aria-hidden="true"></i>平安无事</h3>
+          <div class="balance"><strong data-field="safe">80</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="safe" style="width:80%"></i></div>
+          <p class="cashline"><span>本金 100 − 保费</span><b data-field="safe">80</b></p>
+          <p class="cashline"><span>保险赔款</span><b>0</b></p>
+          <p class="delta" data-field="safeDelta">与全保相同</p>
+        </article>
+        <article class="account accident"><h3><i aria-hidden="true"></i>手机摔坏</h3>
+          <div class="balance"><strong data-field="accident">80</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="own" style="width:40%"></i><i class="payout" data-bar="payout" style="width:40%"></i></div>
+          <p class="cashline"><span>扣修理费与保费后</span><b data-field="ownAfterLoss">40</b></p>
+          <p class="cashline"><span>保险赔款</span><b data-field="payout">40</b></p>
+          <p class="delta" data-field="accidentDelta">与全保相同</p>
+        </article>
+      </div>
+      <div class="receipt" hidden><strong>出险余额相对全保的变化</strong><div><span>省保费 <b>+0</b></span><span>减赔款 <b>−0</b></span><span>净变化 <b>−0</b> 元</span></div></div>
+      <div class="metrics"><div><span>平均财富</span><strong><span data-field="mean">80</span> <small>元</small></strong></div><div><span>期望效用 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>W</mi></msqrt></mrow><annotation encoding="application/x-tex">v(W)=\sqrt W</annotation></semantics></math></span></span><strong data-field="utility">8.94427</strong></div></div>
+    </section>
+  </div>
+</article>
+<article class="ledger-step" id="loaded-1" tabindex="-1" aria-labelledby="title-loaded-1">
+  <p class="terms">本金 100 元，出险概率一半。修理费 30 元，每交 1 元保费，出险赔 1.5 元。</p>
+  <div class="sheet-grid" >
+    <section class="reading" aria-labelledby="title-loaded-1">
+      <div class="step-label"><span>有加价 · 第 1 / 6 步</span><progress aria-hidden="true" value="1" max="6"></progress></div>
+      <h3 id="title-loaded-1">全保时，两天都剩 80 元</h3><p>初始 100 元，交 20 元保费后，平安那天剩 100−20=80 元；出险那天扣 30 元修理费、再收 1.5×20=30 元赔款，也剩 100−30−20+30=80 元。</p>
+      <div class="step-equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>20</mn><mo>−</mo><mn>30</mn><mo>+</mo><mn>30</mn><mo>=</mo><mn>80</mn></mrow><annotation encoding="application/x-tex">100-20-30+30=80</annotation></semantics></math></span></div>
+      <div class="actions">
+        <a class="action primary" data-forward href="#loaded-2" aria-keyshortcuts="ArrowRight">少交 1 元 →</a><a class="action" data-previous href="#fair-4" aria-keyshortcuts="ArrowLeft">上一步</a>
+      </div>
+      
+    </section>
+    <section class="accounts" aria-label="两种状态下的财富">
+      <div class="account-top"><span>交给保险公司的保费</span><strong><span data-field="premium">20</span> <small>元</small></strong></div>
+      <div class="accounts-pair">
+        <article class="account safe"><h3><i aria-hidden="true"></i>平安无事</h3>
+          <div class="balance"><strong data-field="safe">80</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="safe" style="width:80%"></i></div>
+          <p class="cashline"><span>本金 100 − 保费</span><b data-field="safe">80</b></p>
+          <p class="cashline"><span>保险赔款</span><b>0</b></p>
+          <p class="delta" data-field="safeDelta">与全保相同</p>
+        </article>
+        <article class="account accident"><h3><i aria-hidden="true"></i>手机摔坏</h3>
+          <div class="balance"><strong data-field="accident">80</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="own" style="width:50%"></i><i class="payout" data-bar="payout" style="width:30%"></i></div>
+          <p class="cashline"><span>扣修理费与保费后</span><b data-field="ownAfterLoss">50</b></p>
+          <p class="cashline"><span>保险赔款</span><b data-field="payout">30</b></p>
+          <p class="delta" data-field="accidentDelta">与全保相同</p>
+        </article>
+      </div>
+      <div class="receipt" hidden><strong>出险余额相对全保的变化</strong><div><span>省保费 <b>+0</b></span><span>减赔款 <b>−0</b></span><span>净变化 <b>−0</b> 元</span></div></div>
+      <div class="metrics"><div><span>平均财富</span><strong><span data-field="mean">80</span> <small>元</small></strong></div><div><span>期望效用 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>W</mi></msqrt></mrow><annotation encoding="application/x-tex">v(W)=\sqrt W</annotation></semantics></math></span></span><strong data-field="utility">8.94427</strong></div></div>
+    </section>
+  </div>
+</article>
+<article class="ledger-step" id="loaded-2" tabindex="-1" aria-labelledby="title-loaded-2">
+  <p class="terms">本金 100 元，出险概率一半。修理费 30 元，每交 1 元保费，出险赔 1.5 元。</p>
+  <div class="sheet-grid" >
+    <section class="reading" aria-labelledby="title-loaded-2">
+      <div class="step-label"><span>有加价 · 第 2 / 6 步</span><progress aria-hidden="true" value="2" max="6"></progress></div>
+      <h3 id="title-loaded-2">平安时，省下的 1 元归自己</h3><p>保费从 20 元减到 19 元。平安那天只交 19 元保费、无损失无赔款，余额变成 100−19=81 元，比全保正好多了省下的 1 元。</p>
+      <div class="step-equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn><mo>−</mo><mn>19</mn><mo>=</mo><mn>81</mn></mrow><annotation encoding="application/x-tex">100-19=81</annotation></semantics></math></span></div>
+      <div class="actions">
+        <a class="action primary" data-forward href="#loaded-3" aria-keyshortcuts="ArrowRight">算出险的净变化 →</a><a class="action" data-previous href="#loaded-1" aria-keyshortcuts="ArrowLeft">上一步</a>
+      </div>
+      
+    </section>
+    <section class="accounts" aria-label="两种状态下的财富">
+      <div class="account-top"><span>交给保险公司的保费</span><strong><span data-field="premium">19</span> <small>元</small></strong></div>
+      <div class="accounts-pair">
+        <article class="account safe"><h3><i aria-hidden="true"></i>平安无事</h3>
+          <div class="balance"><strong data-field="safe">81</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="safe" style="width:81%"></i></div>
+          <p class="cashline"><span>本金 100 − 保费</span><b data-field="safe">81</b></p>
+          <p class="cashline"><span>保险赔款</span><b>0</b></p>
+          <p class="delta" data-field="safeDelta">比全保多 1 元</p>
+        </article>
+        <article class="account accident"><h3><i aria-hidden="true"></i>手机摔坏</h3>
+          <div class="balance"><strong data-field="accident">79.5</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="own" style="width:51%"></i><i class="payout" data-bar="payout" style="width:28.5%"></i></div>
+          <p class="cashline"><span>扣修理费与保费后</span><b data-field="ownAfterLoss">51</b></p>
+          <p class="cashline"><span>保险赔款</span><b data-field="payout">28.5</b></p>
+          <p class="delta" data-field="accidentDelta">比全保少 0.5 元</p>
+        </article>
+      </div>
+      <div class="receipt" hidden><strong>出险余额相对全保的变化</strong><div><span>省保费 <b>+1</b></span><span>减赔款 <b>−1.5</b></span><span>净变化 <b>−0.5</b> 元</span></div></div>
+      <div class="metrics"><div><span>平均财富</span><strong><span data-field="mean">80.25</span> <small>元</small></strong></div><div><span>期望效用 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>W</mi></msqrt></mrow><annotation encoding="application/x-tex">v(W)=\sqrt W</annotation></semantics></math></span></span><strong data-field="utility">8.95814</strong></div></div>
+    </section>
+  </div>
+</article>
+<article class="ledger-step" id="loaded-3" tabindex="-1" aria-labelledby="title-loaded-3">
+  <p class="terms">本金 100 元，出险概率一半。修理费 30 元，每交 1 元保费，出险赔 1.5 元。</p>
+  <div class="sheet-grid" id="check-states" tabindex="-1">
+    <section class="reading" aria-labelledby="title-loaded-3">
+      <div class="step-label"><span>有加价 · 第 3 / 6 步</span><progress aria-hidden="true" value="3" max="6"></progress></div>
+      <h3 id="title-loaded-3">出险时，手里只少了半元</h3><p>同一张少交 1 元的保单下，出险时保费也省 1 元（+1），但赔款从 30 元降到 1.5×19=28.5 元（−1.5）。两笔一加净变化 −0.5 元，余额为 100−30−19+28.5=79.5 元。</p>
+      <div class="step-equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1.5</mn><mo>=</mo><mo>−</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">1-1.5=-0.5</annotation></semantics></math></span></div>
+      <div class="actions">
+        <a class="action primary" data-forward href="#loaded-4" aria-keyshortcuts="ArrowRight">把变化缩到一分钱 →</a><a class="action" data-previous href="#loaded-2" aria-keyshortcuts="ArrowLeft">上一步</a>
+      </div>
+      <a class="return-to-proof" href="#proof-states">← 回到刚才的算式</a>
+    </section>
+    <section class="accounts" aria-label="两种状态下的财富">
+      <div class="account-top"><span>交给保险公司的保费</span><strong><span data-field="premium">19</span> <small>元</small></strong></div>
+      <div class="accounts-pair">
+        <article class="account safe"><h3><i aria-hidden="true"></i>平安无事</h3>
+          <div class="balance"><strong data-field="safe">81</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="safe" style="width:81%"></i></div>
+          <p class="cashline"><span>本金 100 − 保费</span><b data-field="safe">81</b></p>
+          <p class="cashline"><span>保险赔款</span><b>0</b></p>
+          <p class="delta" data-field="safeDelta">比全保多 1 元</p>
+        </article>
+        <article class="account accident"><h3><i aria-hidden="true"></i>手机摔坏</h3>
+          <div class="balance"><strong data-field="accident">79.5</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="own" style="width:51%"></i><i class="payout" data-bar="payout" style="width:28.5%"></i></div>
+          <p class="cashline"><span>扣修理费与保费后</span><b data-field="ownAfterLoss">51</b></p>
+          <p class="cashline"><span>保险赔款</span><b data-field="payout">28.5</b></p>
+          <p class="delta" data-field="accidentDelta">比全保少 0.5 元</p>
+        </article>
+      </div>
+      <div class="receipt" ><strong>出险余额相对全保的变化</strong><div><span>省保费 <b>+1</b></span><span>减赔款 <b>−1.5</b></span><span>净变化 <b>−0.5</b> 元</span></div></div>
+      <div class="metrics"><div><span>平均财富</span><strong><span data-field="mean">80.25</span> <small>元</small></strong></div><div><span>期望效用 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>W</mi></msqrt></mrow><annotation encoding="application/x-tex">v(W)=\sqrt W</annotation></semantics></math></span></span><strong data-field="utility">8.95814</strong></div></div>
+    </section>
+  </div>
+</article>
+<article class="ledger-step" id="loaded-4" tabindex="-1" aria-labelledby="title-loaded-4">
+  <p class="terms">本金 100 元，出险概率一半。修理费 30 元，每交 1 元保费，出险赔 1.5 元。</p>
+  <div class="sheet-grid" >
+    <section class="reading" aria-labelledby="title-loaded-4">
+      <div class="step-label"><span>有加价 · 第 4 / 6 步</span><progress aria-hidden="true" value="4" max="6"></progress></div>
+      <h3 id="title-loaded-4">少交一分钱，两边各变多少？</h3><p>保费改交 19.99 元：平安多留 0.01 元，出险少领 0.015 元但省 0.01 元保费、净少 0.005 元。按各一半概率加权，平均财富净增 (0.01−0.005)/2=0.0025 元。</p>
+      <div class="step-equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>0.01</mn><mo>−</mo><mn>0.005</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.0025</mn></mrow><annotation encoding="application/x-tex">\tfrac12(0.01-0.005)=0.0025</annotation></semantics></math></span></div>
+      <div class="actions">
+        <a class="action primary" data-forward href="#loaded-5" aria-keyshortcuts="ArrowRight">看全保点的斜率 →</a><a class="action" data-previous href="#loaded-3" aria-keyshortcuts="ArrowLeft">上一步</a>
+      </div>
+      
+    </section>
+    <section class="accounts" aria-label="两种状态下的财富">
+      <div class="account-top"><span>交给保险公司的保费</span><strong><span data-field="premium">19.99</span> <small>元</small></strong></div>
+      <div class="accounts-pair">
+        <article class="account safe"><h3><i aria-hidden="true"></i>平安无事</h3>
+          <div class="balance"><strong data-field="safe">80.01</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="safe" style="width:80.01%"></i></div>
+          <p class="cashline"><span>本金 100 − 保费</span><b data-field="safe">80.01</b></p>
+          <p class="cashline"><span>保险赔款</span><b>0</b></p>
+          <p class="delta" data-field="safeDelta">比全保多 0.01 元</p>
+        </article>
+        <article class="account accident"><h3><i aria-hidden="true"></i>手机摔坏</h3>
+          <div class="balance"><strong data-field="accident">79.995</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="own" style="width:50.01%"></i><i class="payout" data-bar="payout" style="width:29.985%"></i></div>
+          <p class="cashline"><span>扣修理费与保费后</span><b data-field="ownAfterLoss">50.01</b></p>
+          <p class="cashline"><span>保险赔款</span><b data-field="payout">29.985</b></p>
+          <p class="delta" data-field="accidentDelta">比全保少 0.005 元</p>
+        </article>
+      </div>
+      <div class="receipt" ><strong>出险余额相对全保的变化</strong><div><span>省保费 <b>+0.01</b></span><span>减赔款 <b>−0.015</b></span><span>净变化 <b>−0.005</b> 元</span></div></div>
+      <div class="metrics"><div><span>平均财富</span><strong><span data-field="mean">80.0025</span> <small>元</small></strong></div><div><span>期望效用 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>W</mi></msqrt></mrow><annotation encoding="application/x-tex">v(W)=\sqrt W</annotation></semantics></math></span></span><strong data-field="utility">8.94441</strong></div></div>
+    </section>
+  </div>
+</article>
+<article class="ledger-step" id="loaded-5" tabindex="-1" aria-labelledby="title-loaded-5">
+  <p class="terms">本金 100 元，出险概率一半。修理费 30 元，每交 1 元保费，出险赔 1.5 元。</p>
+  <div class="sheet-grid" id="check-slope" tabindex="-1">
+    <section class="reading" aria-labelledby="title-loaded-5">
+      <div class="step-label"><span>有加价 · 第 5 / 6 步</span><progress aria-hidden="true" value="5" max="6"></progress></div>
+      <h3 id="title-loaded-5">全保点上，每一元同样珍贵</h3><p>在全保点 20 元处，两种状态原本都剩 W_F=80 元，边际效用同为 v'(80)>0。对保费求导，在全保点计算增加一小点保费的边际期望效用，得 U'(20)=(0.5×1.5−1)v'(80)=−0.25v'(80)<0：多买就亏效用，少买充分小的一点反而提高效用！</p>
+      <div class="step-equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mn>20</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>0.25</mn><mtext> </mtext><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mn>80</mn><mo stretchy="false">)</mo><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">U&#x27;(20)=-0.25\,v&#x27;(80)&lt;0</annotation></semantics></math></span></div>
+      <div class="actions">
+        <a class="action primary" data-forward href="#loaded-6" aria-keyshortcuts="ArrowRight">判断最优保额 →</a><a class="action" data-previous href="#loaded-4" aria-keyshortcuts="ArrowLeft">上一步</a>
+      </div>
+      <a class="return-to-proof" href="#proof-slope">← 回到刚才的算式</a>
+    </section>
+    <section class="accounts" aria-label="两种状态下的财富">
+      <div class="account-top"><span>交给保险公司的保费</span><strong><span data-field="premium">19.99</span> <small>元</small></strong></div>
+      <div class="accounts-pair">
+        <article class="account safe"><h3><i aria-hidden="true"></i>平安无事</h3>
+          <div class="balance"><strong data-field="safe">80.01</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="safe" style="width:80.01%"></i></div>
+          <p class="cashline"><span>本金 100 − 保费</span><b data-field="safe">80.01</b></p>
+          <p class="cashline"><span>保险赔款</span><b>0</b></p>
+          <p class="delta" data-field="safeDelta">比全保多 0.01 元</p>
+        </article>
+        <article class="account accident"><h3><i aria-hidden="true"></i>手机摔坏</h3>
+          <div class="balance"><strong data-field="accident">79.995</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="own" style="width:50.01%"></i><i class="payout" data-bar="payout" style="width:29.985%"></i></div>
+          <p class="cashline"><span>扣修理费与保费后</span><b data-field="ownAfterLoss">50.01</b></p>
+          <p class="cashline"><span>保险赔款</span><b data-field="payout">29.985</b></p>
+          <p class="delta" data-field="accidentDelta">比全保少 0.005 元</p>
+        </article>
+      </div>
+      <div class="receipt" ><strong>出险余额相对全保的变化</strong><div><span>省保费 <b>+0.01</b></span><span>减赔款 <b>−0.015</b></span><span>净变化 <b>−0.005</b> 元</span></div></div>
+      <div class="metrics"><div><span>平均财富</span><strong><span data-field="mean">80.0025</span> <small>元</small></strong></div><div><span>期望效用 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>W</mi></msqrt></mrow><annotation encoding="application/x-tex">v(W)=\sqrt W</annotation></semantics></math></span></span><strong data-field="utility">8.94441</strong></div></div>
+    </section>
+  </div>
+</article>
+<article class="ledger-step" id="loaded-6" tabindex="-1" aria-labelledby="title-loaded-6">
+  <p class="terms">本金 100 元，出险概率一半。修理费 30 元，每交 1 元保费，出险赔 1.5 元。</p>
+  <div class="sheet-grid" >
+    <section class="reading" aria-labelledby="title-loaded-6">
+      <div class="step-label"><span>有加价 · 第 6 / 6 步</span><progress aria-hidden="true" value="6" max="6"></progress></div>
+      <h3 id="title-loaded-6">最优保费落在全保点左边</h3><p>先看局部变化为什么能提高效用：在全保点 x_F=20 处，因 v'(80)>0 且 pλ−1=−0.25<0，算得 U'(x_F)=−0.25v'(80)<0；从 x_F 往左少买足够小的一点保费，期望效用 U(x) 就会比全保效用 U(x_F) 严格更大（这里直接比较的是期望效用 U，不能只看平均财富增加就下结论）。再看全保点右侧的所有可行保费 x∈(x_F, 100]：由于两种状态财富 W_0(x)=100−x 与 W_1(x)=70+0.5x 对保费 x 线性，而 v 是凹函数，复合后的 U(x) 关于 x 也是凹函数；凹函数在任意点右侧的函数值都不会高过该点切线，结合 U'(x_F)<0，对所有 x>x_F 都有 U(x) ≤ U(x_F)+U'(x_F)(x−x_F) < U(x_F)。可行区间 [0,100] 上存在最大值点，且 U(x) 在左侧可超过 U(x_F)、在右侧全严格低于 U(x_F)，因此最优保费必满足 x*<x_F。</p>
+      <div class="step-equation"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>&lt;</mo><msub><mi>x</mi><mi>F</mi></msub><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mi>λ</mi><msup><mi>x</mi><mo>∗</mo></msup><mo>&lt;</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">x^*&lt;x_F\;\Longrightarrow\;\lambda x^*&lt;D</annotation></semantics></math></span></div>
+      <div class="actions">
+        <a class="action primary" data-forward href="#solution" aria-keyshortcuts="ArrowRight">看完整书写答案 →</a><a class="action" data-previous href="#loaded-5" aria-keyshortcuts="ArrowLeft">上一步</a>
+      </div>
+      
+    </section>
+    <section class="accounts" aria-label="两种状态下的财富">
+      <div class="account-top"><span>交给保险公司的保费</span><strong><span data-field="premium">19.99</span> <small>元</small></strong></div>
+      <div class="accounts-pair">
+        <article class="account safe"><h3><i aria-hidden="true"></i>平安无事</h3>
+          <div class="balance"><strong data-field="safe">80.01</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="safe" style="width:80.01%"></i></div>
+          <p class="cashline"><span>本金 100 − 保费</span><b data-field="safe">80.01</b></p>
+          <p class="cashline"><span>保险赔款</span><b>0</b></p>
+          <p class="delta" data-field="safeDelta">比全保多 0.01 元</p>
+        </article>
+        <article class="account accident"><h3><i aria-hidden="true"></i>手机摔坏</h3>
+          <div class="balance"><strong data-field="accident">79.995</strong> 元</div>
+          <div class="bar" aria-hidden="true"><i data-bar="own" style="width:50.01%"></i><i class="payout" data-bar="payout" style="width:29.985%"></i></div>
+          <p class="cashline"><span>扣修理费与保费后</span><b data-field="ownAfterLoss">50.01</b></p>
+          <p class="cashline"><span>保险赔款</span><b data-field="payout">29.985</b></p>
+          <p class="delta" data-field="accidentDelta">比全保少 0.005 元</p>
+        </article>
+      </div>
+      <div class="receipt" ><strong>出险余额相对全保的变化</strong><div><span>省保费 <b>+0.01</b></span><span>减赔款 <b>−0.015</b></span><span>净变化 <b>−0.005</b> 元</span></div></div>
+      <div class="metrics"><div><span>平均财富</span><strong><span data-field="mean">80.0025</span> <small>元</small></strong></div><div><span>期望效用 · <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>W</mi></msqrt></mrow><annotation encoding="application/x-tex">v(W)=\sqrt W</annotation></semantics></math></span></span><strong data-field="utility">8.94441</strong></div></div>
+    </section>
+  </div>
+</article>
+
+  <p class="sr" id="announcement" role="status" aria-atomic="true"></p>
+</section>
+</div>
+<section class="lesson-panel proof-section" aria-labelledby="solution">
+  <header class="proof-head"><div><p class="eyebrow">习题 3.9</p><h2 id="solution" tabindex="-1">完整书写答案</h2></div><label class="notes-control"><input type="checkbox" id="notes" checked>显示思路旁注</label></header>
+    <div class="manuscript">
+    <h3>列出两种状态的财富</h3>
+    <div class="answer-line" id="proof-states" tabindex="-1"><div>设 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>p</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;p&lt;1</annotation></semantics></math></span>，<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D&gt;0</annotation></semantics></math></span>、<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda&gt;0</annotation></semantics></math></span>，可选保费 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math></span>（且假定全保保费可行）。不论是否出险都须先交保费 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>，故平安、出险时的净财富分别为
+      <div class="equations"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>=</mo><mi>w</mi><mo>−</mo><mi>x</mi><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">W_0=w-x,</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>1</mn></msub><mo>=</mo><mi>w</mi><mo>−</mo><mi>D</mi><mo>−</mo><mi>x</mi><mo>+</mo><mi>λ</mi><mi>x</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">W_1=w-D-x+\lambda x.</annotation></semantics></math></span></div></div>
+      <p class="aside">保费在两种状态都要扣一次，所以出险余额是本金减损失、再减保费、最后加赔款。<a href="#check-states">核对两笔余额 ↗</a></p></div>
+    <div class="answer-line"><div>设偏好由伯努利效用函数 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> 表示，则选择保费 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 的期望效用为
+      <div class="equations"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><mi>v</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>p</mi><mi>v</mi><mo stretchy="false">(</mo><msub><mi>W</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">U(x)=(1-p)v(W_0)+pv(W_1).</annotation></semantics></math></span></div></div><p class="aside">先算两种状态各自财富的效用，再按概率加权；风险厌恶对应 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> 为凹函数。</p></div>
+    <h3>（a）公平价下，全保是一个最优解</h3>
+    <div class="answer-line" id="proof-fair" tabindex="-1"><div>由期望利润为零得 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p\lambda=1</annotation></semantics></math></span>。对任意可行的保费 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>，期望财富为
+      <div class="equations"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo stretchy="false">[</mo><mi>W</mi><mo stretchy="false">]</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><msub><mi>W</mi><mn>0</mn></msub><mo>+</mo><mi>p</mi><msub><mi>W</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">E[W]=(1-p)W_0+pW_1</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>w</mi><mo>−</mo><mi>p</mi><mi>D</mi><mo>+</mo><mo stretchy="false">(</mo><mi>p</mi><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>x</mi><mo>=</mo><mi>w</mi><mo>−</mo><mi>p</mi><mi>D</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">=w-pD+(p\lambda-1)x=w-pD.</annotation></semantics></math></span></div></div><p class="aside">因为每多交 1 元保费，期望赔款正好增加 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>λ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p\lambda=1</annotation></semantics></math></span> 元，所以均值与保费 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 无关。<a href="#check-fair">核对共同均值 ↗</a></p></div>
+    <div class="answer-line"><div>风险厌恶蕴含 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> 为凹函数，由詹森不等式（Jensen's inequality）得
+      <div class="equations"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>E</mi><mo stretchy="false">[</mo><mi>v</mi><mo stretchy="false">(</mo><mi>W</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>≤</mo><mi>v</mi><mo stretchy="false">(</mo><mi>E</mi><mo stretchy="false">[</mo><mi>W</mi><mo stretchy="false">]</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(x)=E[v(W)]\le v(E[W])</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mi>p</mi><mi>D</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">=v(w-pD).</annotation></semantics></math></span></div></div><p class="aside">不等式右边是不随 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 变化的常数上界：谁能取到它，谁就是最优。</p></div>
+    <div class="answer-line"><div>取全额保险保费 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>F</mi></msub><mo>=</mo><mfrac><mi>D</mi><mi>λ</mi></mfrac><mo>=</mo><mi>p</mi><mi>D</mi></mrow><annotation encoding="application/x-tex">x_F=\frac{D}{\lambda}=pD</annotation></semantics></math></span>，则赔款 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msub><mi>x</mi><mi>F</mi></msub><mo>=</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\lambda x_F=D</annotation></semantics></math></span>，两状态财富相等：
+      <div class="equations"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>=</mo><msub><mi>W</mi><mn>1</mn></msub><mo>=</mo><mi>w</mi><mo>−</mo><mi>p</mi><mi>D</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">W_0=W_1=w-pD.</annotation></semantics></math></span></div>故 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>F</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>w</mi><mo>−</mo><mi>p</mi><mi>D</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(x_F)=v(w-pD)</annotation></semantics></math></span> 达到上述上界，全保最优。若 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> 严格凹（严格风险厌恶），由詹森严格不等式知唯一最优。</div><p class="aside">教材第（a）问只给“风险厌恶”故全保为最优解之一；加严格凹性后其他使 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo mathvariant="normal">≠</mo><msub><mi>W</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">W_0\neq W_1</annotation></semantics></math></span> 的保费严格更差，唯一性才成立。</p></div>
+    <h3>（b）有加价时，最优保额严格低于损失</h3>
+    <div class="answer-line"><div>设 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>λ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p\lambda&lt;1</annotation></semantics></math></span>。严格风险厌恶要求 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> 严格凹；同时补充可微且全保财富处边际效用为正 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>W</mi><mi>F</mi></msub><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v&#x27;(W_F)&gt;0</annotation></semantics></math></span>，其中全保点记为
+      <div class="equations"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>F</mi></msub><mo>=</mo><mfrac><mi>D</mi><mi>λ</mi></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>W</mi><mi>F</mi></msub><mo>=</mo><mi>w</mi><mo>−</mo><msub><mi>x</mi><mi>F</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">x_F=\frac{D}{\lambda},\qquad W_F=w-x_F.</annotation></semantics></math></span></div></div><p class="aside"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>W</mi><mi>F</mi></msub><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v&#x27;(W_F)&gt;0</annotation></semantics></math></span> 表示在全保财富处多一元钱仍带来正的边际效用（注意风险厌恶只保证凹性，不自动保证效用递增，须显式保留该正斜率假设）；下面求斜率时，正是这一正因子与前项负因子 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>λ</mi><mo>−</mo><mn>1</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p\lambda-1&lt;0</annotation></semantics></math></span> 相乘决定乘积符号为负。</p></div>
+    <div class="answer-line"><div>按链式法则对保费 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 求导，得
+      <div class="equations"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>W</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U&#x27;(x)=-(1-p)v&#x27;(W_0)</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mpadded height="0px" depth="0px"><mphantom><msup><mi>U</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mphantom></mpadded><mrow></mrow><mo>+</mo><mi>p</mi><mo stretchy="false">(</mo><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>W</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\hphantom{U&#x27;(x)}{}+p(\lambda-1)v&#x27;(W_1).</annotation></semantics></math></span></div></div><p class="aside">多交 1 元保费：平安时净少 1 元；出险时多领 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> 元但也多交 1 元，故净变化是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lambda-1</annotation></semantics></math></span>。</p></div>
+    <div class="answer-line" id="proof-slope" tabindex="-1"><div>在全保点 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">x_F</annotation></semantics></math></span> 处 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo>=</mo><msub><mi>W</mi><mn>1</mn></msub><mo>=</mo><msub><mi>W</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">W_0=W_1=W_F</annotation></semantics></math></span>，两个边际效用相等可提取公因式：
+      <div class="equations"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>F</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>p</mi><mi>λ</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>W</mi><mi>F</mi></msub><mo stretchy="false">)</mo><mo>&lt;</mo><mn>0.</mn></mrow><annotation encoding="application/x-tex">U&#x27;(x_F)=(p\lambda-1)v&#x27;(W_F)&lt;0.</annotation></semantics></math></span></div>故对充分小的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math></span>，有 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>F</mi></msub><mo>−</mo><mi>ε</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mi>U</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>F</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(x_F-\varepsilon)&gt;U(x_F)</annotation></semantics></math></span>，说明全保不是最优。</div><p class="aside">因 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>λ</mi><mo>−</mo><mn>1</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p\lambda-1&lt;0</annotation></semantics></math></span> 且 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>W</mi><mi>F</mi></msub><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">v&#x27;(W_F)&gt;0</annotation></semantics></math></span>，导数严格为负，说明少买一点点效用就严格上升。<a href="#check-slope">核对全保点的斜率 ↗</a></p></div>
+    <div class="answer-line"><div>由于 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mn>0</mn></msub><mo separator="true">,</mo><msub><mi>W</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">W_0,W_1</annotation></semantics></math></span> 均为 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> 的仿射函数且 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> 凹，合成函数 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(x)</annotation></semantics></math></span> 在可行区间上为凹函数。对任意可行 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><msub><mi>x</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">x&gt;x_F</annotation></semantics></math></span>，凹函数切线上界给出
+      <div class="equations"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>U</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>F</mi></msub><mo stretchy="false">)</mo><mo>+</mo><msup><mi>U</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><msub><mi>x</mi><mi>F</mi></msub><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>F</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">U(x)\le U(x_F)+U&#x27;(x_F)(x-x_F)</annotation></semantics></math></span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>&lt;</mo><mi>U</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>F</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">&lt;U(x_F).</annotation></semantics></math></span></div>
+      结合前一步排除 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">x_F</annotation></semantics></math></span> 本身，任何最优保费必满足 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><msup><mi>x</mi><mo>∗</mo></msup><mo>&lt;</mo><msub><mi>x</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">0\le x^*&lt;x_F</annotation></semantics></math></span>，即 <strong><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msup><mi>x</mi><mo>∗</mo></msup><mo>&lt;</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">\lambda x^*&lt;D</annotation></semantics></math></span></strong>。</div><p class="aside">注意凹函数上界把所有超额投保 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><msub><mi>x</mi><mi>F</mi></msub></mrow><annotation encoding="application/x-tex">x&gt;x_F</annotation></semantics></math></span> 一次性排除，且角点零保险 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x^*=0</annotation></semantics></math></span> 也是允许的。</p></div>
+  </div>
+  <details class="condition"><summary>第二问为什么必须补充“效用随财富递增（v' > 0）”？</summary>
+  <p>教材对风险厌恶的定义只要求优选期望值而非随机彩票（对应凹效用 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>），不一定强制财富越多越好。若取严格凹但递减的 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><msup><mi>z</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">v(z)=-z^2</annotation></semantics></math></span>（<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z&gt;0</annotation></semantics></math></span>），令 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">w=10</annotation></semantics></math></span>、<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">D=2</annotation></semantics></math></span>、<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">p=\frac{1}{5}</annotation></semantics></math></span>、<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">\lambda=4</annotation></semantics></math></span>（<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>λ</mi><mo>=</mo><mfrac><mn>4</mn><mn>5</mn></mfrac><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p\lambda=\frac{4}{5}&lt;1</annotation></semantics></math></span>），求导得 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>U</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>32</mn><mo>−</mo><mn>26</mn><mi>x</mi></mrow><mn>5</mn></mfrac></mrow><annotation encoding="application/x-tex">U&#x27;(x)=\frac{32-26x}{5}</annotation></semantics></math></span>，最优解反而落在 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mn>16</mn><mn>13</mn></mfrac></mrow><annotation encoding="application/x-tex">x^*=\frac{16}{13}</annotation></semantics></math></span>，赔款 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><msup><mi>x</mi><mo>∗</mo></msup><mo>=</mo><mfrac><mn>64</mn><mn>13</mn></mfrac><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\lambda x^*=\frac{64}{13}&gt;2</annotation></semantics></math></span>（超额保险）。因此必须明确财富效用递增，该结论才成立。</p>
+  <a href="lesson-3-5.html?case=p9&amp;phase=0">查看原题效用曲线和反例 ↗</a></details>
+
+  <nav class="panel-nav" aria-label="答卷导航"><a href="#loaded-6">← 回到最后一步</a><a class="action primary" href="#practice">做迁移练习 →</a></nav>
+</section>
+<section class="lesson-panel practice-panel" id="practice" tabindex="-1" aria-labelledby="practice-title">
+ <div class="practice">
+  <div><p class="eyebrow">迁移练习</p><h2 id="practice-title" tabindex="-1">换一份保单</h2><p>手上有 120 元，摔坏手机损失 24 元，事故概率一半。每交 1 元，出险赔 1.2 元。全保要交 20 元。如果只交 19 元，两种日子各剩多少？</p></div>
+  <form id="practice-form"><div class="answer-pair"><label>平安剩多少元<input name="safe" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off"></label><label>出险剩多少元<input name="accident" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off"></label></div>
+  <label class="method">在全保点少买一点，怎样判断效用变化？<select name="method"><option value="">选择做法</option><option value="mean">只比较平均财富</option><option value="slope">求期望效用在全保点的导数</option></select></label>
+  <div class="practice-actions"><button class="primary" type="submit" hidden disabled>核对我的账</button></div>
+  <p id="feedback" class="feedback" role="status"></p>
+  <details id="worked"><summary id="show-answer">看解题步骤</summary><strong>平安剩 101 元，出险剩 99.8 元。</strong><p>交 19 元后先剩 101 元。出险还要付 24 元修理费，同时收到 22.8 元赔款。在全保点两边都剩 100 元，少交一点的边际效用变化是 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>0.5</mn><mo>×</mo><mn>1.2</mn><mo stretchy="false">)</mo><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mn>100</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.4</mn><msup><mi>v</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mn>100</mn><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(1-0.5\times1.2)v&#x27;(100)=0.4v&#x27;(100)&gt;0</annotation></semantics></math></span>。</p></details></form>
+ </div>
+ <nav class="panel-nav" aria-label="练习导航"><a href="#solution">← 回到书写答案</a></nav>
+</section>
+
+</main>
+<footer class="wrap foot"><div><strong>教材与算例</strong><p>Osborne–Rubinstein，《Models in Microeconomic Theory》，第 3 章习题 9，印刷页 43。手机维修情境、数值与讲解为本站自主构造。</p></div><nav aria-label="相关资源"><a id="download" href="insurance-3-9.html" download="习题3.9-保险的两本账.html">下载离线 HTML ↓</a><a href="https://github.com/g65f8vmz94-coder/microeconomics-atlas">开源代码 ↗</a><a href="lesson-3-5.html">回到第 3.5 节 ↗</a><a href="review-3.html#p3.9">4h 速通命题与批注 ↗</a></nav></footer>
+<script type="text/plain" id="amicro-license">MIT License
+
+Copyright (c) 2026 SYED  SUBHAN UDDIN
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</script>
+<script>/* Adapted from Amicro registry/lib/presets.ts and AiPromptChips entrance/tap design.
+ * Copyright (c) 2026 SYED SUBHAN UDDIN, MIT. See licenses/AMICRO-LICENSE.txt.
+ * Native Web Animations adapter; no unneeded React runtime or hover dependency.
+ */
+(() => {
+ const presets={snappy:{stiffness:400,damping:28,mass:.8},smooth:{stiffness:220,damping:24,mass:1},gentle:{stiffness:120,damping:14,mass:1}};
+ const device=matchMedia('(prefers-reduced-motion: reduce)'),active=new Set(),listeners=new Set();
+ let preference='auto';try{preference=localStorage.getItem('micro-motion-preference')==='reduce'?'reduce':'auto'}catch{}
+ const reduced={get matches(){return preference==='reduce'||device.matches},addEventListener(type,fn){if(type==='change')listeners.add(fn)},removeEventListener(type,fn){if(type==='change')listeners.delete(fn)}};
+ function notify(){document.documentElement.dataset.motion=reduced.matches?'reduced':'normal';for(const fn of listeners)fn({type:'change',matches:reduced.matches,media:device.media})}
+ function setPreference(value){preference=value==='reduce'?'reduce':'auto';try{localStorage.setItem('micro-motion-preference',preference)}catch{}notify()}
+ device.addEventListener('change',notify);notify();
+ function response(t,p=presets.smooth){const w0=Math.sqrt(p.stiffness/p.mass),z=p.damping/(2*Math.sqrt(p.stiffness*p.mass)),wd=w0*Math.sqrt(1-z*z);return 1-Math.exp(-z*w0*t)*(Math.cos(wd*t)+z*w0/wd*Math.sin(wd*t))}
+ function reveal(el,distance=8){if(reduced.matches||!el.animate)return;const frames=Array.from({length:61},(_,i)=>{const r=i===60?1:response(i/60*.7);return {opacity:Math.min(1,i/12),transform:`translateY(${distance*(1-r)}px)`,offset:i/60}});const a=el.animate(frames,{duration:700,easing:'linear'});active.add(a);a.onfinish=()=>active.delete(a)}
+ function tap(el){if(reduced.matches||!el.animate)return;const a=el.animate([{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'});active.add(a);a.onfinish=()=>active.delete(a)}
+ document.addEventListener('click',e=>{const el=e.target.closest('button,.chapter-link');if(el)tap(el)});
+ reduced.addEventListener('change',()=>{if(reduced.matches){active.forEach(a=>a.finish());active.clear()}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){active.forEach(a=>a.finish());active.clear()}});
+ // Retain keyed chart objects when their coordinates change. New/deleted edges
+ // are faded; matching endpoints are never interpolated into a different pair.
+ function chart(container,markup){
+  const chartResponse=(el,t)=>el.dataset.motionClamp==='true'?Math.min(1,Math.max(0,response(t))):response(t);
+  const old=container.querySelector('svg');
+  if(!old||reduced.matches){container.innerHTML=markup;return}
+  const nextViewBox=markup.match(/viewBox="([^"]+)"/)?.[1];
+  if(nextViewBox&&old.getAttribute('viewBox')!==nextViewBox){container.innerHTML=markup;return}
+  const previous=new Map([...old.querySelectorAll('[data-motion]')].map(el=>{
+   const computed=getComputedStyle(el);let tx=0,ty=0;
+   if(el.tagName==='text'){const m=(computed.transform||'').match(/^matrix\(([^)]+)\)$/);if(m){const v=m[1].split(',').map(Number);if(v[0]===1&&v[1]===0&&v[2]===0&&v[3]===1){tx=v[4];ty=v[5]}}}
+   return [el.dataset.motion,{...Object.fromEntries(['x','y','width','height','cx','cy','x1','y1','x2','y2'].map(k=>{const value=Number(el.getAttribute(k)||0),visible=parseFloat(computed.getPropertyValue(k));return[k,el.tagName==='text'&&(k==='x'||k==='y')?value+(k==='x'?tx:ty):Number.isFinite(visible)?visible:value]})),fill:computed.fill,stroke:computed.stroke,opacity:computed.opacity,text:el.textContent}];
+  }));
+  container.innerHTML=markup;
+  for(const el of container.querySelectorAll('[data-motion]')){
+   const before=previous.get(el.dataset.motion);
+   if(!before){const a=el.animate([{opacity:0},{opacity:1}],{duration:240});active.add(a);a.onfinish=()=>active.delete(a);continue}
+   const geometry=el.tagName==='rect'?['x','y','width','height']:el.tagName==='circle'?['cx','cy']:el.tagName==='line'?['x1','y1','x2','y2']:[];
+   if(geometry.length){
+    // SVG geometry stays in viewBox units. Screen-pixel FLIP transforms would
+    // drift under mobile scaling and move a bar's origin when scaling height.
+    const after=Object.fromEntries(geometry.map(k=>[k,Number(el.getAttribute(k)||0)]));
+    const frames=Array.from({length:41},(_,i)=>{const r=i===40?1:chartResponse(el,i/40*.55),frame={offset:i/40};for(const k of geometry){const value=before[k]+(after[k]-before[k])*r;frame[k]=(k==='width'||k==='height'?Math.max(0,value):value)+'px'}return frame});
+    for(const [a,b] of [[0,1],[40,0]]){const frame=frames[a];frame.fill=b?before.fill:getComputedStyle(el).fill;frame.stroke=b?before.stroke:getComputedStyle(el).stroke;frame.opacity=b?before.opacity:getComputedStyle(el).opacity;}
+    const a=el.animate(frames,{duration:550,easing:'linear'});active.add(a);a.onfinish=()=>active.delete(a);
+   }else if(el.tagName==='text'&&!el.hasAttribute('transform')&&(before.x!==Number(el.getAttribute('x')||0)||before.y!==Number(el.getAttribute('y')||0))){
+    // SVG text does not animate its x/y attributes as CSS geometry. Translate
+    // by user-coordinate differences, retaining an interrupted translation.
+    const dx=before.x-Number(el.getAttribute('x')||0),dy=before.y-Number(el.getAttribute('y')||0),frames=Array.from({length:41},(_,i)=>{const r=i===40?1:chartResponse(el,i/40*.55);return {offset:i/40,transform:`translate(${dx*(1-r)}px,${dy*(1-r)}px)`,opacity:before.text===el.textContent?1:Math.min(1,i/28)}});
+    const a=el.animate(frames,{duration:550,easing:'linear'});active.add(a);a.onfinish=()=>active.delete(a);
+   }else if(el.tagName==='text'&&before.text!==el.textContent){
+    const a=el.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'});active.add(a);a.onfinish=()=>active.delete(a);
+   }
+  }
+ }
+ function pauseCharts(){for(const a of active)if(a.effect?.target?.closest?.('#plot'))a.pause();}
+ function resumeCharts(){for(const a of active)if(a.effect?.target?.closest?.('#plot')&&a.playState==='paused')a.play();}
+ window.microMotion={presets,response,reveal,chart,reduced,setPreference,pauseCharts,resumeCharts,get preference(){return preference}};
+ document.querySelectorAll('.entrance').forEach(el=>reveal(el));
+})();
+</script>
+<script>(()=>{ const contracts = {
+  loaded: {
+    wealth: 100, loss: 30, probability: 0.5, rate: 1.5,
+    label: '有加价', scope: '修理费 30 元，每交 1 元保费，出险赔 1.5 元。',
+    steps: [
+      {premium: 20, title: '全保时，两天都剩 80 元', note: '初始 100 元，交 20 元保费后，平安那天剩 100−20=80 元；出险那天扣 30 元修理费、再收 1.5×20=30 元赔款，也剩 100−30−20+30=80 元。', math: '100-20-30+30=80', next: '少交 1 元'},
+      {premium: 19, title: '平安时，省下的 1 元归自己', note: '保费从 20 元减到 19 元。平安那天只交 19 元保费、无损失无赔款，余额变成 100−19=81 元，比全保正好多了省下的 1 元。', math: '100-19=81', next: '算出险的净变化'},
+      {premium: 19, title: '出险时，手里只少了半元', note: '同一张少交 1 元的保单下，出险时保费也省 1 元（+1），但赔款从 30 元降到 1.5×19=28.5 元（−1.5）。两笔一加净变化 −0.5 元，余额为 100−30−19+28.5=79.5 元。', math: '1-1.5=-0.5', next: '把变化缩到一分钱'},
+      {premium: 19.99, title: '少交一分钱，两边各变多少？', note: '保费改交 19.99 元：平安多留 0.01 元，出险少领 0.015 元但省 0.01 元保费、净少 0.005 元。按各一半概率加权，平均财富净增 (0.01−0.005)/2=0.0025 元。', math: String.raw`\tfrac12(0.01-0.005)=0.0025`, next: '看全保点的斜率'},
+      {premium: 19.99, title: '全保点上，每一元同样珍贵', note: '在全保点 20 元处，两种状态原本都剩 W_F=80 元，边际效用同为 v\'(80)>0。对保费求导，在全保点计算增加一小点保费的边际期望效用，得 U\'(20)=(0.5×1.5−1)v\'(80)=−0.25v\'(80)<0：多买就亏效用，少买充分小的一点反而提高效用！', math: String.raw`U'(20)=-0.25\,v'(80)<0`, next: '判断最优保额'},
+      {premium: 19.99, title: '最优保费落在全保点左边', note: '先看局部变化为什么能提高效用：在全保点 x_F=20 处，因 v\'(80)>0 且 pλ−1=−0.25<0，算得 U\'(x_F)=−0.25v\'(80)<0；从 x_F 往左少买足够小的一点保费，期望效用 U(x) 就会比全保效用 U(x_F) 严格更大（这里直接比较的是期望效用 U，不能只看平均财富增加就下结论）。再看全保点右侧的所有可行保费 x∈(x_F, 100]：由于两种状态财富 W_0(x)=100−x 与 W_1(x)=70+0.5x 对保费 x 线性，而 v 是凹函数，复合后的 U(x) 关于 x 也是凹函数；凹函数在任意点右侧的函数值都不会高过该点切线，结合 U\'(x_F)<0，对所有 x>x_F 都有 U(x) ≤ U(x_F)+U\'(x_F)(x−x_F) < U(x_F)。可行区间 [0,100] 上存在最大值点，且 U(x) 在左侧可超过 U(x_F)、在右侧全严格低于 U(x_F)，因此最优保费必满足 x*<x_F。', math: String.raw`x^*<x_F\;\Longrightarrow\;\lambda x^*<D`, next: '看完整书写答案'}
+    ]
+  },
+  fair: {
+    wealth: 100, loss: 40, probability: 0.5, rate: 2,
+    label: '公平价', scope: '修理费 40 元，每交 1 元保费，出险赔 2 元。',
+    steps: [
+      {premium: 0, title: '先算不买保险时的余额', note: '初始 100 元、保费 x=0：平安剩 100−0=100 元，摔坏付 40 元修理费剩 100−40=60 元。两种情况各一半概率，平均剩 (100+60)/2=80 元。', math: String.raw`\tfrac12(100+60)=80`, next: '试交 10 元'},
+      {premium: 10, title: '把 10 元移到更缺钱的日子', note: '交 10 元保费，出险可领 2×10=20 元。于是平安剩 100−10=90 元，出险剩 100−40−10+20=70 元。注意平均还是 (90+70)/2=80 元，只是差距从 40 元缩到 20 元。', math: String.raw`\tfrac12(90+70)=80`, next: '把修理费保足'},
+      {premium: 20, title: '全保让两边的余额相等', note: '交 x_F=D/λ=40/2=20 元，出险赔款 2×20=40 元刚好抵掉全部修理费。平安剩 100−20=80 元，出险也剩 100−40−20+40=80 元，风险完全消除。', math: '100-20-40+40=80', next: '比较三种买法'},
+      {premium: 20, title: '同一个均值，全保取到效用上界', note: '因为期望利润为零（pλ=1），无论买多少，平均财富都恒等于 80 元。对风险厌恶者（凹函数 v），詹森不等式保证 E[v(W)] ≤ v(E[W])=v(80)，而全保恰在无风险点取到等号！', math: String.raw`E[v(W)]\le v(80)=U(20)`, next: '换有加价的保单'}
+    ]
+  }
+};
+
+const transfer = {wealth: 120, loss: 24, probability: 0.5, rate: 1.2};
+
+function ledger(contract, premium) {
+  const {wealth, loss, probability, rate} = contract;
+  const payout = rate * premium;
+  const safe = wealth - premium;
+  const ownAfterLoss = safe - loss;
+  const accident = ownAfterLoss + payout;
+  return {
+    premium, payout, safe, ownAfterLoss, accident,
+    mean: (1 - probability) * safe + probability * accident,
+    utility: (1 - probability) * Math.sqrt(safe) + probability * Math.sqrt(accident)
+  };
+}
+
+function amount(value, digits = 4) {
+  return String(Number(value.toFixed(digits)));
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {contracts, transfer, ledger, amount};
+}
+
+const byId = id => document.getElementById(id);
+const skip = document.querySelector('.ledger-skip');
+let nextFocus = null;
+
+// Earlier chapter links encoded the contract and zero-based step in the query.
+function restoreLegacyStep() {
+  const query = new URLSearchParams(location.search);
+  if ((!query.has('step') && !query.has('plan')) ||
+      (location.hash && !['#ledger', '#step-title', '#step-note', '#step-number', '#terms'].includes(location.hash))) return false;
+  const name = query.get('plan') === 'fair' ? 'fair' : 'loaded';
+  const requested = Number(query.get('step'));
+  const index = Number.isInteger(requested) ? Math.max(0, Math.min(requested, contracts[name].steps.length - 1)) : 0;
+  location.replace('#' + name + '-' + (index + 1));
+  return true;
+}
+
+function syncFragment() {
+  if (restoreLegacyStep()) return;
+  const target = byId(location.hash.slice(1));
+  const step = target?.closest('.ledger-step');
+  skip.href = step ? location.hash : '#ledger';
+  if (target?.id === 'worked') target.open = true;
+  if (step) {
+    byId('announcement').textContent = step.querySelector('.step-label').textContent + '。' +
+      step.querySelector('h3').textContent + '。' + step.querySelector('.reading > p').textContent;
+  }
+  if (nextFocus && step && step.id === nextFocus.id) {
+    const control = step.querySelector(nextFocus.selector) || step.querySelector('[data-forward]');
+    control.focus({preventScroll:true});
+  }
+  nextFocus = null;
+}
+
+document.addEventListener('click', event => {
+  const link = event.target.closest('.actions a');
+  if (link && !event.detail) {
+    nextFocus = {id: link.hash.slice(1), selector: link.hasAttribute('data-previous') ? '[data-previous]' : '[data-forward]'};
+  }
+});
+
+document.addEventListener('keydown', event => {
+  const link = event.target.closest('.actions a');
+  if (!link || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const actions = link.closest('.actions');
+  let destination;
+  if (event.key === 'ArrowRight') destination = actions.querySelector('[data-forward]');
+  else if (event.key === 'ArrowLeft') destination = actions.querySelector('[data-previous]');
+  else if (event.key === ' ') destination = link;
+  else return;
+  event.preventDefault();
+  if (!event.repeat) destination?.click();
+});
+
+window.addEventListener('hashchange', syncFragment);
+window.addEventListener('pageshow', syncFragment);
+syncFragment();
+
+const form = byId('practice-form');
+const submit = form.querySelector('[type=submit]');
+submit.hidden = false;
+submit.disabled = false;
+form.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  const nextField = {safe: form.elements.accident, accident: form.elements.method}[e.target.name];
+  if (nextField) {
+    e.preventDefault();
+    nextField.focus();
+  }
+});
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const result = ledger(transfer, 19);
+  const readNumber = input => {
+    const s = input.value.trim().normalize('NFKC').replace('。', '.');
+    return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(s) ? Number(s) : NaN;
+  };
+  const safe = readNumber(form.elements.safe), accident = readNumber(form.elements.accident);
+  const correct = (a,b) => Math.abs(a-b) < 0.000001;
+  let message;
+  if (!Number.isFinite(safe) || !Number.isFinite(accident)) message = '先在两格各写一个金额，可以带小数。';
+  else if (!correct(safe,result.safe)) message = '先算平安那天。用手上的 120 元减去新保费 19 元，还剩多少？';
+  else if (!correct(accident,result.accident)) message = '平安那笔算对了。出险也先剩 101 元，再付 24 元修理费，加回保险赔的 19 × 1.2 元。';
+  else if (form.elements.method.value !== 'slope') message = '两笔金额都对了。有加价时，平均钱变多，风险也变了。再想想哪种做法能同时考虑两件事。';
+  else message = '两笔账和做法都对了。全保时两种日子都剩 100 元，两边的钱一样珍贵，才可以直接比较第一点保费的得失。';
+  byId('feedback').textContent = message;
+});
+if (location.protocol === 'file:') {
+  const site = 'https://kechengshufang.pages.dev/courses/microeconomics/';
+  if (!location.pathname.endsWith('/insurance-3-9.html')) {
+    for (const a of document.querySelectorAll('a[href^="lesson-"],a[href^="learn-"],a[href^="index."]')) {
+      a.href = new URL(a.getAttribute('href'), site).href;
+    }
+  }
+  byId('download').href = location.pathname;
+}
+
+})();</script>
+</body></html>

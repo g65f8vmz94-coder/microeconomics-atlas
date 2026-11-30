@@ -1,0 +1,43 @@
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+@view-transition { navigation: none; }
+}
+@keyframes atlas-enter {
+from { opacity: 0; transform: translateX(var(--atlas-in, 10px)); }
+}
+@keyframes atlas-leave {
+to { opacity: 0; transform: translateX(var(--atlas-out, -8px)); }
+}
+:root:active-view-transition-type(atlas-back) {
+--atlas-in: -10px;
+--atlas-out: 8px;
+}
+::view-transition { background: var(--paper, #f8f7f1); }
+::view-transition-group(root) { animation-duration: 210ms; }
+::view-transition-old(root) { animation: atlas-leave 85ms ease-out both; }
+::view-transition-new(root) { animation: atlas-enter 125ms ease-out 85ms both; }
+[data-atlas-route-title] { view-transition-name: atlas-route-title; }
+h1[data-atlas-route-title], h2[data-atlas-route-title], h3[data-atlas-route-title] {
+width: fit-content; max-width: 100%;
+}
+strong[data-atlas-route-title], a[data-atlas-route-title]:not(.home-open), span[data-atlas-route-title] {
+display: inline-block; max-width: 100%;
+}
+[data-atlas-route-title="cover"] { view-transition-name: atlas-cover-entry; }
+::view-transition-group(atlas-cover-entry),
+::view-transition-group(atlas-route-title) {
+animation-duration: 230ms;
+animation-timing-function: ease-out;
+}
+::view-transition-old(atlas-route-title),
+::view-transition-new(atlas-route-title) {
+animation-duration: 85ms; animation-timing-function: step-end; animation-fill-mode: both;
+}
+::view-transition-old(atlas-cover-entry), ::view-transition-new(atlas-cover-entry) {
+width: auto; height: auto; max-width: none; max-height: none;
+object-fit: none; object-position: left top; mix-blend-mode: normal; animation-fill-mode: both;
+}
+::view-transition-old(atlas-cover-entry) { animation-duration: 105ms; }
+::view-transition-new(atlas-cover-entry) {
+animation-duration: 145ms; animation-delay: 70ms;
+}

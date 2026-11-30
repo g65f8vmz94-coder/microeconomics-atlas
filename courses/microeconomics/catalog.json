@@ -1,0 +1,5335 @@
+[
+  {
+    "id": "1.1",
+    "title": "偏好关系",
+    "pdfPage": 22,
+    "printedPage": 3,
+    "endPdfPage": 26,
+    "items": [
+      "Definition 1.1",
+      "Definition 1.2",
+      "Definition 1.3",
+      "Definition 1.4",
+      "Definition 1.5"
+    ],
+    "english": "Preferences",
+    "chapter": 1,
+    "chapterTitle": "偏好与效用",
+    "engine": "foundation-lab",
+    "question": "从两两比较到完整排序，完备、传递和对称分别要求什么？",
+    "steps": [
+      "先认清比较对象、箭头方向和哪一条规则正在被检验。",
+      "改变一个关系、参数或证明步骤，跟踪同一对象的状态。",
+      "区分有限反例、一般命题、效用表示与历史调查数据各自能说明的范围。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 教材第1章，原书图形和文字逐项核对。有限集合可以逐项构造效用，无限集合上的表示问题见本节证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "encoding",
+        "label": "问卷与图1.1 三种回答"
+      },
+      {
+        "value": "relationlab",
+        "label": "可编辑关系 自反与等价类"
+      },
+      {
+        "value": "derived",
+        "label": "传递性与等价类分步证明"
+      },
+      {
+        "value": "ordinal",
+        "label": "排序、措辞与选择机会"
+      },
+      {
+        "value": "complete",
+        "label": "定义1.1 完备"
+      },
+      {
+        "value": "transitive",
+        "label": "定义1.2 传递"
+      },
+      {
+        "value": "preference",
+        "label": "定义1.3 偏好"
+      },
+      {
+        "value": "symmetry",
+        "label": "定义1.4 对称与反对称"
+      },
+      {
+        "value": "equivalence",
+        "label": "定义1.5 等价类"
+      }
+    ]
+  },
+  {
+    "id": "1.2",
+    "title": "偏好的形成",
+    "pdfPage": 26,
+    "printedPage": 7,
+    "endPdfPage": 27,
+    "items": [],
+    "english": "Preference formation",
+    "chapter": 1,
+    "chapterTitle": "偏好与效用",
+    "engine": "foundation-lab",
+    "question": "价值、距离、字典序和投票怎样产生不同的关系？",
+    "steps": [
+      "先认清比较对象、箭头方向和哪一条规则正在被检验。",
+      "改变一个关系、参数或证明步骤，跟踪同一对象的状态。",
+      "区分有限反例、一般命题、效用表示与历史调查数据各自能说明的范围。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 教材第1章，原书图形和文字逐项核对。有限集合可以逐项构造效用，无限集合上的表示问题见本节证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "value",
+        "label": "价值函数"
+      },
+      {
+        "value": "distance",
+        "label": "理想点距离"
+      },
+      {
+        "value": "lexformation",
+        "label": "字典式优先"
+      },
+      {
+        "value": "unanimity",
+        "label": "一致同意"
+      },
+      {
+        "value": "majority",
+        "label": "多数循环"
+      }
+    ]
+  },
+  {
+    "id": "1.3",
+    "title": "表达方式与选择实验",
+    "pdfPage": 27,
+    "printedPage": 8,
+    "endPdfPage": 28,
+    "items": [
+      "Definition 1.6",
+      "Example 1.1",
+      "Definition 1.7"
+    ],
+    "english": "An experiment",
+    "chapter": 1,
+    "chapterTitle": "偏好与效用",
+    "engine": "foundation-lab",
+    "question": "同一套餐换个介绍顺序，为什么可能造成排序不一致？",
+    "steps": [
+      "先认清比较对象、箭头方向和哪一条规则正在被检验。",
+      "改变一个关系、参数或证明步骤，跟踪同一对象的状态。",
+      "区分有限反例、一般命题、效用表示与历史调查数据各自能说明的范围。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 教材第1章，原书图形和文字逐项核对。有限集合可以逐项构造效用，无限集合上的表示问题见本节证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "vacation",
+        "label": "度假套餐的表述顺序"
+      },
+      {
+        "value": "questionnaire",
+        "label": "九套餐36对比较"
+      },
+      {
+        "value": "consistency",
+        "label": "简单规则与个人答卷"
+      },
+      {
+        "value": "survey",
+        "label": "2018历史调查与计数"
+      }
+    ]
+  },
+  {
+    "id": "1.4",
+    "title": "效用函数",
+    "pdfPage": 28,
+    "printedPage": 9,
+    "endPdfPage": 32,
+    "items": [
+      "Definition 1.6",
+      "Example 1.1",
+      "Definition 1.7",
+      "Lemma 1.1",
+      "Proposition 1.1",
+      "Example 1.2",
+      "Proposition 1.2",
+      "Proposition 1.3"
+    ],
+    "english": "Utility functions",
+    "chapter": 1,
+    "chapterTitle": "偏好与效用",
+    "engine": "foundation-lab",
+    "question": "有限偏好怎样构造效用，为什么字典序在连续域不行？",
+    "steps": [
+      "先认清比较对象、箭头方向和哪一条规则正在被检验。",
+      "改变一个关系、参数或证明步骤，跟踪同一对象的状态。",
+      "区分有限反例、一般命题、效用表示与历史调查数据各自能说明的范围。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 教材第1章，原书图形和文字逐项核对。有限集合可以逐项构造效用，无限集合上的表示问题见本节证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "utility",
+        "label": "定义1.6 效用表示"
+      },
+      {
+        "value": "example1",
+        "label": "例1.1 四个选项"
+      },
+      {
+        "value": "extrema",
+        "label": "定义1.7 极值"
+      },
+      {
+        "value": "finitelemma",
+        "label": "引理1.1 有限集合极值"
+      },
+      {
+        "value": "construct",
+        "label": "命题1.1 构造效用"
+      },
+      {
+        "value": "cinema",
+        "label": "例1.2 影院座位"
+      },
+      {
+        "value": "infiniteutility",
+        "label": "无限集合的表示与极值"
+      },
+      {
+        "value": "leximpossible",
+        "label": "命题1.2 字典序不可表示"
+      },
+      {
+        "value": "transform",
+        "label": "命题1.3 递增变换"
+      },
+      {
+        "value": "p1",
+        "label": "习题1.1"
+      },
+      {
+        "value": "p2",
+        "label": "习题1.2"
+      },
+      {
+        "value": "p3",
+        "label": "习题1.3"
+      },
+      {
+        "value": "p4",
+        "label": "习题1.4"
+      },
+      {
+        "value": "p5",
+        "label": "习题1.5"
+      },
+      {
+        "value": "p6",
+        "label": "习题1.6"
+      },
+      {
+        "value": "p7",
+        "label": "习题1.7"
+      },
+      {
+        "value": "p8",
+        "label": "习题1.8"
+      },
+      {
+        "value": "p9",
+        "label": "习题1.9"
+      }
+    ]
+  },
+  {
+    "id": "2.1",
+    "title": "选择与理性选择",
+    "pdfPage": 36,
+    "printedPage": 17,
+    "endPdfPage": 37,
+    "items": [
+      "Definition 2.1",
+      "Definition 2.2"
+    ],
+    "english": "Choice and rational choice",
+    "chapter": 2,
+    "chapterTitle": "选择",
+    "engine": "choice-lab",
+    "question": "选择函数记录了哪些菜单；偏好与观察到的行为怎样区分？",
+    "steps": [
+      "先给每个非空菜单指定一项，区分已观察的回答与完整函数。",
+      "把实际机会、看到的机会与心里排序分开改变，核对三条假设。",
+      "用效用最大化和二选一见证接上一般推理，技术理性不评价偏好内容。"
+    ],
+    "boundary": "Osborne–Rubinstein §2.1，印刷17—18页；自主工作情境与数值例子、无限菜单边界与后续2.2—2.3对照分别标注。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "choiceproblem",
+        "label": "定义2.1 完整选择函数"
+      },
+      {
+        "value": "rationalaction",
+        "label": "求职：偏好、机会与意识"
+      },
+      {
+        "value": "utilitychoice",
+        "label": "效用最大化与存在性"
+      },
+      {
+        "value": "strictidentify",
+        "label": "不同严格偏好的二选一见证"
+      },
+      {
+        "value": "rationalmeaning",
+        "label": "理性的技术含义"
+      }
+    ]
+  },
+  {
+    "id": "2.2",
+    "title": "选择的理性化",
+    "pdfPage": 37,
+    "printedPage": 18,
+    "endPdfPage": 40,
+    "items": [
+      "Definition 2.2",
+      "Example 2.1",
+      "Example 2.2",
+      "Example 2.3",
+      "Example 2.4",
+      "Definition 2.3",
+      "Proposition 2.1"
+    ],
+    "english": "Rationalizing choice",
+    "chapter": 2,
+    "chapterTitle": "选择",
+    "engine": "choice-lab",
+    "question": "能否用同一张固定排序解释所有菜单里的选择？",
+    "steps": [
+      "先记录每次选择；同一偏好要同时解释所有菜单，且被选项唯一最好。",
+      "改变一行观察或候选排序，追踪由选择强制的严格比较与闭环来源。",
+      "检查中位、菜品品质和聚会社交含义的备选定义；新模型与原模型分别判断。"
+    ],
+    "boundary": "Osborne–Rubinstein §2.2，印刷18—21页。原文价格、给定条件与解释序保留；部分观察和完整函数、原备选与细分方案、自主变体分别标注。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "rationalize",
+        "label": "定义2.2 可理性化"
+      },
+      {
+        "value": "example1",
+        "label": "例2.1 三选项"
+      },
+      {
+        "value": "median",
+        "label": "例2.2 中位选项"
+      },
+      {
+        "value": "restaurant",
+        "label": "例2.3 餐馆菜单"
+      },
+      {
+        "value": "party",
+        "label": "例2.4 聚会邀请"
+      }
+    ]
+  },
+  {
+    "id": "2.3",
+    "title": "收缩一致性 α",
+    "pdfPage": 40,
+    "printedPage": 21,
+    "endPdfPage": 41,
+    "items": [
+      "Example 2.4",
+      "Definition 2.3",
+      "Proposition 2.1",
+      "Proposition 2.2",
+      "Definition 2.4"
+    ],
+    "english": "Property alpha",
+    "chapter": 2,
+    "chapterTitle": "选择",
+    "engine": "choice-lab",
+    "question": "删掉未选的选项，原赢家为何应保持？",
+    "steps": [
+      "先核对菜单真包含和原赢家保留；前提不成立时不能记作α反例。",
+      "从同一偏好的唯一最好证明α，再区分部分记录与完整函数。",
+      "有限集合逐轮选出并删除；对任意目标菜单找其最早成员，用剩余尾集与α完成证明。"
+    ],
+    "boundary": "Osborne–Rubinstein §2.3，印刷21—22页；命题2.1不要求有限，命题2.2的本节构造证明以有限X、完整合法函数和全域α为前提。原文三个反例与自主购物比喻、有限样例及部分记录诊断分别标注。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "alpha",
+        "label": "定义2.3 性质α"
+      },
+      {
+        "value": "rationalalpha",
+        "label": "命题2.1 理性化推出α"
+      },
+      {
+        "value": "constructrank",
+        "label": "命题2.2 从α构造排序"
+      }
+    ]
+  },
+  {
+    "id": "2.4",
+    "title": "满意即可",
+    "pdfPage": 41,
+    "printedPage": 22,
+    "endPdfPage": 42,
+    "items": [
+      "Proposition 2.2",
+      "Definition 2.4",
+      "Proposition 2.3"
+    ],
+    "english": "Satisficing",
+    "chapter": 2,
+    "chapterTitle": "选择",
+    "engine": "choice-lab",
+    "question": "遇到第一个“够好”的人就停，能由固定排序解释吗？",
+    "steps": [
+      "先预测第一个过线的人；若没人过线，注意最后一位。",
+      "先逐位面试，再看合格者如何顺排、不合格者如何倒排。每个示例内固定评分、门槛和顺序。",
+      "对任意非空菜单分两种情况证明；全表核对与一般论证分开。"
+    ],
+    "boundary": "Osborne–Rubinstein §2.4，印刷22—23页；固定评分、门槛和总顺序，等号合格，无合格者取最后一项。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "satisficing",
+        "label": "定义2.4 满意原则"
+      },
+      {
+        "value": "satisficingrank",
+        "label": "命题2.3 固定排序"
+      }
+    ]
+  },
+  {
+    "id": "2.5",
+    "title": "抽钱泵",
+    "pdfPage": 42,
+    "printedPage": 23,
+    "endPdfPage": 43,
+    "items": [
+      "Proposition 2.3"
+    ],
+    "english": "The money pump argument",
+    "chapter": 2,
+    "chapterTitle": "选择",
+    "engine": "choice-lab",
+    "question": "物品回到起点时，钱为何会少？",
+    "steps": [
+      "先预测三次换物后物品和钱包分别怎样。",
+      "逐笔执行真实菜单选择，切换愿付、资金、识破与持续金额条件。",
+      "用α反例的一般两菜单构造论证；物品记录与付费扩展假设分开。"
+    ],
+    "boundary": "Osborne–Rubinstein §2.5，印刷23—24页；每次愿付至少1美元是额外假设，识破、资金和持续金额条件需另核对。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "moneypump",
+        "label": "金钱泵与支付假设"
+      }
+    ]
+  },
+  {
+    "id": "2.6",
+    "title": "偏离理性的选择证据",
+    "pdfPage": 43,
+    "printedPage": 24,
+    "endPdfPage": 46,
+    "items": [],
+    "english": "Evidence of choices inconsistent with rationality",
+    "chapter": 2,
+    "chapterTitle": "选择",
+    "engine": "choice-lab",
+    "question": "相机、彩票与演出票：选择为什么会受情境和描述影响？",
+    "steps": [
+      "先代入生活情境，认清哪些东西、参数和终点没有改变。",
+      "跟随同一组对象，看加入选项、拆分事件或重新记账怎样改变注意点。",
+      "用菜单、收益分布或最终财富逐项核对；历史群体比例与个人记录分开。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 教材第2章印刷页17—29；有限菜单用于检验选择逻辑，实验比例按原调查的时间与样本标注。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "attention",
+        "label": "买相机：多摆一台为何改主意"
+      },
+      {
+        "value": "framing",
+        "label": "彩票重排：写法变了，钱变了吗"
+      },
+      {
+        "value": "mental",
+        "label": "丢票与丢钱：把两本账算到底"
+      },
+      {
+        "value": "p1a",
+        "label": "2.1a 面试遇降就停"
+      },
+      {
+        "value": "p1b",
+        "label": "2.1b 篮球胜场"
+      },
+      {
+        "value": "p1c",
+        "label": "2.1c 筛画与空集边界"
+      },
+      {
+        "value": "p1d",
+        "label": "2.1d u门槛"
+      },
+      {
+        "value": "p1e",
+        "label": "2.1e 颜色多数"
+      },
+      {
+        "value": "p2",
+        "label": "2.2 两名单交集"
+      },
+      {
+        "value": "p3qualified",
+        "label": "2.3 有人达标"
+      },
+      {
+        "value": "p3none",
+        "label": "2.3 全没达标"
+      },
+      {
+        "value": "p4qualified",
+        "label": "2.4 有人达标"
+      },
+      {
+        "value": "p4none",
+        "label": "2.4 无人达标选最高"
+      },
+      {
+        "value": "p5a",
+        "label": "2.5a 分组不改冠军"
+      },
+      {
+        "value": "p5b",
+        "label": "2.5b 从路径无关推出α"
+      },
+      {
+        "value": "p6",
+        "label": "2.6 帮朋友与自己底线"
+      },
+      {
+        "value": "p7",
+        "label": "2.7 无限集合证明"
+      },
+      {
+        "value": "p8",
+        "label": "2.8 错账与生存"
+      }
+    ]
+  },
+  {
+    "id": "3.1",
+    "title": "彩票",
+    "pdfPage": 50,
+    "printedPage": 31,
+    "endPdfPage": 50,
+    "items": [
+      "Definition 3.1"
+    ],
+    "english": "Lotteries",
+    "chapter": 3,
+    "chapterTitle": "不确定性下的偏好",
+    "engine": "uncertainty-lab",
+    "question": "一张彩票怎样成为概率线段或三角形上的一个点？",
+    "steps": [
+      "先把彩票理解成“可能结果与对应机会”的清单；奖品不必是钱。",
+      "沿着固定概率线段和三角形看点移动；零概率对应边或角，不能把极小正概率当成零。",
+      "先查概率非负且总和为1，再写支撑集；区分彩票分布与实际抽出的结果。"
+    ],
+    "boundary": "Osborne–Rubinstein §3.1，印刷31页／PDF50；图3.1在印刷32页／PDF51。只定义彩票、支撑集与概率几何；图下的例3.1和例3.2属于§3.2，不在本节声称覆盖。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "lottery",
+        "label": "定义3.1 彩票与支撑集"
+      },
+      {
+        "value": "simplex",
+        "label": "图3.1 概率线段与三角形"
+      }
+    ]
+  },
+  {
+    "id": "3.2",
+    "title": "彩票上的偏好",
+    "pdfPage": 50,
+    "printedPage": 31,
+    "endPdfPage": 54,
+    "items": [
+      "Definition 3.1",
+      "Example 3.1",
+      "Example 3.2",
+      "Example 3.3",
+      "Definition 3.2",
+      "Definition 3.3",
+      "Definition 3.4",
+      "Lemma 3.1"
+    ],
+    "english": "Preferences over lotteries",
+    "chapter": 3,
+    "chapterTitle": "不确定性下的偏好",
+    "engine": "uncertainty-lab",
+    "question": "哪类偏好满足连续性与独立性，为什么会失效？",
+    "steps": [
+      "先从生活情境看清比较规则：只看最坏、好结果概率，还是可能结果的个数。",
+      "跟着同一张彩票改变概率，再把共同分支加入两边，观察排序何时保留或失效。",
+      "先查连续性的严格三层前提和独立性的正分支权重，再复述一般证明与零权重边界。"
+    ],
+    "boundary": "Osborne–Rubinstein §3.2，印刷32—35页／PDF51—54；涵盖例3.1—3.3、定义3.2—3.4和引理3.1。第35页下方进入§3.3。教材的独立性证明除以αₖ，需αₖ>0；零权重不用于反向比较。生活情境及额外概率值单独标为自主构造。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "pessimist",
+        "label": "例3.1 悲观者"
+      },
+      {
+        "value": "goodbad",
+        "label": "例3.2 好与坏"
+      },
+      {
+        "value": "support",
+        "label": "例3.3 最少备选"
+      },
+      {
+        "value": "continuity",
+        "label": "定义3.2 连续性"
+      },
+      {
+        "value": "compound",
+        "label": "定义3.3 复合彩票"
+      },
+      {
+        "value": "independence",
+        "label": "定义3.4 独立性"
+      },
+      {
+        "value": "monotonic",
+        "label": "引理3.1 单调性"
+      }
+    ]
+  },
+  {
+    "id": "3.3",
+    "title": "期望效用",
+    "pdfPage": 54,
+    "printedPage": 35,
+    "endPdfPage": 57,
+    "items": [
+      "Lemma 3.1",
+      "Definition 3.5",
+      "Proposition 3.1",
+      "Proposition 3.2"
+    ],
+    "english": "Expected utility",
+    "chapter": 3,
+    "chapterTitle": "不确定性下的偏好",
+    "engine": "uncertainty-lab",
+    "question": "何时能用奖品的伯努利数来加权计算彩票？",
+    "steps": [
+      "先分清定义在确定奖品上的伯努利函数 v(z) 与定义在彩票上的期望效用 U(p)=∑p(z)v(z)。",
+      "跟踪两张彩票的概率柱与同一期望效用刻度轴上的圆点，观察连续性权重、共同分支抵消、M/m 二元标准尺折算与仿射变换。",
+      "复述命题3.1与命题3.2的双向证明结构（含 αₖ>0 与 [M]∼[m] 边界），区分正仿射唯一性与第1章的任意严格递增变换。"
+    ],
+    "boundary": "Osborne–Rubinstein §3.3，印刷35—38页／PDF54—57；涵盖定义3.5、命题3.1、命题3.2及伯努利函数正仿射唯一性 Comment。第38页下方进入§3.4。命题3.1独立性证明需 αₖ>0（原书36页末行末项误印为 α_K·q_K，37页恢复为 α_K v(z_K)）；命题3.2针对有限奖品集并单列 [M]∼[m] 特例。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "eu",
+        "label": "定义3.5 期望效用"
+      },
+      {
+        "value": "euimplies",
+        "label": "命题3.1 连续性与独立性"
+      },
+      {
+        "value": "eurep",
+        "label": "命题3.2 期望效用表示"
+      },
+      {
+        "value": "affine",
+        "label": "伯努利数的正仿射变换"
+      }
+    ]
+  },
+  {
+    "id": "3.4",
+    "title": "理论与实验",
+    "pdfPage": 57,
+    "printedPage": 38,
+    "endPdfPage": 58,
+    "items": [],
+    "english": "Theory and experiments",
+    "chapter": 3,
+    "chapterTitle": "不确定性下的偏好",
+    "engine": "uncertainty-lab",
+    "question": "Allais 两组选择为何是独立性的一次直接检验？",
+    "steps": [
+      "观察问题一与问题二的四张彩票分布，认清金额奖品与概率结构。",
+      "利用复合彩票分解，看清两组选择唯一的区别在于共同混入的 75% [$0] 背景分支。",
+      "根据独立性公理验证两组排序必须同向（51% 受试者），并理解最常见的 (L₁, R₂) 交叉选择（44%）背后的确定性效应与小概率忽略机制。"
+    ],
+    "boundary": "Osborne–Rubinstein §3.4，印刷38—39页／PDF57—58；涵盖两组选择问题、7,932 名学生回答统计表、复合彩票分解、独立性要求及心理学与实验方法讨论。7,932 人联合数据引自原书报告的在线实验，非本站采集。第39页下方进入§3.5。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "allais",
+        "label": "Allais 实验与联合选择"
+      }
+    ]
+  },
+  {
+    "id": "3.5",
+    "title": "风险厌恶",
+    "pdfPage": 58,
+    "printedPage": 39,
+    "endPdfPage": 60,
+    "items": [
+      "Definition 3.6",
+      "Proposition 3.3"
+    ],
+    "english": "Risk aversion",
+    "chapter": 3,
+    "chapterTitle": "不确定性下的偏好",
+    "engine": "uncertainty-lab",
+    "question": "风险厌恶如何写成凹性；章末题还需要哪些条件？",
+    "steps": [
+      "从定义3.6认清风险厌恶 [E(p)] ≽ p、严格风险厌恶与风险中性，理解它适用于任意彩票偏好而不预设期望效用。",
+      "跟踪伯努利函数曲线、割线与 Jensen Gap，复述命题3.3关于期望效用下“风险厌恶 ⇔ 伯努利函数凹”的双向证明。",
+      "核对第3章全部习题（3.1—3.5、3.7—3.9；教材无3.6），标明习题3.8与3.9(b)所需的 v'>0 严格递增条件，并分析负平方反例。"
+    ],
+    "boundary": "Osborne–Rubinstein §3.5 与第3章习题3.1—3.9，印刷39—43页／PDF58—62；涵盖定义3.6、图3.2、命题3.3及习题3.1—3.5、3.7—3.9。原教材无习题3.6；习题3.8与3.9(b)缺漏了“v'>0（效用严格递增）”前提，本站已补充严格证明并构造反例校准。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "risk",
+        "label": "定义3.6 风险厌恶"
+      },
+      {
+        "value": "jensen",
+        "label": "命题3.3 凹性判别"
+      },
+      {
+        "value": "p1",
+        "label": "习题3.1 最可能奖品概率"
+      },
+      {
+        "value": "p2",
+        "label": "习题3.2 父母与公平硬币"
+      },
+      {
+        "value": "p3",
+        "label": "习题3.3 按众数奖品比较"
+      },
+      {
+        "value": "p4",
+        "label": "习题3.4 两奖品三类偏好"
+      },
+      {
+        "value": "p5",
+        "label": "习题3.5 简单彩票 A1/A2"
+      },
+      {
+        "value": "p7",
+        "label": "习题3.7 额外公平风险"
+      },
+      {
+        "value": "p8",
+        "label": "习题3.8 赌场下注"
+      },
+      {
+        "value": "p9",
+        "label": "习题3.9 保险"
+      }
+    ]
+  },
+  {
+    "id": "4.1",
+    "title": "商品束",
+    "pdfPage": 64,
+    "printedPage": 45,
+    "endPdfPage": 65,
+    "items": [
+      "Definition 4.1",
+      "Example 4.1",
+      "Example 4.2"
+    ],
+    "english": "Bundles of goods",
+    "chapter": 4,
+    "chapterTitle": "消费者偏好",
+    "engine": "preference-lab",
+    "question": "坐标上的一个点，怎样表示消费？",
+    "steps": [
+      "先明确商品束、偏好关系、效用表示与对应的几何对象。",
+      "改变一个束、混合比例或局部方向，观察同一图上的对象如何移动。",
+      "检验命题的前提和结论，区分一个可计算例子与一般论证。"
+    ],
+    "boundary": "以教材第4章的连续商品束模型为主。字典序、折点和端点处单独判断；图上用效用公式刻画等值集，全域性质按偏好定义判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "bundle",
+        "label": "定义4.1 商品束与凸组合"
+      }
+    ]
+  },
+  {
+    "id": "4.2",
+    "title": "商品束上的偏好",
+    "pdfPage": 65,
+    "printedPage": 46,
+    "endPdfPage": 67,
+    "items": [
+      "Example 4.1",
+      "Example 4.2",
+      "Example 4.3",
+      "Example 4.4",
+      "Example 4.5",
+      "Example 4.6",
+      "Definition 4.2"
+    ],
+    "english": "Preferences over bundles",
+    "chapter": 4,
+    "chapterTitle": "消费者偏好",
+    "engine": "preference-lab",
+    "question": "同一效用的消费束，怎样组成一条曲线？",
+    "steps": [
+      "先明确商品束、偏好关系、效用表示与对应的几何对象。",
+      "改变一个束、混合比例或局部方向，观察同一图上的对象如何移动。",
+      "检验命题的前提和结论，区分一个可计算例子与一般论证。"
+    ],
+    "boundary": "以教材第4章的连续商品束模型为主。字典序、折点和端点处单独判断；图上用效用公式刻画等值集，全域性质按偏好定义判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "examples",
+        "label": "例4.1—4.6 六种无差异集"
+      }
+    ]
+  },
+  {
+    "id": "4.3",
+    "title": "单调性",
+    "pdfPage": 67,
+    "printedPage": 48,
+    "endPdfPage": 68,
+    "items": [
+      "Example 4.6",
+      "Definition 4.2",
+      "Definition 4.3",
+      "Definition 4.4"
+    ],
+    "english": "Monotonicity",
+    "chapter": 4,
+    "chapterTitle": "消费者偏好",
+    "engine": "preference-lab",
+    "question": "多一点是否总是更好？",
+    "steps": [
+      "先明确商品束、偏好关系、效用表示与对应的几何对象。",
+      "改变一个束、混合比例或局部方向，观察同一图上的对象如何移动。",
+      "检验命题的前提和结论，区分一个可计算例子与一般论证。"
+    ],
+    "boundary": "以教材第4章的连续商品束模型为主。字典序、折点和端点处单独判断；图上用效用公式刻画等值集，全域性质按偏好定义判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "monotone",
+        "label": "定义4.2—4.3 单调与强单调"
+      }
+    ]
+  },
+  {
+    "id": "4.4",
+    "title": "连续性",
+    "pdfPage": 68,
+    "printedPage": 49,
+    "endPdfPage": 69,
+    "items": [
+      "Definition 4.3",
+      "Definition 4.4",
+      "Proposition 4.1"
+    ],
+    "english": "Continuity",
+    "chapter": 4,
+    "chapterTitle": "消费者偏好",
+    "engine": "preference-lab",
+    "question": "微小扰动何时保留严格排序，字典式偏好为何例外？",
+    "steps": [
+      "先明确商品束、偏好关系、效用表示与对应的几何对象。",
+      "改变一个束、混合比例或局部方向，观察同一图上的对象如何移动。",
+      "检验命题的前提和结论，区分一个可计算例子与一般论证。"
+    ],
+    "boundary": "以教材第4章的连续商品束模型为主。字典序、折点和端点处单独判断；图上用效用公式刻画等值集，全域性质按偏好定义判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "continuity",
+        "label": "定义4.4 字典序不连续"
+      },
+      {
+        "value": "continuityproof",
+        "label": "命题4.1 连续效用的证明"
+      },
+      {
+        "value": "intermediate",
+        "label": "连续偏好的中间束"
+      }
+    ]
+  },
+  {
+    "id": "4.5",
+    "title": "凸性",
+    "pdfPage": 69,
+    "printedPage": 50,
+    "endPdfPage": 72,
+    "items": [
+      "Proposition 4.1",
+      "Definition 4.5",
+      "Example 4.7",
+      "Proposition 4.2",
+      "Proposition 4.3",
+      "Definition 4.6"
+    ],
+    "english": "Convexity",
+    "chapter": 4,
+    "chapterTitle": "消费者偏好",
+    "engine": "preference-lab",
+    "question": "线段、上优集与凹效用怎样联系，又在哪里分开？",
+    "steps": [
+      "先明确商品束、偏好关系、效用表示与对应的几何对象。",
+      "改变一个束、混合比例或局部方向，观察同一图上的对象如何移动。",
+      "检验命题的前提和结论，区分一个可计算例子与一般论证。"
+    ],
+    "boundary": "以教材第4章的连续商品束模型为主。字典序、折点和端点处单独判断；图上用效用公式刻画等值集，全域性质按偏好定义判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "convex",
+        "label": "定义4.5 凸与严格凸"
+      },
+      {
+        "value": "upper",
+        "label": "命题4.2 上优集"
+      },
+      {
+        "value": "concave",
+        "label": "命题4.3 凹函数表示"
+      },
+      {
+        "value": "declining",
+        "label": "两段交换率的几何证明"
+      }
+    ]
+  },
+  {
+    "id": "4.6",
+    "title": "可微性与 MRS",
+    "pdfPage": 72,
+    "printedPage": 53,
+    "endPdfPage": 73,
+    "items": [
+      "Definition 4.6",
+      "Proposition 4.4"
+    ],
+    "english": "Differentiability",
+    "chapter": 4,
+    "chapterTitle": "消费者偏好",
+    "engine": "preference-lab",
+    "question": "局部估值如何判断改善，折点与章末题怎样检验？",
+    "steps": [
+      "先明确商品束、偏好关系、效用表示与对应的几何对象。",
+      "改变一个束、混合比例或局部方向，观察同一图上的对象如何移动。",
+      "检验命题的前提和结论，区分一个可计算例子与一般论证。"
+    ],
+    "boundary": "以教材第4章的连续商品束模型为主。字典序、折点和端点处单独判断；图上用效用公式刻画等值集，全域性质按偏好定义判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "local",
+        "label": "定义4.6 局部估值与折点"
+      },
+      {
+        "value": "partial",
+        "label": "命题4.4 连续偏导数"
+      },
+      {
+        "value": "problems1",
+        "label": "习题4.1 三种偏好"
+      },
+      {
+        "value": "problems2",
+        "label": "习题4.2 三种效用"
+      },
+      {
+        "value": "problems3",
+        "label": "习题4.3 对角线"
+      },
+      {
+        "value": "problems4",
+        "label": "习题4.4 拟线性"
+      },
+      {
+        "value": "problems5",
+        "label": "习题4.5 完全互补"
+      },
+      {
+        "value": "problems6",
+        "label": "习题4.6 理想点"
+      },
+      {
+        "value": "problems7",
+        "label": "习题4.7 相对偏爱"
+      }
+    ]
+  },
+  {
+    "id": "5.1",
+    "title": "预算集",
+    "pdfPage": 76,
+    "printedPage": 57,
+    "endPdfPage": 77,
+    "items": [
+      "Definition 5.1",
+      "Definition 5.2"
+    ],
+    "english": "Budget sets",
+    "chapter": 5,
+    "chapterTitle": "消费者行为",
+    "engine": "consumer-lab",
+    "question": "价格和收入一起变，预算集怎样改变？",
+    "steps": [
+      "观察原预算线与新预算线。",
+      "改变一个价格、收入或价格收入同比倍数。",
+      "切换禀赋模式，注意财富也会随价格变化。"
+    ],
+    "boundary": "正价格、非负消费与有限正财富；区分行为规则、偏好理性化和局部曲线性质。同价平局、角点及不可微处单独判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "budget",
+        "label": "定义5.1 预算、凸性与禀赋"
+      }
+    ]
+  },
+  {
+    "id": "5.2",
+    "title": "需求函数",
+    "pdfPage": 77,
+    "printedPage": 58,
+    "endPdfPage": 78,
+    "items": [
+      "Definition 5.2",
+      "Example 5.1",
+      "Example 5.2",
+      "Example 5.3",
+      "Example 5.4"
+    ],
+    "english": "Demand functions",
+    "chapter": 5,
+    "chapterTitle": "消费者行为",
+    "engine": "consumer-lab",
+    "question": "一条需求函数如何连接不同预算？",
+    "steps": [
+      "固定偏好，只改变收入或价格。",
+      "追踪消费空间的最优束和需求空间的对应点。",
+      "区分沿需求曲线移动与整条需求关系改变。"
+    ],
+    "boundary": "正价格、非负消费与有限正财富；区分行为规则、偏好理性化和局部曲线性质。同价平局、角点及不可微处单独判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "rules",
+        "label": "例5.1—5.4 四种规则"
+      },
+      {
+        "value": "homogeneous",
+        "label": "定义5.2 同比缩放"
+      },
+      {
+        "value": "curves",
+        "label": "需求曲线与Engel曲线"
+      }
+    ]
+  },
+  {
+    "id": "5.3",
+    "title": "理性消费者",
+    "pdfPage": 78,
+    "printedPage": 59,
+    "endPdfPage": 80,
+    "items": [
+      "Example 5.1",
+      "Example 5.2",
+      "Example 5.3",
+      "Example 5.4",
+      "Definition 5.3",
+      "Proposition 5.1",
+      "Example 5.5",
+      "Example 5.6"
+    ],
+    "english": "Rational consumer",
+    "chapter": 5,
+    "chapterTitle": "消费者行为",
+    "engine": "consumer-lab",
+    "question": "最优点一定是无差异曲线与预算线的切点吗？",
+    "steps": [
+      "先确认预算可行域。",
+      "切换光滑、替代、互补与拟线性偏好。",
+      "比较内点、角点和折点；只有适用时才用 MRS=p₁/p₂。"
+    ],
+    "boundary": "正价格、非负消费与有限正财富；区分行为规则、偏好理性化和局部曲线性质。同价平局、角点及不可微处单独判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "optimum",
+        "label": "理性选择：切点、折点与多解"
+      },
+      {
+        "value": "existence",
+        "label": "命题5.1 存在与唯一"
+      },
+      {
+        "value": "p51",
+        "label": "题5.1 字典序需求"
+      }
+    ]
+  },
+  {
+    "id": "5.4",
+    "title": "可微偏好下的最优选择",
+    "pdfPage": 80,
+    "printedPage": 61,
+    "endPdfPage": 83,
+    "items": [
+      "Example 5.5",
+      "Example 5.6",
+      "Definition 5.4",
+      "Proposition 5.2",
+      "Example 5.7",
+      "Example 5.8",
+      "Definition 5.5"
+    ],
+    "english": "Differentiable preferences",
+    "chapter": 5,
+    "chapterTitle": "消费者行为",
+    "engine": "consumer-lab",
+    "question": "最优点一定是无差异曲线与预算线的切点吗？",
+    "steps": [
+      "先确认预算可行域。",
+      "切换光滑、替代、互补与拟线性偏好。",
+      "比较内点、角点和折点；只有适用时才用 MRS=p₁/p₂。"
+    ],
+    "boundary": "正价格、非负消费与有限正财富；区分行为规则、偏好理性化和局部曲线性质。同价平局、角点及不可微处单独判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "mrs",
+        "label": "命题5.2 MRS与角点"
+      },
+      {
+        "value": "corners",
+        "label": "例5.8 预算变化：角点到内点"
+      },
+      {
+        "value": "optimum",
+        "label": "比较切点、折点、平局"
+      },
+      {
+        "value": "p52",
+        "label": "题5.2 CD支出份额"
+      },
+      {
+        "value": "p57a",
+        "label": "题5.7(a) 食物与货币"
+      },
+      {
+        "value": "p59a",
+        "label": "题5.9(a) 时间中性"
+      },
+      {
+        "value": "p59b",
+        "label": "题5.9(b) 当期偏向"
+      }
+    ]
+  },
+  {
+    "id": "5.5",
+    "title": "需求函数的理性化",
+    "pdfPage": 83,
+    "printedPage": 64,
+    "endPdfPage": 87,
+    "items": [
+      "Definition 5.5",
+      "Example 5.9",
+      "Example 5.10",
+      "Example 5.11",
+      "Definition 5.6",
+      "Definition 5.7",
+      "Proposition 5.3",
+      "Definition 5.8"
+    ],
+    "english": "Rationalizing a demand function",
+    "chapter": 5,
+    "chapterTitle": "消费者行为",
+    "engine": "consumer-lab",
+    "question": "两次选择能否来自同一套稳定偏好？",
+    "steps": [
+      "读出两个时期的预算与实际选择。",
+      "分别把旧束代入新预算、把新束代入旧预算。",
+      "区分单向显示偏好、严格矛盾与双边等式。"
+    ],
+    "boundary": "正价格、非负消费与有限正财富；区分行为规则、偏好理性化和局部曲线性质。同价平局、角点及不可微处单独判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "rationalize",
+        "label": "例5.9—5.10 效用解释"
+      },
+      {
+        "value": "warp",
+        "label": "例5.11 WARP反例"
+      },
+      {
+        "value": "p53",
+        "label": "题5.3 平方根理性化"
+      },
+      {
+        "value": "p54",
+        "label": "题5.4 垂直射线"
+      },
+      {
+        "value": "p56",
+        "label": "题5.6 十单位上限"
+      }
+    ]
+  },
+  {
+    "id": "5.6",
+    "title": "需求函数的性质",
+    "pdfPage": 87,
+    "printedPage": 68,
+    "endPdfPage": 90,
+    "items": [
+      "Definition 5.8",
+      "Definition 5.9",
+      "Proposition 5.4",
+      "Proposition 5.5"
+    ],
+    "english": "Properties of demand functions",
+    "chapter": 5,
+    "chapterTitle": "消费者行为",
+    "engine": "consumer-lab",
+    "question": "需求何时向下、何时可能向上？价格变化怎样拆成替代与收入效应？",
+    "steps": [
+      "固定其他条件，比较自价格、交叉价格与Engel曲线；分清局部与全局性质。",
+      "切换正常品、拟线性与显式吉芬偏好，按A→B→C选择补偿标准。",
+      "用预算支出与WARP解释补偿需求不增加的条件，不把图形方向当作无条件规律。"
+    ],
+    "boundary": "正价格、非负消费与有限正财富；区分行为规则、偏好理性化和局部曲线性质。同价平局、角点及不可微处单独判断。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "curves",
+        "label": "定义5.8 三种需求曲线"
+      },
+      {
+        "value": "normal",
+        "label": "命题5.4 MRS与正常品"
+      },
+      {
+        "value": "slutsky",
+        "label": "两种补偿与三点分解"
+      },
+      {
+        "value": "property",
+        "label": "命题5.5 支出矛盾"
+      },
+      {
+        "value": "giffen",
+        "label": "局部吉芬与劣等品"
+      },
+      {
+        "value": "p55a",
+        "label": "题5.5(a) 最小支出弱增"
+      },
+      {
+        "value": "p55b",
+        "label": "题5.5(b) 支出齐次"
+      },
+      {
+        "value": "p57b",
+        "label": "题5.7(b) 食物需求降价比较"
+      },
+      {
+        "value": "p58a",
+        "label": "题5.8(a) 借款与利率"
+      },
+      {
+        "value": "p58b",
+        "label": "题5.8(b) 出借与WARP"
+      },
+      {
+        "value": "p59c",
+        "label": "题5.9(c) 非正利率交换"
+      }
+    ]
+  },
+  {
+    "id": "6.1",
+    "title": "生产者与技术",
+    "pdfPage": 94,
+    "printedPage": 75,
+    "endPdfPage": 96,
+    "items": [
+      "Definition 6.1",
+      "Definition 6.2"
+    ],
+    "english": "The producer",
+    "chapter": 6,
+    "chapterTitle": "生产者行为",
+    "engine": "producer-lab",
+    "question": "相同的技术与价格，为什么会产生不同的生产选择？",
+    "steps": [
+      "先辨认生产技术、外生价格、可行集合及企业的目标。",
+      "一次改变一个条件，跟踪投入、产出、利润、成本与参与的变化。",
+      "区分正内点、角点、停产、多个最优点与最大值不存在，回到公式成立的条件。"
+    ],
+    "boundary": "以教材单投入价格接受者模型为主。各图注明原题、自主函数与延伸情形。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "technology",
+        "label": "定义6.1 技术的四项条件"
+      },
+      {
+        "value": "objectives",
+        "label": "同一技术的四种目标"
+      }
+    ]
+  },
+  {
+    "id": "6.2",
+    "title": "产量最大化",
+    "pdfPage": 96,
+    "printedPage": 77,
+    "endPdfPage": 98,
+    "items": [
+      "Definition 6.2",
+      "Proposition 6.1",
+      "Proposition 6.2",
+      "Definition 6.3",
+      "Proposition 6.3"
+    ],
+    "english": "Output maximization",
+    "chapter": 6,
+    "chapterTitle": "生产者行为",
+    "engine": "producer-lab",
+    "question": "不亏损的边界在哪里，最大产量是否真的能取到？",
+    "steps": [
+      "先辨认生产技术、外生价格、可行集合及企业的目标。",
+      "一次改变一个条件，跟踪投入、产出、利润、成本与参与的变化。",
+      "区分正内点、角点、停产、多个最优点与最大值不存在，回到公式成立的条件。"
+    ],
+    "boundary": "以教材单投入价格接受者模型为主。各图注明原题、自主函数与延伸情形。",
+    "defaults": {
+      "progress": 1
+    },
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "output",
+        "label": "命题6.1 保本边界"
+      },
+      {
+        "value": "statics",
+        "label": "命题6.2 价格与技术变化"
+      },
+      {
+        "value": "existence",
+        "label": "最大值是否能取到"
+      }
+    ]
+  },
+  {
+    "id": "6.3",
+    "title": "利润最大化",
+    "pdfPage": 98,
+    "printedPage": 79,
+    "endPdfPage": 100,
+    "items": [
+      "Definition 6.3",
+      "Proposition 6.3",
+      "Proposition 6.4",
+      "Definition 6.4"
+    ],
+    "english": "Profit maximization",
+    "chapter": 6,
+    "chapterTitle": "生产者行为",
+    "engine": "producer-lab",
+    "question": "利润的最高点怎样改变，技术改善会让企业缩小吗？",
+    "steps": [
+      "先辨认生产技术、外生价格、可行集合及企业的目标。",
+      "一次改变一个条件，跟踪投入、产出、利润、成本与参与的变化。",
+      "区分正内点、角点、停产、多个最优点与最大值不存在，回到公式成立的条件。"
+    ],
+    "boundary": "以教材单投入价格接受者模型为主。各图注明原题、自主函数与延伸情形。",
+    "defaults": {
+      "progress": 0
+    },
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "profit",
+        "label": "命题6.3 内点与零投入"
+      },
+      {
+        "value": "priceproof",
+        "label": "命题6.4 两次最优选择"
+      },
+      {
+        "value": "techchange",
+        "label": "技术改善后投入和产出下降"
+      },
+      {
+        "value": "firing",
+        "label": "习题6.3 裁员的主观成本"
+      },
+      {
+        "value": "crusoe",
+        "label": "习题6.4a—c 一体决策"
+      },
+      {
+        "value": "harmony",
+        "label": "习题6.4d—g 两个部门的协调"
+      }
+    ]
+  },
+  {
+    "id": "6.4",
+    "title": "成本函数",
+    "pdfPage": 100,
+    "printedPage": 81,
+    "endPdfPage": 103,
+    "items": [
+      "Definition 6.4",
+      "Proposition 6.5",
+      "Proposition 6.6",
+      "Proposition 6.7"
+    ],
+    "english": "Cost function",
+    "chapter": 6,
+    "chapterTitle": "生产者行为",
+    "engine": "producer-lab",
+    "question": "怎样从技术得到成本，再用成本判断产量与停产？",
+    "steps": [
+      "先辨认生产技术、外生价格、可行集合及企业的目标。",
+      "一次改变一个条件，跟踪投入、产出、利润、成本与参与的变化。",
+      "区分正内点、角点、停产、多个最优点与最大值不存在，回到公式成立的条件。"
+    ],
+    "boundary": "以教材单投入价格接受者模型为主。各图注明原题、自主函数与延伸情形。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "inverse",
+        "label": "技术与成本的定义域"
+      },
+      {
+        "value": "costs",
+        "label": "总成本、AC与MC"
+      },
+      {
+        "value": "acproof",
+        "label": "豆浆摊：平均成本与边际成本"
+      },
+      {
+        "value": "supply",
+        "label": "命题6.6—6.7 两种产量目标"
+      },
+      {
+        "value": "coststatic",
+        "label": "习题6.1 比较静态"
+      },
+      {
+        "value": "factories",
+        "label": "习题6.2 两厂分工与启用"
+      },
+      {
+        "value": "existence",
+        "label": "成本跳跃与不存在最大值"
+      }
+    ]
+  },
+  {
+    "id": "6.5",
+    "title": "生产者的偏好",
+    "pdfPage": 103,
+    "printedPage": 84,
+    "endPdfPage": 104,
+    "items": [
+      "Proposition 6.7"
+    ],
+    "english": "Producers' preferences",
+    "chapter": 6,
+    "chapterTitle": "生产者行为",
+    "engine": "producer-lab",
+    "question": "在利润最大化与雇员生计之间，企业如何权衡？",
+    "steps": [
+      "先辨认生产技术、外生价格、可行集合及企业的目标。",
+      "一次改变一个条件，跟踪投入、产出、利润、成本与参与的变化。",
+      "区分正内点、角点、停产、多个最优点与最大值不存在，回到公式成立的条件。"
+    ],
+    "boundary": "以教材单投入价格接受者模型为主。各图注明原题、自主函数与延伸情形。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "goals",
+        "label": "§6.5 偏好、道德感与社会责任"
+      }
+    ]
+  },
+  {
+    "id": "7.1",
+    "title": "垄断的基本模型",
+    "pdfPage": 108,
+    "printedPage": 89,
+    "endPdfPage": 109,
+    "items": [
+      "Definition 7.1",
+      "Definition 7.2",
+      "Definition 7.3"
+    ],
+    "english": "Basic model",
+    "chapter": 7,
+    "chapterTitle": "垄断",
+    "engine": "pricing-lab",
+    "question": "需求、成本和生产目标，怎样共同决定垄断市场的结果？",
+    "steps": [
+      "先读需求、成本、可用的定价工具与消费者的选择规则。",
+      "切换本节具体实验，逐步改变一个条件，比较价格、销量、净效用与真实收入。",
+      "把内点条件、全局最优、角点和无差异分支分开，解释公式成立的条件。"
+    ],
+    "boundary": "具体函数、教材原题和自主数值构造分别标注。边际条件需结合全局比较；无差异选择、非负价格及参与约束可能改变结论。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "market",
+        "label": "定义7.1—7.2 市场与定价权"
+      },
+      {
+        "value": "marginal",
+        "label": "例7.1 非递减MR"
+      }
+    ]
+  },
+  {
+    "id": "7.2",
+    "title": "统一价格的垄断市场",
+    "pdfPage": 109,
+    "printedPage": 90,
+    "endPdfPage": 113,
+    "items": [
+      "Definition 7.2",
+      "Definition 7.3",
+      "Example 7.1",
+      "Proposition 7.1",
+      "Definition 7.4"
+    ],
+    "english": "Uniform-price monopolistic market",
+    "chapter": 7,
+    "chapterTitle": "垄断",
+    "engine": "pricing-lab",
+    "question": "统一价格下，利润、福利与保本产量为什么停在不同位置？",
+    "steps": [
+      "先读需求、成本、可用的定价工具与消费者的选择规则。",
+      "切换本节具体实验，逐步改变一个条件，比较价格、销量、净效用与真实收入。",
+      "把内点条件、全局最优、角点和无差异分支分开，解释公式成立的条件。"
+    ],
+    "boundary": "具体函数、教材原题和自主数值构造分别标注。边际条件需结合全局比较；无差异选择、非负价格及参与约束可能改变结论。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "linear",
+        "label": "MR=MC与最优价格"
+      },
+      {
+        "value": "marginal",
+        "label": "例7.1 三位顾客与新增收入"
+      },
+      {
+        "value": "multiple",
+        "label": "多个驻点的全局比较"
+      },
+      {
+        "value": "welfare",
+        "label": "福利与无谓损失"
+      },
+      {
+        "value": "cap",
+        "label": "最高限价与平局"
+      },
+      {
+        "value": "subsidy",
+        "label": "单位补贴"
+      },
+      {
+        "value": "output",
+        "label": "保本产量最大化"
+      },
+      {
+        "value": "doubleDiscrete",
+        "label": "习题7.1a—b 离散双重加价"
+      },
+      {
+        "value": "double",
+        "label": "习题7.1c—d 连续双重加价"
+      },
+      {
+        "value": "tax",
+        "label": "习题7.2a 超额转嫁"
+      },
+      {
+        "value": "taxLinear",
+        "label": "习题7.2b 线性税负"
+      },
+      {
+        "value": "twopart",
+        "label": "习题7.6 两部收费"
+      }
+    ]
+  },
+  {
+    "id": "7.3",
+    "title": "显性价格歧视",
+    "pdfPage": 113,
+    "printedPage": 94,
+    "endPdfPage": 115,
+    "items": [
+      "Definition 7.4",
+      "Proposition 7.2"
+    ],
+    "english": "Discriminatory monopoly",
+    "chapter": 7,
+    "chapterTitle": "垄断",
+    "engine": "pricing-lab",
+    "question": "不同市场为什么不必收同一个价格？",
+    "steps": [
+      "先读需求、成本、可用的定价工具与消费者的选择规则。",
+      "切换本节具体实验，逐步改变一个条件，比较价格、销量、净效用与真实收入。",
+      "把内点条件、全局最优、角点和无差异分支分开，解释公式成立的条件。"
+    ],
+    "boundary": "具体函数、教材原题和自主数值构造分别标注。边际条件需结合全局比较；无差异选择、非负价格及参与约束可能改变结论。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "segments",
+        "label": "命题7.2 共同MC与MR加总"
+      },
+      {
+        "value": "fairness",
+        "label": "习题7.3 公平约束"
+      }
+    ]
+  },
+  {
+    "id": "7.4",
+    "title": "隐性价格歧视",
+    "pdfPage": 115,
+    "printedPage": 96,
+    "endPdfPage": 118,
+    "items": [
+      "Definition 7.5",
+      "Proposition 7.3"
+    ],
+    "english": "Implicit discrimination",
+    "chapter": 7,
+    "chapterTitle": "垄断",
+    "engine": "pricing-lab",
+    "question": "看不见消费者类型，怎样让他们自我选择？",
+    "steps": [
+      "先读需求、成本、可用的定价工具与消费者的选择规则。",
+      "切换本节具体实验，逐步改变一个条件，比较价格、销量、净效用与真实收入。",
+      "把内点条件、全局最优、角点和无差异分支分开，解释公式成立的条件。"
+    ],
+    "boundary": "具体函数、教材原题和自主数值构造分别标注。边际条件需结合全局比较；无差异选择、非负价格及参与约束可能改变结论。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "menu",
+        "label": "菜单、IR/IC与无差异"
+      },
+      {
+        "value": "menuproof",
+        "label": "命题7.3 六步推导"
+      },
+      {
+        "value": "discreteMenu",
+        "label": "习题7.7 三种定价工具"
+      },
+      {
+        "value": "nonlinear",
+        "label": "习题7.4 追加单位价格"
+      },
+      {
+        "value": "bundling",
+        "label": "习题7.5 捆绑与分别出售"
+      },
+      {
+        "value": "twopart",
+        "label": "习题7.6 入场费与单位价"
+      }
+    ]
+  },
+  {
+    "id": "8.1",
+    "title": "权力与资源配置",
+    "pdfPage": 124,
+    "printedPage": 105,
+    "endPdfPage": 127,
+    "items": [
+      "Definition 8.1",
+      "Definition 8.2",
+      "Example 8.1",
+      "Definition 8.3",
+      "Definition 8.4",
+      "Example 8.2"
+    ],
+    "english": "Model",
+    "chapter": 8,
+    "chapterTitle": "丛林",
+    "engine": "jungle-lab",
+    "question": "同一张偏好表，怎样区分指派、配置和权力？",
+    "steps": [
+      "先认清房屋、住户、权力顺序；原书的普通丛林只关心自己住哪栋。",
+      "切换逐位选房、换位或环形邻居条件，观察同一个人如何移动。",
+      "分别检验强制夺房、强制交换、帕累托改进与多数改配的条件；章末题用具体构造核对。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第8章印刷页105—120及刘岩老师第8讲。房屋严格偏好仅适用于普通丛林；有外部性时评价整套配置并允许无差异。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d81",
+        "label": "定义8.1 社会"
+      },
+      {
+        "value": "d82",
+        "label": "定义8.2 指派与配置"
+      },
+      {
+        "value": "e81",
+        "label": "例8.1 原书偏好表"
+      },
+      {
+        "value": "d83",
+        "label": "定义8.3 丛林"
+      }
+    ]
+  },
+  {
+    "id": "8.2",
+    "title": "丛林均衡",
+    "pdfPage": 127,
+    "printedPage": 108,
+    "endPdfPage": 129,
+    "items": [
+      "Definition 8.4",
+      "Example 8.2",
+      "Proposition 8.1",
+      "Proposition 8.2"
+    ],
+    "english": "Equilibrium",
+    "chapter": 8,
+    "chapterTitle": "丛林",
+    "engine": "jungle-lab",
+    "question": "逐位选房为何构造出唯一的丛林均衡？",
+    "steps": [
+      "先认清房屋、住户、权力顺序；原书的普通丛林只关心自己住哪栋。",
+      "切换逐位选房、换位或环形邻居条件，观察同一个人如何移动。",
+      "分别检验强制夺房、强制交换、帕累托改进与多数改配的条件；章末题用具体构造核对。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第8章印刷页105—120及刘岩老师第8讲。房屋严格偏好仅适用于普通丛林；有外部性时评价整套配置并允许无差异。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d84",
+        "label": "定义8.4 均衡"
+      },
+      {
+        "value": "e82",
+        "label": "例8.2 原书结果"
+      },
+      {
+        "value": "serial",
+        "label": "逐位选房"
+      },
+      {
+        "value": "q81",
+        "label": "命题8.1 存在"
+      },
+      {
+        "value": "q82",
+        "label": "命题8.2 唯一"
+      }
+    ]
+  },
+  {
+    "id": "8.3",
+    "title": "帕累托稳定",
+    "pdfPage": 129,
+    "printedPage": 110,
+    "endPdfPage": 131,
+    "items": [
+      "Proposition 8.2",
+      "Definition 8.5",
+      "Proposition 8.3"
+    ],
+    "english": "Pareto stability",
+    "chapter": 8,
+    "chapterTitle": "丛林",
+    "engine": "jungle-lab",
+    "question": "什么时候一个配置还有共同改善的空间？",
+    "steps": [
+      "先认清房屋、住户、权力顺序；原书的普通丛林只关心自己住哪栋。",
+      "切换逐位选房、换位或环形邻居条件，观察同一个人如何移动。",
+      "分别检验强制夺房、强制交换、帕累托改进与多数改配的条件；章末题用具体构造核对。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第8章印刷页105—120及刘岩老师第8讲。房屋严格偏好仅适用于普通丛林；有外部性时评价整套配置并允许无差异。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d85",
+        "label": "定义8.5 帕累托稳定"
+      },
+      {
+        "value": "q83",
+        "label": "命题8.3 逐位选房有效"
+      }
+    ]
+  },
+  {
+    "id": "8.4",
+    "title": "丛林均衡与帕累托稳定",
+    "pdfPage": 131,
+    "printedPage": 112,
+    "endPdfPage": 132,
+    "items": [
+      "Proposition 8.3",
+      "Proposition 8.4",
+      "Lemma 8.1"
+    ],
+    "english": "Equilibrium and Pareto stability in a jungle",
+    "chapter": 8,
+    "chapterTitle": "丛林",
+    "engine": "jungle-lab",
+    "question": "权力均衡为何仍能满足帕累托稳定？",
+    "steps": [
+      "先认清房屋、住户、权力顺序；原书的普通丛林只关心自己住哪栋。",
+      "切换逐位选房、换位或环形邻居条件，观察同一个人如何移动。",
+      "分别检验强制夺房、强制交换、帕累托改进与多数改配的条件；章末题用具体构造核对。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第8章印刷页105—120及刘岩老师第8讲。房屋严格偏好仅适用于普通丛林；有外部性时评价整套配置并允许无差异。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "q84",
+        "label": "命题8.4 均衡有效"
+      }
+    ]
+  },
+  {
+    "id": "8.5",
+    "title": "用权力顺序实现配置",
+    "pdfPage": 132,
+    "printedPage": 113,
+    "endPdfPage": 135,
+    "items": [
+      "Proposition 8.4",
+      "Lemma 8.1",
+      "Proposition 8.5",
+      "Definition 8.6",
+      "Definition 8.7"
+    ],
+    "english": "Which allocations can be obtained by a social planner who controls the power relation?",
+    "chapter": 8,
+    "chapterTitle": "丛林",
+    "engine": "jungle-lab",
+    "question": "给定稳定配置，如何倒推出实现它的权力序？",
+    "steps": [
+      "先认清房屋、住户、权力顺序；原书的普通丛林只关心自己住哪栋。",
+      "切换逐位选房、换位或环形邻居条件，观察同一个人如何移动。",
+      "分别检验强制夺房、强制交换、帕累托改进与多数改配的条件；章末题用具体构造核对。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第8章印刷页105—120及刘岩老师第8讲。房屋严格偏好仅适用于普通丛林；有外部性时评价整套配置并允许无差异。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "l81",
+        "label": "引理8.1 首选房"
+      },
+      {
+        "value": "q85",
+        "label": "命题8.5 反推权力"
+      }
+    ]
+  },
+  {
+    "id": "8.6",
+    "title": "外部性",
+    "pdfPage": 135,
+    "printedPage": 116,
+    "endPdfPage": 137,
+    "items": [
+      "Definition 8.6",
+      "Definition 8.7",
+      "Definition 8.8",
+      "Example 8.3",
+      "Example 8.4"
+    ],
+    "english": "Externalities",
+    "chapter": 8,
+    "chapterTitle": "丛林",
+    "engine": "jungle-lab",
+    "question": "关心邻居后，均衡为何可能不存在或不再有效？",
+    "steps": [
+      "先认清房屋、住户、权力顺序；原书的普通丛林只关心自己住哪栋。",
+      "切换逐位选房、换位或环形邻居条件，观察同一个人如何移动。",
+      "分别检验强制夺房、强制交换、帕累托改进与多数改配的条件；章末题用具体构造核对。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第8章印刷页105—120及刘岩老师第8讲。房屋严格偏好仅适用于普通丛林；有外部性时评价整套配置并允许无差异。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d86",
+        "label": "定义8.6 外部性社会"
+      },
+      {
+        "value": "d87",
+        "label": "定义8.7 外部性丛林"
+      },
+      {
+        "value": "d88",
+        "label": "定义8.8 交换式均衡"
+      },
+      {
+        "value": "e83",
+        "label": "例8.3 无均衡"
+      },
+      {
+        "value": "e84",
+        "label": "例8.4 均衡却无效"
+      },
+      {
+        "value": "p1",
+        "label": "习题8.1"
+      },
+      {
+        "value": "p2",
+        "label": "习题8.2"
+      },
+      {
+        "value": "p3",
+        "label": "习题8.3"
+      },
+      {
+        "value": "p4",
+        "label": "习题8.4"
+      },
+      {
+        "value": "p5",
+        "label": "习题8.5"
+      },
+      {
+        "value": "p6",
+        "label": "习题8.6"
+      },
+      {
+        "value": "p7",
+        "label": "习题8.7"
+      },
+      {
+        "value": "p8",
+        "label": "习题8.8"
+      },
+      {
+        "value": "p9",
+        "label": "习题8.9"
+      },
+      {
+        "value": "p10",
+        "label": "习题8.10"
+      }
+    ]
+  },
+  {
+    "id": "9.1",
+    "title": "产权与市场模型",
+    "pdfPage": 140,
+    "printedPage": 121,
+    "endPdfPage": 146,
+    "items": [
+      "Definition 9.1",
+      "Example 9.1",
+      "Example 9.2",
+      "Definition 9.2",
+      "Example 9.3",
+      "Example 9.4",
+      "Example 9.5",
+      "Definition 9.3",
+      "Lemma 9.1",
+      "Proposition 9.1",
+      "Definition 9.4"
+    ],
+    "english": "Model",
+    "chapter": 9,
+    "chapterTitle": "市场",
+    "engine": "market-lab",
+    "question": "受保护的产权怎样通过价格预算约束自愿交易？",
+    "steps": [
+      "先看房屋原属于谁；原产权也是每个人的购买力，房屋位置始终固定。",
+      "沿当前最爱房屋指向产权人，找到闭环；环内同时换房并给原房定价，然后删除该圈。",
+      "在最终配置中逐人核对预算最优、价格相等、效率与唯一性；习题的反例需单独看条件。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第9章印刷页121—134及刘岩老师第9讲课件。原书偏好严格且每人关心自己的住房；习题9.7单独放宽为无差异。课件封面日期为2026-11-03，不推断已经授课。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d91",
+        "label": "定义9.1 市场与产权"
+      },
+      {
+        "value": "e91",
+        "label": "例9.1 原书偏好"
+      },
+      {
+        "value": "e92",
+        "label": "例9.2 两种交易"
+      },
+      {
+        "value": "d92",
+        "label": "定义9.2 价格均衡"
+      },
+      {
+        "value": "e93",
+        "label": "例9.3 无法支持的价格"
+      },
+      {
+        "value": "e94",
+        "label": "例9.4 共同偏好"
+      },
+      {
+        "value": "e95",
+        "label": "例9.5 首选各异"
+      },
+      {
+        "value": "d93",
+        "label": "定义9.3 交易圈"
+      },
+      {
+        "value": "l91",
+        "label": "引理9.1 圈划分唯一"
+      },
+      {
+        "value": "q91",
+        "label": "命题9.1 圈内房价相等"
+      }
+    ]
+  },
+  {
+    "id": "9.2",
+    "title": "市场均衡的存在与构造",
+    "pdfPage": 146,
+    "printedPage": 127,
+    "endPdfPage": 150,
+    "items": [
+      "Definition 9.4",
+      "Proposition 9.2",
+      "Example 9.6",
+      "Example 9.7",
+      "Proposition 9.3"
+    ],
+    "english": "Existence and construction of a market equilibrium",
+    "chapter": 9,
+    "chapterTitle": "市场",
+    "engine": "market-lab",
+    "question": "顶部交易圈如何逐轮形成一个市场均衡？",
+    "steps": [
+      "先看房屋原属于谁；原产权也是每个人的购买力，房屋位置始终固定。",
+      "沿当前最爱房屋指向产权人，找到闭环；环内同时换房并给原房定价，然后删除该圈。",
+      "在最终配置中逐人核对预算最优、价格相等、效率与唯一性；习题的反例需单独看条件。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第9章印刷页121—134及刘岩老师第9讲课件。原书偏好严格且每人关心自己的住房；习题9.7单独放宽为无差异。课件封面日期为2026-11-03，不推断已经授课。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d94",
+        "label": "定义9.4 顶部交易圈"
+      },
+      {
+        "value": "proc91",
+        "label": "程序9.1 寻圈"
+      },
+      {
+        "value": "proc92",
+        "label": "程序9.2 逐轮删除"
+      },
+      {
+        "value": "q92",
+        "label": "命题9.2 存在"
+      },
+      {
+        "value": "e96",
+        "label": "例9.6 价格可变"
+      },
+      {
+        "value": "e97",
+        "label": "例9.7 三人环"
+      },
+      {
+        "value": "wealth",
+        "label": "购买力：喜欢的人多一定更贵吗？"
+      }
+    ]
+  },
+  {
+    "id": "9.3",
+    "title": "市场均衡与帕累托稳定",
+    "pdfPage": 150,
+    "printedPage": 131,
+    "endPdfPage": 151,
+    "items": [
+      "Proposition 9.3",
+      "Proposition 9.4"
+    ],
+    "english": "Equilibrium and Pareto stability",
+    "chapter": 9,
+    "chapterTitle": "市场",
+    "engine": "market-lab",
+    "question": "一户住得更满意，怎样判断其他人有没有吃亏？",
+    "steps": [
+      "先看题设：每户原来有什么房，按什么顺序喜欢，预算是多少。",
+      "盯住同一户，比较原分房与候选；有人变好时，逐户检查是否有人变差。",
+      "证明时先用预算最优，再用严格偏好与完整配置；先逐户比较偏好，再按选定的公平标准讨论分配。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第9章印刷页121—134及刘岩老师第9讲课件。原书偏好严格且每人关心自己的住房；习题9.7单独放宽为无差异。课件封面日期为2026-11-03，不推断已经授课。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "q93",
+        "label": "命题9.3 帕累托稳定"
+      },
+      {
+        "value": "q94",
+        "label": "命题9.4 稳定产权不交易"
+      },
+      {
+        "value": "reopen94",
+        "label": "市场重开：还会再换房吗？"
+      },
+      {
+        "value": "policy94",
+        "label": "产权安排：实现稳定目标"
+      },
+      {
+        "value": "p1",
+        "label": "习题9.1 改善圈"
+      },
+      {
+        "value": "p2a",
+        "label": "习题9.2(a) 首选房"
+      },
+      {
+        "value": "p2b",
+        "label": "习题9.2(b) 异价"
+      },
+      {
+        "value": "p2c",
+        "label": "习题9.2(c) 4号首选"
+      },
+      {
+        "value": "p3",
+        "label": "习题9.3 移除一人"
+      },
+      {
+        "value": "p4a",
+        "label": "习题9.4(a) 上调已得房"
+      },
+      {
+        "value": "p4b",
+        "label": "习题9.4(b) 他人更爱我房"
+      },
+      {
+        "value": "p5",
+        "label": "习题9.5 谎报"
+      },
+      {
+        "value": "p6",
+        "label": "习题9.6 核心"
+      },
+      {
+        "value": "p7",
+        "label": "习题9.7 无差异"
+      }
+    ]
+  },
+  {
+    "id": "9.4",
+    "title": "市场均衡的唯一性",
+    "pdfPage": 151,
+    "printedPage": 132,
+    "endPdfPage": 153,
+    "items": [
+      "Proposition 9.4",
+      "Proposition 9.5"
+    ],
+    "english": "Uniqueness of market equilibrium",
+    "chapter": 9,
+    "chapterTitle": "市场",
+    "engine": "market-lab",
+    "question": "房价可变时，为什么严格偏好仍使均衡配置唯一？",
+    "steps": [
+      "固定同一组人、偏好和初始产权，把两套价格及住房并排看。",
+      "先锁定最高价圈，再在另一套价格下逐人证明选择相同。",
+      "同时删去已确定的住户和原房，重复到只剩一人；最后检查严格偏好条件。"
+    ],
+    "boundary": "Osborne–Rubinstein §9.4，印刷132—134页／PDF151—153页。一般证明针对本章有限、严格、无外部性的住房市场；价格与两户无差异例为本站构造，章末习题另计。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "q95",
+        "label": "命题9.5：逐圈锁定同一分房"
+      },
+      {
+        "value": "prices95",
+        "label": "价格可变，住房为何不变？"
+      },
+      {
+        "value": "strict95",
+        "label": "允许打平，结果可能不同"
+      }
+    ]
+  },
+  {
+    "id": "10.1",
+    "title": "禀赋、价格与可行配置",
+    "pdfPage": 156,
+    "printedPage": 137,
+    "endPdfPage": 158,
+    "items": [
+      "Definition 10.1",
+      "Definition 10.2",
+      "Definition 10.3"
+    ],
+    "english": "Model",
+    "chapter": 10,
+    "chapterTitle": "交换经济",
+    "engine": "exchange",
+    "question": "两户手里的米豆，怎样决定预算，怎样才算分配完整？",
+    "steps": [
+      "先选择一个教材情境，读清原禀赋、偏好和价格归一化方式。",
+      "一次改变一个条件，核对最优选择、个人预算与总资源；盒外需求在表中完整列出。",
+      "对照解析条件、反例或支出矛盾；区分价格与配置、存在与唯一、帕累托稳定与核心。"
+    ],
+    "boundary": "Osborne–Rubinstein §10.1，印刷137—139／PDF156—158。有限人数、两种可分割商品、单调连续且只关心本人消费；价格非负且不能全零，总资源逐种为正。例子为本站构造，章末题另计。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "goods101",
+        "label": "两户大米和豆子"
+      },
+      {
+        "value": "preferences101",
+        "label": "单调、连续与自己的消费"
+      },
+      {
+        "value": "budget101",
+        "label": "米涨价，禀赋预算也变"
+      },
+      {
+        "value": "trade101",
+        "label": "货币记账与直接换货"
+      },
+      {
+        "value": "scale101",
+        "label": "价格同比例变化"
+      },
+      {
+        "value": "zero101",
+        "label": "一种商品免费时"
+      },
+      {
+        "value": "allocation101",
+        "label": "指派与配置的资源账"
+      },
+      {
+        "value": "optimal101",
+        "label": "预算线与最优条件"
+      },
+      {
+        "value": "cd",
+        "label": "一般CD交换"
+      },
+      {
+        "value": "substitutes",
+        "label": "例10.1 完全替代品"
+      },
+      {
+        "value": "complements",
+        "label": "例10.2 完全互补品"
+      },
+      {
+        "value": "p106a",
+        "label": "习题10.6(a) · 商品束成为房屋"
+      }
+    ]
+  },
+  {
+    "id": "10.2",
+    "title": "竞争均衡",
+    "pdfPage": 158,
+    "printedPage": 139,
+    "endPdfPage": 163,
+    "items": [
+      "Definition 10.3",
+      "Definition 10.4",
+      "Example 10.1",
+      "Example 10.2",
+      "Proposition 10.1",
+      "Example 10.3",
+      "Proposition 10.2"
+    ],
+    "english": "Competitive equilibrium",
+    "chapter": 10,
+    "chapterTitle": "交换经济",
+    "engine": "exchange",
+    "question": "每个人都选得最好，为什么市场仍可能不出清？",
+    "steps": [
+      "先选择一个教材情境，读清原禀赋、偏好和价格归一化方式。",
+      "一次改变一个条件，核对最优选择、个人预算与总资源；盒外需求在表中完整列出。",
+      "对照解析条件、反例或支出矛盾；区分价格与配置、存在与唯一、帕累托稳定与核心。"
+    ],
+    "boundary": "根据具体情境保留各自的偏好、禀赋、人数和价格条件。一般CD实验仍可切换使用；教材原例与原创函数示意会在页面中标明，不能将个别数值例当成一般证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "gates102",
+        "label": "个人最优与资源守恒"
+      },
+      {
+        "value": "prices102",
+        "label": "两户交易怎样对账"
+      },
+      {
+        "value": "linear102",
+        "label": "同价下换与不换"
+      },
+      {
+        "value": "complements102",
+        "label": "配着吃与总量条件"
+      },
+      {
+        "value": "surplus102",
+        "label": "免费余量的全部分法"
+      },
+      {
+        "value": "destroy102",
+        "label": "操纵的双子星：物理毁货与信息撒谎"
+      },
+      {
+        "value": "walras102",
+        "label": "一本价值账查两种货"
+      },
+      {
+        "value": "product102",
+        "label": "乘积效用的完整均衡计算"
+      },
+      {
+        "value": "substitutes",
+        "label": "例10.1 完全替代品"
+      },
+      {
+        "value": "complements",
+        "label": "例10.2 完全互补品"
+      },
+      {
+        "value": "product",
+        "label": "例10.3 乘积效用"
+      },
+      {
+        "value": "destroy",
+        "label": "毁损禀赋后获益"
+      },
+      {
+        "value": "cd",
+        "label": "一般CD交换"
+      },
+      {
+        "value": "p101b",
+        "label": "习题10.1(b) · 一名A与两名B"
+      },
+      {
+        "value": "p101c",
+        "label": "习题10.1(c) · 只想要另一商品"
+      },
+      {
+        "value": "p101d",
+        "label": "习题10.1(d) · 原题的唯一均衡价格"
+      },
+      {
+        "value": "p102c",
+        "label": "习题10.2(c) · 免费商品与全部余量"
+      },
+      {
+        "value": "p103a",
+        "label": "习题10.3(a) · 复制市场仍是均衡"
+      },
+      {
+        "value": "p106b",
+        "label": "习题10.6(b) · 无法用线性商品价实现"
+      },
+      {
+        "value": "p108",
+        "label": "习题10.8 · 中位估值决定价格"
+      }
+    ]
+  },
+  {
+    "id": "10.3",
+    "title": "竞争均衡的存在",
+    "pdfPage": 163,
+    "printedPage": 144,
+    "endPdfPage": 164,
+    "items": [
+      "Example 10.3",
+      "Proposition 10.2"
+    ],
+    "english": "Existence of a competitive equilibrium",
+    "chapter": 10,
+    "chapterTitle": "交换经济",
+    "engine": "exchange",
+    "question": "连续的超额需求为何必有零点？",
+    "steps": [
+      "先选择一个教材情境，读清原禀赋、偏好和价格归一化方式。",
+      "一次改变一个条件，核对最优选择、个人预算与总资源；盒外需求在表中完整列出。",
+      "对照解析条件、反例或支出矛盾；区分价格与配置、存在与唯一、帕累托稳定与核心。"
+    ],
+    "boundary": "根据具体情境保留各自的偏好、禀赋、人数和价格条件。一般CD实验仍可切换使用；教材原例与原创函数示意会在页面中标明，不能将个别数值例当成一般证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "demand103",
+        "label": "米价与各户的购物清单"
+      },
+      {
+        "value": "continuity103",
+        "label": "连续需求怎样合成总账"
+      },
+      {
+        "value": "root103",
+        "label": "介值定理与找零点"
+      },
+      {
+        "value": "bridge103",
+        "label": "从零点走到完整均衡"
+      },
+      {
+        "value": "multiple103",
+        "label": "三个零点与唯一性"
+      },
+      {
+        "value": "nonunique103",
+        "label": "真正不同的多个均衡"
+      },
+      {
+        "value": "boundary103",
+        "label": "非凸偏好的有与无"
+      },
+      {
+        "value": "multiple",
+        "label": "三个超额需求零点"
+      },
+      {
+        "value": "nonconvex",
+        "label": "习题10.5 非凸偏好"
+      },
+      {
+        "value": "complements",
+        "label": "例10.2 完全互补品"
+      },
+      {
+        "value": "cd",
+        "label": "一般CD交换"
+      },
+      {
+        "value": "p103b",
+        "label": "习题10.3(b) · 同类型与严格凸性"
+      },
+      {
+        "value": "p104",
+        "label": "习题10.4 · 鲁滨逊与支持价格"
+      },
+      {
+        "value": "p105a",
+        "label": "习题10.5(a) · 非凸仍可均衡"
+      },
+      {
+        "value": "p105b",
+        "label": "习题10.5(b) · 为何只能等价"
+      },
+      {
+        "value": "p105c",
+        "label": "习题10.5(c) · (2,1)对称禀赋无均衡"
+      },
+      {
+        "value": "p105d",
+        "label": "习题10.5(d) · 全部可均衡禀赋"
+      }
+    ]
+  },
+  {
+    "id": "10.4",
+    "title": "重新开放交易",
+    "pdfPage": 164,
+    "printedPage": 145,
+    "endPdfPage": 165,
+    "items": [
+      "Proposition 10.3",
+      "Proposition 10.4"
+    ],
+    "english": "Reopening trade",
+    "chapter": 10,
+    "chapterTitle": "交换经济",
+    "engine": "exchange",
+    "question": "交易结束再开一次市场，原均衡会被推翻吗？",
+    "steps": [
+      "先选择一个教材情境，读清原禀赋、偏好和价格归一化方式。",
+      "一次改变一个条件，核对最优选择、个人预算与总资源；盒外需求在表中完整列出。",
+      "对照解析条件、反例或支出矛盾；区分价格与配置、存在与唯一、帕累托稳定与核心。"
+    ],
+    "boundary": "根据具体情境保留各自的偏好、禀赋、人数和价格条件。一般CD实验仍可切换使用；教材原例与原创函数示意会在页面中标明，不能将个别数值例当成一般证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "home104",
+        "label": "昨天换到手，今天成了家底"
+      },
+      {
+        "value": "again104",
+        "label": "还能交换，却没有更喜欢"
+      },
+      {
+        "value": "free104",
+        "label": "免费商品与重新开市"
+      },
+      {
+        "value": "reopen",
+        "label": "重开交易与无差异"
+      },
+      {
+        "value": "cd",
+        "label": "一般CD交换"
+      },
+      {
+        "value": "p109b",
+        "label": "习题10.9(b) · 重新交易还能获利"
+      }
+    ]
+  },
+  {
+    "id": "10.5",
+    "title": "均衡与帕累托稳定",
+    "pdfPage": 165,
+    "printedPage": 146,
+    "endPdfPage": 167,
+    "items": [
+      "Proposition 10.3",
+      "Proposition 10.4",
+      "Definition 10.5",
+      "Example 10.4"
+    ],
+    "english": "Equilibrium and Pareto stability",
+    "chapter": 10,
+    "chapterTitle": "交换经济",
+    "engine": "exchange",
+    "question": "竞争均衡为什么不会留下帕累托改进？",
+    "steps": [
+      "先选择一个教材情境，读清原禀赋、偏好和价格归一化方式。",
+      "一次改变一个条件，核对最优选择、个人预算与总资源；盒外需求在表中完整列出。",
+      "对照解析条件、反例或支出矛盾；区分价格与配置、存在与唯一、帕累托稳定与核心。"
+    ],
+    "boundary": "根据具体情境保留各自的偏好、禀赋、人数和价格条件。一般CD实验仍可切换使用；教材原例与原创函数示意会在页面中标明，不能将个别数值例当成一般证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "cost105",
+        "label": "资源固定，能让每家都更好吗"
+      },
+      {
+        "value": "external105",
+        "label": "你的消费为什么影响我"
+      },
+      {
+        "value": "price105",
+        "label": "外部性例子的完整均衡价格"
+      },
+      {
+        "value": "convex105",
+        "label": "混合与少量分享"
+      },
+      {
+        "value": "strong105",
+        "label": "强单调与单商品分享"
+      },
+      {
+        "value": "boundary105",
+        "label": "两种改善为何不能随便替换"
+      },
+      {
+        "value": "redistribute105",
+        "label": "有效家底与重新开市"
+      },
+      {
+        "value": "welfare",
+        "label": "福利命题的支出矛盾"
+      },
+      {
+        "value": "externality",
+        "label": "负外部性反例"
+      },
+      {
+        "value": "cd",
+        "label": "一般CD交换"
+      },
+      {
+        "value": "p102a",
+        "label": "习题10.2(a) · 平均分配有效吗"
+      }
+    ]
+  },
+  {
+    "id": "10.6",
+    "title": "核心",
+    "pdfPage": 167,
+    "printedPage": 148,
+    "endPdfPage": 168,
+    "items": [
+      "Definition 10.5",
+      "Example 10.4",
+      "Proposition 10.5",
+      "Example 10.5"
+    ],
+    "english": "The core",
+    "chapter": 10,
+    "chapterTitle": "交换经济",
+    "engine": "exchange",
+    "question": "有效配置为什么仍可能被小联盟拒绝？",
+    "steps": [
+      "先选择一个教材情境，读清原禀赋、偏好和价格归一化方式。",
+      "一次改变一个条件，核对最优选择、个人预算与总资源；盒外需求在表中完整列出。",
+      "对照解析条件、反例或支出矛盾；区分价格与配置、存在与唯一、帕累托稳定与核心。"
+    ],
+    "boundary": "根据具体情境保留各自的偏好、禀赋、人数和价格条件。一般CD实验仍可切换使用；教材原例与原创函数示意会在页面中标明，不能将个别数值例当成一般证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "define106",
+        "label": "退群自立门户：核心与阻挡联盟"
+      },
+      {
+        "value": "property106",
+        "label": "产权决定核心：同一蛋糕两种命运"
+      },
+      {
+        "value": "example104",
+        "label": "例10.4帕累托稳定却不在核心"
+      },
+      {
+        "value": "blocking104",
+        "label": "三人秘密结盟：如何推翻全村方案"
+      },
+      {
+        "value": "coalitions104",
+        "label": "15种联盟排查：谁能阻挡谁不能"
+      },
+      {
+        "value": "coreproof105",
+        "label": "命题10.5证明：均衡账本一票否决"
+      },
+      {
+        "value": "core",
+        "label": "例10.4 四人核心反例"
+      },
+      {
+        "value": "coreproof",
+        "label": "核心命题的支出矛盾"
+      },
+      {
+        "value": "cd",
+        "label": "一般CD交换"
+      },
+      {
+        "value": "p102b",
+        "label": "习题10.2(b) · 两人联盟阻挡"
+      }
+    ]
+  },
+  {
+    "id": "10.7",
+    "title": "基于需求函数的均衡",
+    "pdfPage": 168,
+    "printedPage": 149,
+    "endPdfPage": 169,
+    "items": [
+      "Proposition 10.5",
+      "Example 10.5",
+      "Example 10.6"
+    ],
+    "english": "Competitive equilibrium based on demand functions",
+    "chapter": 10,
+    "chapterTitle": "交换经济",
+    "engine": "exchange",
+    "question": "给定需求函数，怎样找到互相兼容的价格？",
+    "steps": [
+      "先选择一个教材情境，读清原禀赋、偏好和价格归一化方式。",
+      "一次改变一个条件，核对最优选择、个人预算与总资源；盒外需求在表中完整列出。",
+      "对照解析条件、反例或支出矛盾；区分价格与配置、存在与唯一、帕累托稳定与核心。"
+    ],
+    "boundary": "根据具体情境保留各自的偏好、禀赋、人数和价格条件。一般CD实验仍可切换使用；教材原例与原创函数示意会在页面中标明，不能将个别数值例当成一般证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "model107",
+        "label": "不谈效用直接看规则：基于需求函数的均衡"
+      },
+      {
+        "value": "rule105",
+        "label": "例10.5行为法则：只买贵货与挑便宜货"
+      },
+      {
+        "value": "highprice105",
+        "label": "高价区与平价点：各守家底的无交易均衡"
+      },
+      {
+        "value": "lowprice105",
+        "label": "低价区：唯一价格比促成彻底换仓"
+      },
+      {
+        "value": "regime105",
+        "label": "参数分岔全景对比：互换均衡何时消失"
+      },
+      {
+        "value": "nonrational",
+        "label": "例10.5 非理性化需求"
+      },
+      {
+        "value": "multiple",
+        "label": "三个超额需求零点"
+      },
+      {
+        "value": "cd",
+        "label": "一般CD交换"
+      }
+    ]
+  },
+  {
+    "id": "10.8",
+    "title": "市场的可操纵性",
+    "pdfPage": 169,
+    "printedPage": 150,
+    "endPdfPage": 169,
+    "items": [
+      "Example 10.6"
+    ],
+    "english": "Manipulability",
+    "chapter": 10,
+    "chapterTitle": "交换经济",
+    "engine": "exchange",
+    "question": "报告需求的人，能否通过影响价格得到好处？",
+    "steps": [
+      "先选择一个教材情境，读清原禀赋、偏好和价格归一化方式。",
+      "一次改变一个条件，核对最优选择、个人预算与总资源；盒外需求在表中完整列出。",
+      "对照解析条件、反例或支出矛盾；区分价格与配置、存在与唯一、帕累托稳定与核心。"
+    ],
+    "boundary": "根据具体情境保留各自的偏好、禀赋、人数和价格条件。一般CD实验仍可切换使用；教材原例与原创函数示意会在页面中标明，不能将个别数值例当成一般证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "honest106",
+        "label": "诚实申报：基准价格与均分配置"
+      },
+      {
+        "value": "strategic106",
+        "label": "战略操纵：声称偏好为3x1+x2"
+      },
+      {
+        "value": "general106",
+        "label": "一般乘数：声称偏好kx1+x2与极限挤压"
+      },
+      {
+        "value": "comparison106",
+        "label": "大市场与小经济：何时能操纵何时不能"
+      },
+      {
+        "value": "destroy102",
+        "label": "操纵的双子星：物理毁货与信息撒谎"
+      },
+      {
+        "value": "report",
+        "label": "例10.6 报告操纵"
+      },
+      {
+        "value": "destroy",
+        "label": "毁损禀赋后获益"
+      },
+      {
+        "value": "cd",
+        "label": "一般CD交换"
+      },
+      {
+        "value": "p109a",
+        "label": "习题10.9(a) · 一人选择交换价格"
+      }
+    ]
+  },
+  {
+    "id": "10.9",
+    "title": "埃奇沃思盒",
+    "pdfPage": 169,
+    "printedPage": 150,
+    "endPdfPage": 171,
+    "items": [
+      "Example 10.6"
+    ],
+    "english": "Edgeworth box",
+    "chapter": 10,
+    "chapterTitle": "交换经济",
+    "engine": "exchange",
+    "question": "同一个点为何同时表示两个人的消费？",
+    "steps": [
+      "先选择一个教材情境，读清原禀赋、偏好和价格归一化方式。",
+      "一次改变一个条件，核对最优选择、个人预算与总资源；盒外需求在表中完整列出。",
+      "对照解析条件、反例或支出矛盾；区分价格与配置、存在与唯一、帕累托稳定与核心。"
+    ],
+    "boundary": "根据具体情境保留各自的偏好、禀赋、人数和价格条件。一般CD实验仍可切换使用；教材原例与原创函数示意会在页面中标明，不能将个别数值例当成一般证明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "boxconstruction",
+        "label": "两图合璧：埃奇沃思盒的构造与双重坐标系"
+      },
+      {
+        "value": "budgetclear",
+        "label": "一条预算线与两个切点：竞争均衡何时达成"
+      },
+      {
+        "value": "disequilibrium",
+        "label": "错位与张力：非均衡价格下的超额供求"
+      },
+      {
+        "value": "contractcurve",
+        "label": "背靠背相切：帕累托稳定集合与契约线"
+      },
+      {
+        "value": "corelens",
+        "label": "禀赋透镜截出核心：从契约线到核心红线"
+      },
+      {
+        "value": "cd",
+        "label": "一般CD交换"
+      },
+      {
+        "value": "substitutes",
+        "label": "例10.1 完全替代品"
+      },
+      {
+        "value": "complements",
+        "label": "例10.2 完全互补品"
+      },
+      {
+        "value": "product",
+        "label": "例10.3 乘积效用"
+      },
+      {
+        "value": "nonconvex",
+        "label": "习题10.5 非凸偏好"
+      },
+      {
+        "value": "externality",
+        "label": "负外部性反例"
+      },
+      {
+        "value": "p101a",
+        "label": "习题10.1(a) · 线性与互补：均衡、核心"
+      },
+      {
+        "value": "p107",
+        "label": "习题10.7 · 契约集合还包括边界"
+      }
+    ]
+  },
+  {
+    "id": "11.1",
+    "title": "不可分物品与货币",
+    "pdfPage": 176,
+    "printedPage": 157,
+    "endPdfPage": 183,
+    "items": [
+      "Definition 11.1",
+      "Definition 11.2",
+      "Example 11.1",
+      "Proposition 11.1",
+      "Proposition 11.2",
+      "Proposition 11.3"
+    ],
+    "english": "Market with indivisible good and money",
+    "chapter": 11,
+    "chapterTitle": "交换经济的变体",
+    "engine": "variant-lab",
+    "question": "只有整件物品可以买卖时，价格、现金与交易数量怎样共同决定均衡？",
+    "steps": [
+      "先记住初始物品属于谁、各人的货币估值和现金约束。",
+      "拖动价格或改变一人估值，观察必须持有、无差异、无法负担的边界。",
+      "逐人核对最优与可行，再区分帕累托、核心和价格操纵；原题条件单独标出。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第11章印刷页157—173。原题、原创数值例和证明示意分开标注。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d111",
+        "label": "定义11.1 不可分商品"
+      },
+      {
+        "value": "d112",
+        "label": "定义11.2 价格均衡"
+      },
+      {
+        "value": "e111",
+        "label": "例11.1 14张票"
+      },
+      {
+        "value": "q111",
+        "label": "命题11.1 价格区间"
+      },
+      {
+        "value": "q112",
+        "label": "命题11.2 现金与效率"
+      },
+      {
+        "value": "q113",
+        "label": "命题11.3 核心"
+      },
+      {
+        "value": "p1",
+        "label": "习题11.1 总效用"
+      },
+      {
+        "value": "p2",
+        "label": "习题11.2 现金限制"
+      },
+      {
+        "value": "p3a",
+        "label": "习题11.3(a) 估值"
+      },
+      {
+        "value": "p3b",
+        "label": "习题11.3(b) 进入"
+      },
+      {
+        "value": "p4",
+        "label": "习题11.4 虚报"
+      },
+      {
+        "value": "p5",
+        "label": "习题11.5 交易成本"
+      },
+      {
+        "value": "p6",
+        "label": "习题11.6 退出补偿"
+      }
+    ]
+  },
+  {
+    "id": "11.2",
+    "title": "不确定性下的交换经济",
+    "pdfPage": 183,
+    "printedPage": 164,
+    "endPdfPage": 190,
+    "items": [
+      "Definition 11.3",
+      "Definition 11.4",
+      "Proposition 11.4",
+      "Proposition 11.5",
+      "Proposition 11.6",
+      "Example 11.2"
+    ],
+    "english": "Exchange economy with uncertainty",
+    "chapter": 11,
+    "chapterTitle": "交换经济的变体",
+    "engine": "variant-lab",
+    "question": "未来有两种状态时，风险可以怎样重新分担，什么风险无法消除？",
+    "steps": [
+      "先区分两种状态分别支付的资源；同一次未来只实现一种状态。",
+      "推动初始禀赋到均衡，改变灾难概率、总资源、保险人资本或信念。",
+      "逐状态核对资源守恒，比较价格比和概率比；把“完全保险”限定在成立的前提下。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第11章印刷页157—173。原题、原创数值例和证明示意分开标注。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d113",
+        "label": "定义11.3 或有支付"
+      },
+      {
+        "value": "d114",
+        "label": "定义11.4 状态均衡"
+      },
+      {
+        "value": "q114",
+        "label": "命题11.4 互保"
+      },
+      {
+        "value": "q115",
+        "label": "命题11.5 灾难"
+      },
+      {
+        "value": "q116",
+        "label": "命题11.6 保险人"
+      },
+      {
+        "value": "e112",
+        "label": "例11.2 不同信念"
+      },
+      {
+        "value": "p7a",
+        "label": "习题11.7(a) 相同信念"
+      },
+      {
+        "value": "p7b",
+        "label": "习题11.7(b) 不同信念"
+      },
+      {
+        "value": "p8",
+        "label": "习题11.8 门票"
+      },
+      {
+        "value": "p9a",
+        "label": "习题11.9(a) 对赌"
+      },
+      {
+        "value": "p9b",
+        "label": "习题11.9(b) 八人价格"
+      },
+      {
+        "value": "p10a",
+        "label": "习题11.10(a) 两期"
+      },
+      {
+        "value": "p10b",
+        "label": "习题11.10(b) 平方根"
+      }
+    ]
+  },
+  {
+    "id": "12.1",
+    "title": "生产经济",
+    "pdfPage": 194,
+    "printedPage": 175,
+    "endPdfPage": 199,
+    "items": [
+      "Definition 12.1",
+      "Definition 12.2",
+      "Definition 12.3",
+      "Definition 12.4",
+      "Definition 12.5",
+      "Proposition 12.1",
+      "Definition 12.6"
+    ],
+    "english": "Production economy",
+    "chapter": 12,
+    "chapterTitle": "消费者与生产者的市场",
+    "engine": "production-lab",
+    "question": "企业生产、利润归属和消费需求，怎样在同一价格下同时出清？",
+    "steps": [
+      "先确认技术集合、价格与谁拥有利润；没有利润归属就没有消费者预算。",
+      "在同一图中跟随生产点、利润收入和总需求，改变价格直到两种商品同时出清。",
+      "对照原书的价格价值证明；习题里的比较优势、生产链与污染分别检查条件。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第12章印刷页175—185及原图12.1—12.4。原题函数与本站数值构造逐例标注。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d121",
+        "label": "定义12.1 技术与自由处置"
+      },
+      {
+        "value": "d122",
+        "label": "定义12.2 生产经济"
+      },
+      {
+        "value": "d123",
+        "label": "定义12.3 可行计划"
+      },
+      {
+        "value": "d124",
+        "label": "定义12.4 竞争均衡"
+      },
+      {
+        "value": "d125",
+        "label": "定义12.5 帕累托稳定"
+      },
+      {
+        "value": "q121",
+        "label": "命题12.1 稳定性证明"
+      },
+      {
+        "value": "fig122",
+        "label": "图12.2 非凸无均衡"
+      },
+      {
+        "value": "p1a",
+        "label": "习题12.1(a) 定义均衡"
+      },
+      {
+        "value": "p1b",
+        "label": "习题12.1(b) 专业化"
+      },
+      {
+        "value": "p1c",
+        "label": "习题12.1(c) 无贸易"
+      },
+      {
+        "value": "p1d",
+        "label": "习题12.1(d) 两种都生产"
+      },
+      {
+        "value": "p4",
+        "label": "习题12.4 生产链"
+      },
+      {
+        "value": "p5",
+        "label": "习题12.5 污染"
+      }
+    ]
+  },
+  {
+    "id": "12.2",
+    "title": "资本与劳动的经济",
+    "pdfPage": 199,
+    "printedPage": 180,
+    "endPdfPage": 202,
+    "items": [
+      "Definition 12.6",
+      "Definition 12.7",
+      "Definition 12.8",
+      "Definition 12.9",
+      "Proposition 12.2"
+    ],
+    "english": "An economy with capital and labor",
+    "chapter": 12,
+    "chapterTitle": "消费者与生产者的市场",
+    "engine": "production-lab",
+    "question": "工资协调劳动供需后，目标或技术改变为何仍可能让一方更差？",
+    "steps": [
+      "先读生产曲线与工资支出线，区分资本家想雇的劳动与工人愿供的劳动。",
+      "改变工资或技术，让两方选择逐步出现，核对时间与商品资源约束。",
+      "再比较效率证明和两个目标变化的反例；技术提高本身不保证双方都更好。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第12章印刷页175—185及原图12.1—12.4。原题函数与本站数值构造逐例标注。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d126",
+        "label": "定义12.6 劳资经济"
+      },
+      {
+        "value": "d127",
+        "label": "定义12.7 可行计划"
+      },
+      {
+        "value": "d128",
+        "label": "定义12.8 帕累托稳定"
+      },
+      {
+        "value": "d129",
+        "label": "定义12.9 工资均衡"
+      },
+      {
+        "value": "q122",
+        "label": "命题12.2 稳定性证明"
+      },
+      {
+        "value": "p2",
+        "label": "习题12.2 保本增产"
+      },
+      {
+        "value": "p3c",
+        "label": "习题12.3 资本家更差"
+      },
+      {
+        "value": "p3w",
+        "label": "习题12.3 工人更差"
+      }
+    ]
+  },
+  {
+    "id": "13.1",
+    "title": "银行网点与顾客分布",
+    "pdfPage": 206,
+    "printedPage": 187,
+    "endPdfPage": 211,
+    "items": [
+      "Definition 13.1",
+      "Definition 13.2",
+      "Lemma 13.1",
+      "Lemma 13.2",
+      "Proposition 13.1",
+      "Definition 13.3",
+      "Proposition 13.2"
+    ],
+    "english": "Distributing customers among bank branches",
+    "chapter": 13,
+    "chapterTitle": "价格与预期的均衡",
+    "engine": "expectations-lab",
+    "question": "当每个人的选择会改变大家共同面对的等待，什么样的预期能自我实现？",
+    "steps": [
+      "固定某一侧客流预期，观察每位居民的通勤加等待选择。",
+      "让实际选择反过来决定等待时间，寻找预期与客流一致的交点。",
+      "换成抽奖与双场馆匹配，检查同一个“预期须自我实现”的逻辑，并留意原题的条件冲突。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第13章印刷页187—201。线性等待、汽车质量、捕捞成本与存活率数值构造均逐例标注；习题13.2与13.4的原文排印冲突另行说明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d131",
+        "label": "定义13.1 服务经济"
+      },
+      {
+        "value": "d132",
+        "label": "定义13.2 预期一致"
+      },
+      {
+        "value": "l131",
+        "label": "引理13.1 唯一交点"
+      },
+      {
+        "value": "l132",
+        "label": "引理13.2 居民排序"
+      },
+      {
+        "value": "q131",
+        "label": "命题13.1 均衡唯一"
+      },
+      {
+        "value": "d133",
+        "label": "定义13.3 帕累托稳定"
+      },
+      {
+        "value": "q132",
+        "label": "命题13.2 稳定性证明"
+      },
+      {
+        "value": "p1a",
+        "label": "习题13.1(a) 提效"
+      },
+      {
+        "value": "p1b",
+        "label": "习题13.1(b) 等待比较"
+      },
+      {
+        "value": "p1c",
+        "label": "习题13.1(c) 全时间夸大"
+      },
+      {
+        "value": "p1d",
+        "label": "习题13.1(d) 仅等待夸大"
+      },
+      {
+        "value": "p2",
+        "label": "习题13.2 总时间"
+      },
+      {
+        "value": "p3a",
+        "label": "习题13.3(a) 抽奖预期"
+      },
+      {
+        "value": "p3b",
+        "label": "习题13.3(b) 300/900"
+      },
+      {
+        "value": "p4a",
+        "label": "习题13.4(a) 比例分配"
+      },
+      {
+        "value": "p4b",
+        "label": "习题13.4(b) 内点均衡"
+      },
+      {
+        "value": "p4c",
+        "label": "习题13.4(c) 单场馆"
+      }
+    ]
+  },
+  {
+    "id": "13.2",
+    "title": "逆向选择",
+    "pdfPage": 211,
+    "printedPage": 192,
+    "endPdfPage": 215,
+    "items": [
+      "Definition 13.3",
+      "Proposition 13.2",
+      "Definition 13.4",
+      "Definition 13.5",
+      "Proposition 13.3",
+      "Definition 13.6"
+    ],
+    "english": "Asymmetric information and adverse selection",
+    "chapter": 13,
+    "chapterTitle": "价格与预期的均衡",
+    "engine": "expectations-lab",
+    "question": "统一价格和平均质量信念，怎样改变愿意出售的汽车集合？",
+    "steps": [
+      "把车辆按真实质量排序；买家只能看到待售集合的平均质量。",
+      "用平均质量形成统一价格，再核对哪些车主愿卖、多少买家愿买。",
+      "尝试无人交易信念和未售高质量车的双边改进，分清均衡与效率。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第13章印刷页187—201。线性等待、汽车质量、捕捞成本与存活率数值构造均逐例标注；习题13.2与13.4的原文排印冲突另行说明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "intro132",
+        "label": "引言 逆向选择"
+      },
+      {
+        "value": "d134",
+        "label": "定义13.4 二手车市场"
+      },
+      {
+        "value": "fig131",
+        "label": "图13.1 质量排序"
+      },
+      {
+        "value": "d135",
+        "label": "定义13.5 均衡条件"
+      },
+      {
+        "value": "q133",
+        "label": "命题13.3 正交易存在"
+      },
+      {
+        "value": "carNone",
+        "label": "无人交易信念"
+      },
+      {
+        "value": "carPareto",
+        "label": "未售车的效率损失"
+      },
+      {
+        "value": "carOnlyLow",
+        "label": "整数质量例 只剩最低质量车"
+      }
+    ]
+  },
+  {
+    "id": "13.3",
+    "title": "捕鱼经济",
+    "pdfPage": 215,
+    "printedPage": 196,
+    "endPdfPage": 218,
+    "items": [
+      "Definition 13.6",
+      "Definition 13.7",
+      "Proposition 13.4"
+    ],
+    "english": "A fishing economy",
+    "chapter": 13,
+    "chapterTitle": "价格与预期的均衡",
+    "engine": "expectations-lab",
+    "question": "个人都按正确预期作最优选择，为什么仍可能捕得过多或买得过少？",
+    "steps": [
+      "先看渔民以总捕捞决定的单位成本为预期，消费者按价格选择。",
+      "让价格、价值、成本、数量同时一致，得到竞争均衡。",
+      "比较减产、税收与健康服务外部性：个人视为给定的平均量会随集体行动改变。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第13章印刷页187—201。线性等待、汽车质量、捕捞成本与存活率数值构造均逐例标注；习题13.2与13.4的原文排印冲突另行说明。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d136",
+        "label": "定义13.6 渔业经济"
+      },
+      {
+        "value": "d137",
+        "label": "定义13.7 竞争均衡"
+      },
+      {
+        "value": "q134",
+        "label": "命题13.4 唯一均衡"
+      },
+      {
+        "value": "fishPareto",
+        "label": "减产的帕累托改进"
+      },
+      {
+        "value": "fishTax",
+        "label": "单位税与返还"
+      },
+      {
+        "value": "p5a",
+        "label": "习题13.5(a) 健康服务均衡"
+      },
+      {
+        "value": "p5b",
+        "label": "习题13.5(b) 健康外部性"
+      }
+    ]
+  },
+  {
+    "id": "14.1",
+    "title": "竞争性合同",
+    "pdfPage": 222,
+    "printedPage": 203,
+    "endPdfPage": 223,
+    "items": [],
+    "english": "Introductory model",
+    "chapter": 14,
+    "chapterTitle": "非对称信息市场",
+    "engine": "signaling-lab",
+    "question": "为什么有报价且雇主赚钱，还不足以成为竞争性合同均衡？",
+    "steps": [
+      "先给出一个工资报价，逐项检查工人接受和雇主利润。",
+      "给进入者略高的工资，观察工人是否改选、进入者是否仍获利。",
+      "把当前工资推到生产率，再解释为什么更高报价不再有利润。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第14章印刷页203—213与原图14.1—14.5。正文命题默认两类均有正比例；零比例及等号边界另行标注。两道章末题按原文进入和平局规则求解。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "simple",
+        "label": "一张招聘告示为何不是均衡"
+      },
+      {
+        "value": "simpleEntry",
+        "label": "空集、多报价与唯一性证明"
+      }
+    ]
+  },
+  {
+    "id": "14.2",
+    "title": "教育与劳动市场",
+    "pdfPage": 223,
+    "printedPage": 204,
+    "endPdfPage": 231,
+    "items": [
+      "Definition 14.1",
+      "Definition 14.2",
+      "Definition 14.3",
+      "Definition 14.4",
+      "Proposition 14.1"
+    ],
+    "english": "Labor market with education",
+    "chapter": 14,
+    "chapterTitle": "非对称信息市场",
+    "engine": "signaling-lab",
+    "question": "教育怎样传递类型信号，何时分离合同会被新报价打破？",
+    "steps": [
+      "在同一教育—工资图上比较两类工人的净收入，观察低类型的激励约束。",
+      "改变低类型占比与教育成本，跟踪平均生产率、H净收入和进入机会。",
+      "用证书与学校选址两道原题检验分离、混同、平局与进入规则。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第14章印刷页203—213与原图14.1—14.5。正文命题默认两类均有正比例；零比例及等号边界另行标注。两道章末题按原文进入和平局规则求解。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "baseline142",
+        "label": "教育出现前的统一工资"
+      },
+      {
+        "value": "d141",
+        "label": "定义14.1 两类生产率与教育成本"
+      },
+      {
+        "value": "d142",
+        "label": "定义14.2 最优合同与少教育平局"
+      },
+      {
+        "value": "fig141",
+        "label": "图14.1 两类等净收入线"
+      },
+      {
+        "value": "d143",
+        "label": "定义14.3 雇主的真实利润"
+      },
+      {
+        "value": "d144",
+        "label": "定义14.4 三项均衡条件"
+      },
+      {
+        "value": "pool",
+        "label": "图14.2(a) 混同被打破"
+      },
+      {
+        "value": "q141",
+        "label": "命题14.1 分离合同"
+      },
+      {
+        "value": "proof1",
+        "label": "证明① 无人失业"
+      },
+      {
+        "value": "proof2",
+        "label": "证明② 排除混同"
+      },
+      {
+        "value": "proof3",
+        "label": "证明③ 工资不超生产率"
+      },
+      {
+        "value": "proof4",
+        "label": "证明④ 低类型合同"
+      },
+      {
+        "value": "proof5",
+        "label": "证明⑤ 高类型合同"
+      },
+      {
+        "value": "threshold",
+        "label": "图14.5 存在条件"
+      },
+      {
+        "value": "boundaryShare",
+        "label": "零比例边界"
+      },
+      {
+        "value": "p1",
+        "label": "习题14.1 质量证书"
+      },
+      {
+        "value": "p2empty",
+        "label": "习题14.2 空学校集"
+      },
+      {
+        "value": "p2single",
+        "label": "习题14.2 单一A校"
+      },
+      {
+        "value": "p2pair",
+        "label": "习题14.2 双校分离"
+      }
+    ]
+  },
+  {
+    "id": "15.1",
+    "title": "策略博弈与纳什均衡",
+    "pdfPage": 236,
+    "printedPage": 217,
+    "endPdfPage": 237,
+    "items": [
+      "Definition 15.1",
+      "Definition 15.2",
+      "Definition 15.3"
+    ],
+    "english": "Strategic games and Nash equilibrium",
+    "chapter": 15,
+    "chapterTitle": "策略博弈",
+    "engine": "strategic",
+    "question": "两家豆浆摊都选时段，什么时候才算谁也不想自己换？",
+    "steps": [
+      "先认清两位玩家、各自行动与同一格的两笔收益。",
+      "固定另一人的行动，沿行或列找个人最佳反应；并列最优全部保留。",
+      "逐人检查纳什均衡，并把个人单独偏离与两人一起改变分开。"
+    ],
+    "boundary": "正文对应定义15.1—15.3及印刷217—218页；摊主和收益数字是自主例。纳什均衡是静态、单人偏离的稳定条件，不预设真实收敛过程。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d151",
+        "label": "定义15.1 玩家、行动与收益"
+      },
+      {
+        "value": "ordinal151",
+        "label": "收益数字与偏好排序"
+      },
+      {
+        "value": "d152",
+        "label": "定义15.2 纳什均衡"
+      },
+      {
+        "value": "d153",
+        "label": "定义15.3 最佳反应"
+      },
+      {
+        "value": "tie151",
+        "label": "并列最佳反应"
+      },
+      {
+        "value": "p151",
+        "label": "题15.1 蜈蚣战略式"
+      }
+    ]
+  },
+  {
+    "id": "15.2",
+    "title": "基本博弈",
+    "pdfPage": 237,
+    "printedPage": 218,
+    "endPdfPage": 242,
+    "items": [
+      "Example 15.1",
+      "Example 15.2",
+      "Definition 15.4",
+      "Example 15.3",
+      "Example 15.4",
+      "Example 15.5"
+    ],
+    "english": "Basic examples",
+    "chapter": 15,
+    "chapterTitle": "策略博弈",
+    "engine": "strategic",
+    "question": "两个人都在做选择，为什么有时唯一稳定、有时多个、有时一个也没有？",
+    "steps": [
+      "先用丢行李箱的赔付规则，跟着报300、改报299、一路排除到180。",
+      "让同一张收益表连续显示囚徒困境、会面、奇偶与三门会合的单人偏离。",
+      "把金钱收益、个人偏好、对称规则与是否见面分开；最后按每个人的最佳反应写出全部纯均衡。"
+    ],
+    "boundary": "对应教材例15.1—15.5与定义15.4，印刷218—223页；旅行者报告为180至300的整数。历史课堂选择比例不作为个人必然行为。修改偏好例中的数值由本站构造。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "traveler",
+        "label": "例15.1 旅行者困境与唯一性证明"
+      },
+      {
+        "value": "behavior",
+        "label": "例15.1 现实行为与偏好边界"
+      },
+      {
+        "value": "table",
+        "label": "原书收益表怎么读"
+      },
+      {
+        "value": "pd",
+        "label": "例15.2 囚徒困境"
+      },
+      {
+        "value": "sympathy",
+        "label": "例15.2 修改偏好的自主例"
+      },
+      {
+        "value": "symmetry",
+        "label": "定义15.4 对称博弈"
+      },
+      {
+        "value": "bach",
+        "label": "例15.3 两个会面均衡"
+      },
+      {
+        "value": "favorite",
+        "label": "例15.3 对称规则与非对称均衡"
+      },
+      {
+        "value": "fingers",
+        "label": "例15.4 五根手指压缩成奇偶"
+      },
+      {
+        "value": "pennies",
+        "label": "例15.4 无纯均衡"
+      },
+      {
+        "value": "gates",
+        "label": "例15.5 三门协调"
+      },
+      {
+        "value": "p152a",
+        "label": "题15.2(a) 需求归零"
+      },
+      {
+        "value": "p152b",
+        "label": "题15.2(b) 小需求优先"
+      },
+      {
+        "value": "p153",
+        "label": "题15.3 连续消耗战"
+      },
+      {
+        "value": "p154",
+        "label": "题15.4 清洁困境"
+      },
+      {
+        "value": "p155",
+        "label": "题15.5 猜平均数"
+      },
+      {
+        "value": "p156",
+        "label": "题15.6 廉价沟通"
+      }
+    ]
+  },
+  {
+    "id": "15.3",
+    "title": "经济学中的博弈",
+    "pdfPage": 242,
+    "printedPage": 223,
+    "endPdfPage": 248,
+    "items": [
+      "Example 15.6",
+      "Example 15.7",
+      "Example 15.8",
+      "Example 15.9",
+      "Example 15.10",
+      "Example 15.11"
+    ],
+    "english": "Economic examples",
+    "chapter": 15,
+    "chapterTitle": "策略博弈",
+    "engine": "economic-games",
+    "question": "拍卖、商家选址和企业竞争中，谁能通过单独改变获益？",
+    "steps": [
+      "选择拍卖、选址、努力、数量或价格竞争。",
+      "固定他人，检查具体的改报、移动或生产改变。",
+      "核对连续变量的断点、平局、成本为零和不同企业数量的边界。"
+    ],
+    "boundary": "对应教材例15.6—15.11；报价和价格为连续变量，滑块刻度不是行动集的定义。第一价格拍卖及零成本Cournot边界已单独校准原书遗漏。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "auctionRules",
+        "label": "两种拍卖先判谁赢、谁付钱"
+      },
+      {
+        "value": "first",
+        "label": "例15.6 第一价格拍卖"
+      },
+      {
+        "value": "firstGap",
+        "label": "例15.6 原书末行条件校准"
+      },
+      {
+        "value": "second",
+        "label": "例15.7 第二价格拍卖"
+      },
+      {
+        "value": "secondDominant",
+        "label": "二价拍卖如实报价的弱占优性"
+      },
+      {
+        "value": "location",
+        "label": "例15.8 两家店选址"
+      },
+      {
+        "value": "maxmin",
+        "label": "中点的保底性质"
+      },
+      {
+        "value": "location3",
+        "label": "三家选址反例"
+      },
+      {
+        "value": "effort",
+        "label": "例15.9 努力互补"
+      },
+      {
+        "value": "cournot",
+        "label": "例15.10 两家数量竞争"
+      },
+      {
+        "value": "cournotN",
+        "label": "多企业扩展"
+      },
+      {
+        "value": "cournotZero",
+        "label": "零成本边界校准"
+      },
+      {
+        "value": "bertrand",
+        "label": "例15.11 价格竞争"
+      },
+      {
+        "value": "bertrandProof",
+        "label": "价格竞争唯一性证明"
+      },
+      {
+        "value": "p157",
+        "label": "题15.7 军备投入"
+      },
+      {
+        "value": "p158",
+        "label": "题15.8 全支付拍卖"
+      },
+      {
+        "value": "p159",
+        "label": "题15.9 候选人选址"
+      },
+      {
+        "value": "p1510a",
+        "label": "题15.10(a) 需求与角点"
+      },
+      {
+        "value": "p1510b",
+        "label": "题15.10(b) 极限"
+      },
+      {
+        "value": "p1511",
+        "label": "题15.11 贡献"
+      }
+    ]
+  },
+  {
+    "id": "15.4",
+    "title": "纳什均衡的存在",
+    "pdfPage": 248,
+    "printedPage": 229,
+    "endPdfPage": 251,
+    "items": [
+      "Proposition 15.1",
+      "Example 15.12",
+      "Proposition 15.2"
+    ],
+    "english": "Existence of Nash equilibrium",
+    "chapter": 15,
+    "chapterTitle": "策略博弈",
+    "engine": "existence",
+    "question": "为什么有的博弈一定能找到互相满意的选择？",
+    "steps": [
+      "从摆摊时两人的最佳回应入手，看连续对称回应怎样经过零点。",
+      "沿教材图15.3比较多个对称均衡与一整条非对称均衡。",
+      "按图15.4的真实点位和常值区间证明有限单调博弈的存在性。"
+    ],
+    "boundary": "对应命题15.1、例15.12、命题15.2和图15.3—15.4，印刷229—232页；本站图15.3a数值函数为自主构造，图15.4a点位按原书校准。定义15.5属于下一节。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "intro",
+        "label": "何时能保证纯策略均衡"
+      },
+      {
+        "value": "prop151",
+        "label": "命题15.1 连续交点证明"
+      },
+      {
+        "value": "fig153a",
+        "label": "图15.3a 多个对称均衡"
+      },
+      {
+        "value": "noAsym",
+        "label": "递增反应排除非对称均衡"
+      },
+      {
+        "value": "ex1512",
+        "label": "例15.12与图15.3b"
+      },
+      {
+        "value": "prop152",
+        "label": "命题15.2 有限单调存在"
+      },
+      {
+        "value": "fig154a",
+        "label": "图15.4a 原书点位构造"
+      },
+      {
+        "value": "proofPartition",
+        "label": "图15.4b 常值区间反证"
+      },
+      {
+        "value": "ties",
+        "label": "收益并列时的适用边界"
+      }
+    ]
+  },
+  {
+    "id": "15.5",
+    "title": "严格竞争博弈",
+    "pdfPage": 251,
+    "printedPage": 232,
+    "endPdfPage": 253,
+    "items": [
+      "Definition 15.5",
+      "Proposition 15.3"
+    ],
+    "english": "Strictly competitive games",
+    "chapter": 15,
+    "chapterTitle": "策略博弈",
+    "engine": "strategic",
+    "question": "给自己最好的保底，是否就会形成纳什均衡？",
+    "steps": [
+      "先看每个行动在对方最不利选择下的收益。",
+      "代入双方各自的保底行动，检查能否单方获利。",
+      "切换严格竞争、有鞍点和非严格竞争的反例，保留“均衡存在”的条件。"
+    ],
+    "boundary": "命题15.3针对严格竞争博弈且相关纯NE存在；没有纯NE的匹配硬币不能靠保底推理制造一个纯NE。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "intro",
+        "label": "定义15.5 严格竞争"
+      },
+      {
+        "value": "representation",
+        "label": "零和表示与原始份额"
+      },
+      {
+        "value": "maxmin",
+        "label": "最坏结果中的最好选择"
+      },
+      {
+        "value": "bach",
+        "label": "巴赫与斯氏反例"
+      },
+      {
+        "value": "location",
+        "label": "例15.8 中心保底"
+      },
+      {
+        "value": "proof",
+        "label": "命题15.3 两边夹逼证明"
+      },
+      {
+        "value": "samePayoff",
+        "label": "所有均衡收益相同"
+      },
+      {
+        "value": "noExistence",
+        "label": "无纯均衡的边界"
+      },
+      {
+        "value": "p1513a",
+        "label": "题15.13(a) 严格竞争"
+      },
+      {
+        "value": "p1513b",
+        "label": "题15.13(b) 反例"
+      }
+    ]
+  },
+  {
+    "id": "15.6",
+    "title": "康德均衡",
+    "pdfPage": 253,
+    "printedPage": 234,
+    "endPdfPage": 254,
+    "items": [],
+    "english": "Kantian equilibrium",
+    "chapter": 15,
+    "chapterTitle": "策略博弈",
+    "engine": "kantian",
+    "question": "自己增产与假设所有人同比增产，为什么得到不同答案？",
+    "steps": [
+      "先用豆浆厂同一市场的价格变化，对照单人改变与两家同比改变。",
+      "在零成本数量博弈中求共同倍数最优条件，得到总产量半份的一整条康德均衡线。",
+      "对照四分之一、三分之一和零价边界，分别检验纳什与康德的条件。"
+    ],
+    "boundary": "例15.10价格P=max(0,1−Q)、成本c=0、行动[0,1]；同比缩放必须仍为合法行动。抽象引入(0,1]与数量例[0,1]的零端点分开。原书唯一纳什说法在零价边界需校准。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "intro",
+        "label": "单方改变与同比改变"
+      },
+      {
+        "value": "definition",
+        "label": "同一比例的行动规则"
+      },
+      {
+        "value": "derive",
+        "label": "零成本数量例求导"
+      },
+      {
+        "value": "line",
+        "label": "一整条康德均衡"
+      },
+      {
+        "value": "compare",
+        "label": "四分之一与三分之一"
+      },
+      {
+        "value": "boundary",
+        "label": "零价边界与原书唯一性校准"
+      },
+      {
+        "value": "p1512",
+        "label": "题15.12 价格同比"
+      }
+    ]
+  },
+  {
+    "id": "15.7",
+    "title": "混合策略",
+    "pdfPage": 254,
+    "printedPage": 235,
+    "endPdfPage": 260,
+    "items": [
+      "Definition 15.6",
+      "Definition 15.7",
+      "Example 15.13",
+      "Example 15.14",
+      "Example 15.15"
+    ],
+    "english": "Mixed strategies",
+    "chapter": 15,
+    "chapterTitle": "策略博弈",
+    "engine": "strategic",
+    "question": "混合概率应当让自己无差异，还是让对手无差异？",
+    "steps": [
+      "分别改变双方采用第一行动的概率。",
+      "读出每种纯行动的期望收益，检查支持集中的行动是否最优。",
+      "再看消耗战的几何概率和无限尾部，避免把有限画面当作有限游戏。"
+    ],
+    "boundary": "例15.13—15.15；两方独立随机。混合均衡要求正概率行动最优；非纯均衡和纯均衡都属于混合策略框架。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "intro",
+        "label": "先从夜市人群理解概率"
+      },
+      {
+        "value": "distribution",
+        "label": "定义15.6 概率是群体比例"
+      },
+      {
+        "value": "expected",
+        "label": "为何要计算期望效用"
+      },
+      {
+        "value": "support",
+        "label": "定义15.7 支持集最佳反应"
+      },
+      {
+        "value": "pure",
+        "label": "纯均衡也是混合均衡"
+      },
+      {
+        "value": "pennies",
+        "label": "例15.13 匹配硬币"
+      },
+      {
+        "value": "bach",
+        "label": "例15.14 会面"
+      },
+      {
+        "value": "attrition",
+        "label": "例15.15 消耗战支付规则"
+      },
+      {
+        "value": "noHoles",
+        "label": "消耗战证明一：不能留空期"
+      },
+      {
+        "value": "noEnd",
+        "label": "消耗战证明二：没有末期"
+      },
+      {
+        "value": "geometric",
+        "label": "消耗战证明三：几何分布"
+      },
+      {
+        "value": "tail",
+        "label": "无限尾部与期望收益"
+      },
+      {
+        "value": "p1514",
+        "label": "题15.14 混合均衡族"
+      },
+      {
+        "value": "p1515",
+        "label": "题15.15 鹰鸽"
+      },
+      {
+        "value": "p1516a",
+        "label": "题15.16(a) 攻防矩阵"
+      },
+      {
+        "value": "p1516b",
+        "label": "题15.16(b) 两个目标"
+      },
+      {
+        "value": "p1516c",
+        "label": "题15.16(c) 第三目标"
+      },
+      {
+        "value": "p1518",
+        "label": "题15.18 四张牌"
+      }
+    ]
+  },
+  {
+    "id": "15.8",
+    "title": "纳什均衡的解释",
+    "pdfPage": 260,
+    "printedPage": 241,
+    "endPdfPage": 260,
+    "items": [],
+    "english": "Interpreting Nash equilibrium",
+    "chapter": 15,
+    "chapterTitle": "策略博弈",
+    "engine": "strategic",
+    "question": "一半人这样做，是一个人掷硬币，还是一个群体的稳定习惯？",
+    "steps": [
+      "把p、q解释为两个匿名群体的真实行为比例。",
+      "分别修改人们相信的比例，检验信念下的最优行动。",
+      "同时核对信念正确与实际使用的行动最优，识别群体稳态。"
+    ],
+    "boundary": "从两群体独立抽人、共同且正确的分布信念；这里没有把最佳反应迭代说成教材已证明的学习或演化收敛。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "norm",
+        "label": "稳定惯例：都去同一场音乐会"
+      },
+      {
+        "value": "deviation",
+        "label": "只查单人临时变卦"
+      },
+      {
+        "value": "noPure",
+        "label": "匹配硬币没有纯惯例"
+      },
+      {
+        "value": "population",
+        "label": "匿名群体与随机配对"
+      },
+      {
+        "value": "beliefs",
+        "label": "实际比例与共同信念"
+      },
+      {
+        "value": "mixed",
+        "label": "各半人群的静态稳态"
+      },
+      {
+        "value": "pd",
+        "label": "旧入口：囚徒困境跨节对照"
+      },
+      {
+        "value": "boundary",
+        "label": "静态结论不是演化证明"
+      },
+      {
+        "value": "p1517",
+        "label": "题15.17 委员会"
+      }
+    ]
+  },
+  {
+    "id": "16.1",
+    "title": "扩展式博弈与子博弈精炼均衡",
+    "pdfPage": 269,
+    "printedPage": 250,
+    "endPdfPage": 275,
+    "items": [
+      "Definition 16.1",
+      "Definition 16.2",
+      "Definition 16.3",
+      "Definition 16.4",
+      "Definition 16.5",
+      "Definition 16.6",
+      "Example 16.1",
+      "Example 16.2"
+    ],
+    "english": "Extensive games and subgame perfect equilibrium",
+    "chapter": 16,
+    "chapterTitle": "扩展式博弈",
+    "engine": "extensive",
+    "question": "一条没有真的走到的分支，为什么也能使均衡失效？",
+    "steps": [
+      "从进入博弈的完整计划出发，追踪实际路径与收益。",
+      "逐一检查所有后续节点，包括当前计划没有走到的分支。",
+      "对照NE和SPE，再用整数最后通牒与蜈蚣博弈比较。"
+    ],
+    "boundary": "有限、完全信息博弈树。每个策略必须说明所有属于自己的决策节点；SPE还检验路径外的可信性。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "intro",
+        "label": "进入博弈的威胁"
+      },
+      {
+        "value": "d161",
+        "label": "定义16.1 有限历史树"
+      },
+      {
+        "value": "info",
+        "label": "完全信息与历史"
+      },
+      {
+        "value": "d162",
+        "label": "定义16.2 完整策略"
+      },
+      {
+        "value": "fig162",
+        "label": "图16.2 路径外计划"
+      },
+      {
+        "value": "d163",
+        "label": "定义16.3 实际结果"
+      },
+      {
+        "value": "d164",
+        "label": "定义16.4 纳什均衡"
+      },
+      {
+        "value": "d165",
+        "label": "定义16.5 路径外续局"
+      },
+      {
+        "value": "d166",
+        "label": "定义16.6 子博弈精炼"
+      },
+      {
+        "value": "entry",
+        "label": "进入博弈的两个纳什"
+      },
+      {
+        "value": "ultimatumRules",
+        "label": "例16.1 最后通牒规则"
+      },
+      {
+        "value": "ultimatumNE",
+        "label": "最后通牒的纳什"
+      },
+      {
+        "value": "ultimatumSPE",
+        "label": "最后通牒的子博弈精炼"
+      },
+      {
+        "value": "ultimatumK",
+        "label": "K个整数单位推广"
+      },
+      {
+        "value": "centipedeRules",
+        "label": "例16.2 蜈蚣规则"
+      },
+      {
+        "value": "centipedeNE",
+        "label": "蜈蚣的纳什"
+      },
+      {
+        "value": "centipedeSPE",
+        "label": "蜈蚣的子博弈精炼"
+      },
+      {
+        "value": "centipedeBehavior",
+        "label": "蜈蚣实验与模型边界"
+      },
+      {
+        "value": "p161a",
+        "label": "信任"
+      },
+      {
+        "value": "p166",
+        "label": "所罗门"
+      },
+      {
+        "value": "p167a",
+        "label": "通信树"
+      },
+      {
+        "value": "p1610a",
+        "label": "顺序出资"
+      }
+    ]
+  },
+  {
+    "id": "16.2",
+    "title": "策略是完整的行动计划",
+    "pdfPage": 275,
+    "printedPage": 256,
+    "endPdfPage": 276,
+    "items": [],
+    "english": "What is a strategy?",
+    "chapter": 16,
+    "chapterTitle": "扩展式博弈",
+    "engine": "extensive",
+    "question": "如果我计划立即停止，为什么还要写下以后会怎么做？",
+    "steps": [
+      "保留起点停止的计划，只修改后面未到达的节点。",
+      "比较实际路径与路径外计划，看看哪些不变、哪些会影响对手判断。",
+      "数出完整策略与只记录首次停止时点的自然计划分别有多少。"
+    ],
+    "boundary": "严格区分策略、实际路径和自然行动计划；路径外内容可影响后续推理，即使本次并不被执行。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "intro",
+        "label": "关门后还要写假如继续"
+      },
+      {
+        "value": "slots",
+        "label": "原书(S,C,C)三个策略格"
+      },
+      {
+        "value": "actual",
+        "label": "四份不同策略同一根结果"
+      },
+      {
+        "value": "count",
+        "label": "8份策略与4类自然计划"
+      },
+      {
+        "value": "belief",
+        "label": "路径外行动与对手的判断"
+      },
+      {
+        "value": "boundary",
+        "label": "考试要列哪一种计划"
+      },
+      {
+        "value": "p161b",
+        "label": "信任NE"
+      },
+      {
+        "value": "p163",
+        "label": "好NE与差SPE"
+      },
+      {
+        "value": "p1610b",
+        "label": "同时出资"
+      }
+    ]
+  },
+  {
+    "id": "16.3",
+    "title": "逆向归纳",
+    "pdfPage": 276,
+    "printedPage": 257,
+    "endPdfPage": 282,
+    "items": [
+      "Definition 16.7",
+      "Definition 16.8",
+      "Proposition 16.1",
+      "Proposition 16.2",
+      "Proposition 16.3"
+    ],
+    "english": "Backward induction",
+    "chapter": 16,
+    "chapterTitle": "扩展式博弈",
+    "engine": "extensive",
+    "question": "从叶子往回推，怎样得到整套可信的策略？",
+    "steps": [
+      "先分析最靠近终点的节点，按行动者自己的收益选择。",
+      "保留已求解的后续计划，向前处理一个节点。",
+      "完成全部节点后检查单点偏离；切换平局选择观察多个SPE。"
+    ],
+    "boundary": "有限历史集合；单点偏离检验与SPE的等价性依赖适用条件，不把有限树结论无条件推广到无限期。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "intro",
+        "label": "从最后一班倒推到开局"
+      },
+      {
+        "value": "diameter",
+        "label": "定义16.7 历史直径"
+      },
+      {
+        "value": "initialize",
+        "label": "倒推程序与终点初始化"
+      },
+      {
+        "value": "figure",
+        "label": "图16.3 两套倒推策略"
+      },
+      {
+        "value": "tie",
+        "label": "末端平局如何改变开局"
+      },
+      {
+        "value": "deviation",
+        "label": "定义16.8 单点偏离"
+      },
+      {
+        "value": "proof",
+        "label": "图16.4与命题16.1证明"
+      },
+      {
+        "value": "equivalence",
+        "label": "命题16.2 倒推与SPE"
+      },
+      {
+        "value": "existence",
+        "label": "命题16.3 有限树存在"
+      },
+      {
+        "value": "boundary",
+        "label": "无限行动与条件边界"
+      },
+      {
+        "value": "p161c",
+        "label": "重复三轮"
+      },
+      {
+        "value": "p162",
+        "label": "两个SPE"
+      },
+      {
+        "value": "p164",
+        "label": "比较静态"
+      },
+      {
+        "value": "p165a",
+        "label": "竞价的所有结果"
+      },
+      {
+        "value": "p165b",
+        "label": "3元成交"
+      },
+      {
+        "value": "p165c",
+        "label": "8元成交"
+      },
+      {
+        "value": "p167b",
+        "label": "多人通信"
+      },
+      {
+        "value": "p168",
+        "label": "竞赛平局"
+      },
+      {
+        "value": "p169",
+        "label": "无限期单点偏离"
+      }
+    ]
+  },
+  {
+    "id": "16.4",
+    "title": "讨价还价",
+    "pdfPage": 282,
+    "printedPage": 263,
+    "endPdfPage": 294,
+    "items": [
+      "Definition 16.9",
+      "Proposition 16.4",
+      "Definition 16.10",
+      "Proposition 16.5",
+      "Definition 16.11",
+      "Proposition 16.6",
+      "Definition 16.12",
+      "Proposition 16.7",
+      "Definition 16.13",
+      "Proposition 16.8"
+    ],
+    "english": "Bargaining",
+    "chapter": 16,
+    "chapterTitle": "扩展式博弈",
+    "engine": "bargaining",
+    "question": "最后一次提议权、无限期和耐心，分别怎样改变谈判结果？",
+    "steps": [
+      "先比较整数与连续最后通牒，再逐期倒推无折现的有限谈判。",
+      "去掉截止期，观察任意协议与永久僵局如何被策略支撑。",
+      "加入折现并允许轮流提议，核对双方接受门槛与等待损失。"
+    ],
+    "boundary": "对应§16.4.1—16.4.5。只关心自身份额、拒绝不毁掉饼；不以此假定现实谈判者没有公平偏好。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "intro",
+        "label": "一块饼，谁先开口"
+      },
+      {
+        "value": "ultimatum",
+        "label": "定义16.9 连续最后通牒"
+      },
+      {
+        "value": "ultimatumProof",
+        "label": "命题16.4 最后通牒唯一SPE"
+      },
+      {
+        "value": "finite",
+        "label": "定义16.10 有限轮流提议"
+      },
+      {
+        "value": "finiteBack",
+        "label": "命题16.5 末轮报价者拿整块"
+      },
+      {
+        "value": "one",
+        "label": "定义16.11 无限单方提议"
+      },
+      {
+        "value": "oneImmediate",
+        "label": "命题16.6 任意立即协议"
+      },
+      {
+        "value": "stalemate",
+        "label": "命题16.6 永久僵局"
+      },
+      {
+        "value": "discountOne",
+        "label": "定义16.12 单方提议与折现"
+      },
+      {
+        "value": "discountProof",
+        "label": "命题16.7 单方报价唯一SPE"
+      },
+      {
+        "value": "alternating",
+        "label": "定义16.13 轮流报价与折现"
+      },
+      {
+        "value": "alternatingProof",
+        "label": "命题16.8 门槛联立与唯一性"
+      },
+      {
+        "value": "patience",
+        "label": "耐心与先报价优势"
+      },
+      {
+        "value": "boundary",
+        "label": "五种规则的做题路线"
+      },
+      {
+        "value": "p1611",
+        "label": "不同固定成本"
+      },
+      {
+        "value": "p1612a",
+        "label": "相同成本协议族"
+      },
+      {
+        "value": "p1612b",
+        "label": "延迟协议"
+      }
+    ]
+  },
+  {
+    "id": "17.1",
+    "title": "公共项目的决策",
+    "pdfPage": 300,
+    "printedPage": 281,
+    "endPdfPage": 301,
+    "items": [
+      "Definition 17.1",
+      "Definition 17.2"
+    ],
+    "english": "Deciding on a public project",
+    "chapter": 17,
+    "chapterTitle": "机制设计",
+    "engine": "mechanism-lab",
+    "question": "同一张小区长椅，为什么有人愿意付钱、有人需要补偿？",
+    "steps": [
+      "先确认项目只有实施与不实施两个共同决定。",
+      "分别读三位居民的正、负、零估值。",
+      "区分转移给个人与个人付款，再用分段效用计算。"
+    ],
+    "boundary": "本节只定义公共决定、私人估值、转移与效用；多数规则和报告机制属于§17.2。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "intro",
+        "label": "小区长椅：谁受益谁受损"
+      },
+      {
+        "value": "d171",
+        "label": "定义17.1 公共项目"
+      },
+      {
+        "value": "valuation",
+        "label": "估值的正负与零"
+      },
+      {
+        "value": "transfer",
+        "label": "转移的符号"
+      },
+      {
+        "value": "d172",
+        "label": "定义17.2 估值与效用"
+      },
+      {
+        "value": "boundary",
+        "label": "本节条件与下一节边界"
+      }
+    ]
+  },
+  {
+    "id": "17.2",
+    "title": "防策略操纵的机制",
+    "pdfPage": 301,
+    "printedPage": 282,
+    "endPdfPage": 303,
+    "items": [
+      "Definition 17.3",
+      "Definition 17.4",
+      "Example 17.1",
+      "Example 17.2"
+    ],
+    "english": "Strategy-proof mechanisms",
+    "chapter": 17,
+    "chapterTitle": "机制设计",
+    "engine": "mechanism-lab",
+    "question": "我可以靠夸大估值，换到更想要的结果吗？",
+    "steps": [
+      "固定真实估值，只改自己报出的数字。",
+      "比较诚实报告与当前报告的真实效用。",
+      "先看多数规则为何防策略操纵，再看无转移求和规则的获利改报。"
+    ],
+    "boundary": "其他人的报告可以是任意数字。防策略操纵是弱最优，诚实不必是唯一最优报告。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d173",
+        "label": "定义17.3 直接机制"
+      },
+      {
+        "value": "d174",
+        "label": "定义17.4 防策略操纵"
+      },
+      {
+        "value": "e171",
+        "label": "例17.1 多数规则"
+      },
+      {
+        "value": "e172",
+        "label": "例17.2 求和操纵"
+      }
+    ]
+  },
+  {
+    "id": "17.3",
+    "title": "VCG 机制",
+    "pdfPage": 303,
+    "printedPage": 284,
+    "endPdfPage": 306,
+    "items": [
+      "Definition 17.5",
+      "Example 17.3",
+      "Proposition 17.1"
+    ],
+    "english": "The Vickrey-Clarke-Groves mechanism",
+    "chapter": 17,
+    "chapterTitle": "机制设计",
+    "engine": "mechanism-lab",
+    "question": "关键付款如何改变诚实报告的激励？",
+    "steps": [
+      "观察决策和其他人报告和，判断谁是关键人物。",
+      "用原书四行报告与二人拍卖检查付款。",
+      "推导诚实报告的效用差，并辨认预算平衡、公平和项目成本的边界。"
+    ],
+    "boundary": "转移为向个人付款，负数表示个人付钱；原VCG不自动返还，报告和为零时不实施。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d175",
+        "label": "定义17.5 VCG"
+      },
+      {
+        "value": "e173",
+        "label": "例17.3 四行报告"
+      },
+      {
+        "value": "p171",
+        "label": "命题17.1 策略安全"
+      },
+      {
+        "value": "nonexec",
+        "label": "未实施仍付款"
+      },
+      {
+        "value": "rebate",
+        "label": "返还付款反例"
+      },
+      {
+        "value": "fairness",
+        "label": "公平边界"
+      },
+      {
+        "value": "q171a",
+        "label": "题17.1(a) 九格"
+      },
+      {
+        "value": "q171b",
+        "label": "题17.1(b) 预算平衡"
+      },
+      {
+        "value": "q172a",
+        "label": "题17.2(a) 二价拍卖"
+      },
+      {
+        "value": "q172b",
+        "label": "题17.2(b) 一价反例"
+      },
+      {
+        "value": "q173",
+        "label": "题17.3 有成本项目"
+      }
+    ]
+  },
+  {
+    "id": "18.1",
+    "title": "匹配问题",
+    "pdfPage": 308,
+    "printedPage": 289,
+    "endPdfPage": 309,
+    "items": [
+      "Definition 18.1",
+      "Definition 18.2",
+      "Definition 18.3",
+      "Example 18.1",
+      "Example 18.2",
+      "Example 18.3"
+    ],
+    "english": "The matching problem",
+    "chapter": 18,
+    "chapterTitle": "匹配",
+    "engine": "matching-lab",
+    "question": "同一份双方排序，三种配对方法为何会给出不同结果？",
+    "steps": [
+      "先摆出两侧人数和每个人的严格排序。",
+      "逐人连线检查每人一位、没有撞位。",
+      "沿同一份排序运行顺序独裁、总名次最小和逐次选对。",
+      "把六份完整配法算完，分清局部最小与全局最小。"
+    ],
+    "boundary": "两侧人数相等、每人都愿意匹配、没有无差异；名次之和只是原书允许的一种具体评价规则。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d181",
+        "label": "定义18.1 社会与偏好"
+      },
+      {
+        "value": "d182",
+        "label": "定义18.2 匹配"
+      },
+      {
+        "value": "d183",
+        "label": "定义18.3 匹配方法"
+      },
+      {
+        "value": "e181",
+        "label": "例18.1 顺序独裁"
+      },
+      {
+        "value": "e182",
+        "label": "例18.2 总名次最小"
+      },
+      {
+        "value": "e183",
+        "label": "例18.3 逐次选对"
+      }
+    ]
+  },
+  {
+    "id": "18.2",
+    "title": "Gale–Shapley 算法",
+    "pdfPage": 309,
+    "printedPage": 290,
+    "endPdfPage": 314,
+    "items": [
+      "Example 18.4",
+      "Proposition 18.1"
+    ],
+    "english": "The Gale-Shapley algorithm",
+    "chapter": 18,
+    "chapterTitle": "匹配",
+    "engine": "matching-lab",
+    "question": "被暂时接纳为什么仍可能被拒绝？",
+    "steps": [
+      "沿着原书例18.4逐轮看申请、暂留和拒绝。",
+      "切换申请方，比较两次运行的轮数与终态。",
+      "用拒绝次数上界解释为何必然停止。"
+    ],
+    "boundary": "每个申请人不会重新申请已经拒绝过自己的人；算法不是对真实恋爱行为的预测。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "e184",
+        "label": "例18.4 X方发起的三轮"
+      },
+      {
+        "value": "e184y",
+        "label": "例18.4 Y方发起的五轮"
+      },
+      {
+        "value": "p181",
+        "label": "命题18.1 有限终止"
+      }
+    ]
+  },
+  {
+    "id": "18.3",
+    "title": "稳定性与双方最优性",
+    "pdfPage": 314,
+    "printedPage": 295,
+    "endPdfPage": 317,
+    "items": [
+      "Definition 18.4",
+      "Example 18.5",
+      "Proposition 18.2",
+      "Proposition 18.3",
+      "Proposition 18.4"
+    ],
+    "english": "The Gale-Shapley algorithm and stability",
+    "chapter": 18,
+    "chapterTitle": "匹配",
+    "engine": "matching-lab",
+    "question": "申请方最优，为什么只是稳定匹配中的最优？",
+    "steps": [
+      "在同一偏好档案上枚举完整匹配并找阻挡对。",
+      "筛选稳定匹配，逐人比较 X 和 Y 的名次。",
+      "用七道章末题检查帕累托、人数不等、容量、操纵与室友的边界。"
+    ],
+    "boundary": "最优、最差只在稳定匹配集合内比较；人数不等与室友题必须分别采用其条件。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d184",
+        "label": "定义18.4 稳定匹配"
+      },
+      {
+        "value": "e185",
+        "label": "例18.5 顺序独裁失稳"
+      },
+      {
+        "value": "p182",
+        "label": "命题18.2 GS 稳定"
+      },
+      {
+        "value": "p183",
+        "label": "命题18.3 X 方最优"
+      },
+      {
+        "value": "p184",
+        "label": "命题18.4 Y 方最差"
+      },
+      {
+        "value": "q181",
+        "label": "题18.1 帕累托"
+      },
+      {
+        "value": "q182",
+        "label": "题18.2 X 方帕累托"
+      },
+      {
+        "value": "q183",
+        "label": "题18.3 同偏好"
+      },
+      {
+        "value": "q184",
+        "label": "题18.4 人数不等"
+      },
+      {
+        "value": "q185",
+        "label": "题18.5 三项目容量"
+      },
+      {
+        "value": "q186",
+        "label": "题18.6 谎报偏好"
+      },
+      {
+        "value": "q187",
+        "label": "题18.7 室友"
+      }
+    ]
+  },
+  {
+    "id": "19.1",
+    "title": "投入分配与财富分配",
+    "pdfPage": 320,
+    "printedPage": 301,
+    "endPdfPage": 323,
+    "items": [
+      "Definition 19.1",
+      "Definition 19.2",
+      "Definition 19.3",
+      "Example 19.1",
+      "Example 19.2",
+      "Example 19.3",
+      "Example 19.4",
+      "Example 19.5",
+      "Example 19.6"
+    ],
+    "english": "Model",
+    "chapter": 19,
+    "chapterTitle": "经济制度的公理分析",
+    "engine": "social-lab",
+    "question": "生产得多与分得平均，可以分开设计吗？",
+    "steps": [
+      "先分清生产率、投入份额、个人产出和最终财富；总投入固定为1。",
+      "保持生产率不动，切换原书六种制度，看相同产出如何被不同分配。",
+      "检查财富总和等于实际产出；制度是对所有生产率档案生效的规则。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第19章印刷页301—311。线性技术、投入总量1、努力外生；原书用公理刻画分配规则，比较实际制度时还要观察采用规则后的分配结果。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d191",
+        "label": "定义19.1 社会与生产率"
+      },
+      {
+        "value": "d192",
+        "label": "定义19.2 可行财富"
+      },
+      {
+        "value": "d193",
+        "label": "定义19.3 制度规则"
+      },
+      {
+        "value": "e191",
+        "label": "例19.1 平分投入各取所产"
+      },
+      {
+        "value": "e192",
+        "label": "例19.2 最强者投入各取所产"
+      },
+      {
+        "value": "e193",
+        "label": "例19.3 平分投入平分财富"
+      },
+      {
+        "value": "e194",
+        "label": "例19.4 最大产出平分财富"
+      },
+      {
+        "value": "e195",
+        "label": "例19.5 固定生产与受益者"
+      },
+      {
+        "value": "e196",
+        "label": "例19.6 按生产率分配"
+      }
+    ]
+  },
+  {
+    "id": "19.2",
+    "title": "经济制度的性质",
+    "pdfPage": 323,
+    "printedPage": 304,
+    "endPdfPage": 326,
+    "items": [
+      "Definition 19.4",
+      "Definition 19.5",
+      "Definition 19.6",
+      "Definition 19.7",
+      "Definition 19.8",
+      "Definition 19.9"
+    ],
+    "english": "Properties of economic systems",
+    "chapter": 19,
+    "chapterTitle": "经济制度的公理分析",
+    "engine": "social-lab",
+    "question": "提高一个人的生产率，谁可能反而损失？",
+    "steps": [
+      "固定生产率档案，在这个档案内检查效率、对称与相对单调。",
+      "交换身份或只提高一人的生产率，把前后财富对应到同一个人。",
+      "找具体违反的状态；有限通过只能说明此例成立，普遍性质仍需证明。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第19章印刷页301—311。线性技术、投入总量1、努力外生；原书用公理刻画分配规则，比较实际制度时还要观察采用规则后的分配结果。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "d194",
+        "label": "定义19.4 效率"
+      },
+      {
+        "value": "d195",
+        "label": "定义19.5 对称性"
+      },
+      {
+        "value": "d196",
+        "label": "定义19.6 相对单调"
+      },
+      {
+        "value": "d197",
+        "label": "定义19.7 匿名性"
+      },
+      {
+        "value": "d198",
+        "label": "定义19.8 自身单调"
+      },
+      {
+        "value": "d199",
+        "label": "定义19.9 他人单调"
+      }
+    ]
+  },
+  {
+    "id": "19.3",
+    "title": "社会主义规则的公理刻画",
+    "pdfPage": 326,
+    "printedPage": 307,
+    "endPdfPage": 329,
+    "items": [
+      "Proposition 19.1",
+      "Proposition 19.2"
+    ],
+    "english": "Characterization of socialism",
+    "chapter": 19,
+    "chapterTitle": "经济制度的公理分析",
+    "engine": "social-lab",
+    "question": "四条公理怎样把每个人的财富压到同一个值？",
+    "steps": [
+      "先用四条公理逐步把原状态抬到共同最大生产率。",
+      "切换逐条删除公理的四种规则，再拆解章末题的Shapley边际层与到达顺序。",
+      "用原书习题逐项核对反例、严格单调前提与24种顺序的平均值。"
+    ],
+    "boundary": "对照 Osborne–Rubinstein 第19章印刷页301—311。线性技术、投入总量1、努力外生；原书用公理刻画分配规则，比较实际制度时还要观察采用规则后的分配结果。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "p191",
+        "label": "命题19.1 四公理刻画"
+      },
+      {
+        "value": "p192",
+        "label": "命题19.2 公理独立性"
+      },
+      {
+        "value": "q191a",
+        "label": "习题19.1(a) 匿名蕴含对称"
+      },
+      {
+        "value": "q191b",
+        "label": "习题19.1(b) 反例"
+      },
+      {
+        "value": "q191c",
+        "label": "习题19.1(c) 四公理"
+      },
+      {
+        "value": "q192a",
+        "label": "习题19.2(a) 强自身单调"
+      },
+      {
+        "value": "q192b",
+        "label": "习题19.2(b) 不唯一"
+      },
+      {
+        "value": "q193a",
+        "label": "习题19.3(a) 二人Shapley"
+      },
+      {
+        "value": "q193b",
+        "label": "习题19.3(b) 四人Shapley"
+      },
+      {
+        "value": "q193c",
+        "label": "习题19.3(c) 24种顺序"
+      },
+      {
+        "value": "q193d",
+        "label": "习题19.3(d) 公理独立"
+      }
+    ]
+  },
+  {
+    "id": "20.1",
+    "title": "社会偏好",
+    "pdfPage": 332,
+    "printedPage": 313,
+    "endPdfPage": 333,
+    "items": [],
+    "english": "Social preferences",
+    "chapter": 20,
+    "chapterTitle": "偏好汇总",
+    "engine": "aggregation",
+    "question": "三个人的完整排序，为何可能汇总成一个循环？",
+    "steps": [
+      "逐对计算多数，读取每一对的社会比较。",
+      "改变个人排序，观察社会关系的传递性。",
+      "限定为单峰偏好，对照不受限输入中的循环。"
+    ],
+    "boundary": "三人三方案、个人排序严格。成对多数关系不一定传递；完整排序与最终选中一个方案是不同对象。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "body",
+        "label": "正文概念实验"
+      },
+      {
+        "value": "p201d",
+        "label": "习题20.1(b) · 多数决的唯一性"
+      },
+      {
+        "value": "p202",
+        "label": "习题20.2 · 单峰域与社会传递性"
+      },
+      {
+        "value": "p204a",
+        "label": "习题20.4(a) · 多数分类不传递"
+      },
+      {
+        "value": "p204b",
+        "label": "习题20.4(b) · 等价关系的交集"
+      }
+    ]
+  },
+  {
+    "id": "20.2",
+    "title": "偏好汇总函数",
+    "pdfPage": 333,
+    "printedPage": 314,
+    "endPdfPage": 335,
+    "items": [
+      "Definition 20.1",
+      "Definition 20.2",
+      "Example 20.1",
+      "Example 20.2",
+      "Example 20.3",
+      "Example 20.4",
+      "Example 20.5"
+    ],
+    "english": "Preference aggregation functions",
+    "chapter": 20,
+    "chapterTitle": "偏好汇总",
+    "engine": "aggregation",
+    "question": "同一组个人排序，不同汇总函数会怎样排序社会方案？",
+    "steps": [
+      "切换首选计票、名次计分、胜场计分、固定排序与独裁。",
+      "读取每个方案的得分和并列情况。",
+      "把规则在所有输入上的性质与某个输入的结果分开。"
+    ],
+    "boundary": "对应例20.1—20.5；Borda为2/1/0，另提供4/1/0计分。个人偏好只有序数信息，得分不是人际可比效用。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "body",
+        "label": "正文概念实验"
+      },
+      {
+        "value": "p203a",
+        "label": "习题20.3(a) · 选择规则的中立性"
+      },
+      {
+        "value": "p203b",
+        "label": "习题20.3(b) · 一致同意的反例"
+      },
+      {
+        "value": "p203c",
+        "label": "习题20.3(c) · 固定同一位决定者"
+      }
+    ]
+  },
+  {
+    "id": "20.3",
+    "title": "汇总规则的性质",
+    "pdfPage": 335,
+    "printedPage": 316,
+    "endPdfPage": 338,
+    "items": [
+      "Definition 20.3",
+      "Definition 20.4",
+      "Definition 20.5",
+      "Definition 20.6",
+      "Definition 20.7"
+    ],
+    "english": "Properties of preference aggregation functions",
+    "chapter": 20,
+    "chapterTitle": "偏好汇总",
+    "engine": "aggregation-properties",
+    "question": "中立、匿名、正向响应、Pareto和IIA，分别限制了什么？",
+    "steps": [
+      "选择汇总规则与需要检查的性质。",
+      "对照程序完整查找出的原输入、变化后输入和社会关系。",
+      "核对成对比较是否保持，保留正向响应与弱单调性的区别。"
+    ],
+    "boundary": "完整检查三人三方案216种严格输入；一般规则的性质仍需论证。教材318页对正向响应的概括另给反例校准。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "body",
+        "label": "正文概念实验"
+      },
+      {
+        "value": "p201a",
+        "label": "习题20.1(a) · 只缺中立性"
+      },
+      {
+        "value": "p201b",
+        "label": "习题20.1(a) · 只缺匿名性"
+      },
+      {
+        "value": "p201c",
+        "label": "习题20.1(a) · 只缺正向响应"
+      },
+      {
+        "value": "p203e",
+        "label": "习题20.3(e) · 支持集合与独裁"
+      },
+      {
+        "value": "p205a",
+        "label": "习题20.5(a) · 胜场排名的三性质"
+      },
+      {
+        "value": "p205b",
+        "label": "习题20.5(b) · 只缺公平对待名字"
+      },
+      {
+        "value": "p205c",
+        "label": "习题20.5(b) · 只缺严格单调性"
+      },
+      {
+        "value": "p205d",
+        "label": "习题20.5(b) · 只缺独立性"
+      }
+    ]
+  },
+  {
+    "id": "20.4",
+    "title": "阿罗不可能定理",
+    "pdfPage": 338,
+    "printedPage": 319,
+    "endPdfPage": 342,
+    "items": [
+      "Proposition 20.1"
+    ],
+    "english": "Arrow's impossibility theorem",
+    "chapter": 20,
+    "chapterTitle": "偏好汇总",
+    "engine": "arrow",
+    "question": "Arrow的独裁结论，如何从成对比较与传递性一步步推出？",
+    "steps": [
+      "用五步证明进度查看极端位置、关键个人与排序扩展。",
+      "在示意中逐个人将b从末位抬到首位，观察关键跳变。",
+      "对照具体汇总规则放宽了哪些前提，以及单峰域为何不同。"
+    ],
+    "boundary": "至少三个方案、全部严格输入、完备传递的社会输出、Pareto与IIA；五步推理对应教材319—322页。",
+    "defaults": {},
+    "status": "illustration"
+  },
+  {
+    "id": "20.5",
+    "title": "吉巴德–萨特思韦特定理",
+    "pdfPage": 342,
+    "printedPage": 323,
+    "endPdfPage": 345,
+    "items": [
+      "Definition 20.8",
+      "Definition 20.9",
+      "Definition 20.10",
+      "Proposition 20.2"
+    ],
+    "english": "Gibbard-Satterthwaite theorem",
+    "chapter": 20,
+    "chapterTitle": "偏好汇总",
+    "engine": "social-choice",
+    "question": "能否设计一个所有人都无须谎报偏好的选择规则？",
+    "steps": [
+      "先固定真实排序，再改变某个人的报告。",
+      "比较选中方案，并始终按真实排序判断是否有利。",
+      "逐步查看由社会选择构造偏好汇总再调用Arrow的证明，注意三个方案条件。"
+    ],
+    "boundary": "确定性规则、全部严格输入、一致同意、防策略操纵、至少三个方案。数值例子枚举三人三方案完整输入与全部单人报告。",
+    "defaults": {},
+    "status": "illustration",
+    "scenarios": [
+      {
+        "value": "body",
+        "label": "正文概念实验"
+      },
+      {
+        "value": "p203d",
+        "label": "习题20.3(d) · 两方案多数选择"
+      },
+      {
+        "value": "p206",
+        "label": "习题20.6 · 中位数为何不能操纵"
+      }
+    ]
+  }
+]

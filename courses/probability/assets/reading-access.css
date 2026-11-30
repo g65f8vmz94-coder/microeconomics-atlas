@@ -1,0 +1,9 @@
+.reading-scroll-hint{display:block;margin:5px 0 12px;font-size:12px;line-height:1.6;color:#32635d}.reading-scroll-hint[hidden]{display:none}.reading-overflow{overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#8fa69b #e8e9df}.reading-overflow:focus-visible{outline:2px solid #32635d;outline-offset:3px}@media print{.reading-scroll-hint{display:none!important}}
+
+html.js [hidden]{display:none!important}.prose table{display:block;max-width:100%;width:max-content;overflow-x:auto}.prose table th,.prose table td{min-width:0}
+@media print{html.js .unit-step-controls,html.js .question-shortcut,html.js .lookup-return,html.js .catalog-filter{display:none!important}}
+
+.prose .responsive-table{display:block;max-width:100%;width:100%;min-width:0;overflow-x:auto}.prose .responsive-table table{display:table;width:100%;max-width:none;table-layout:auto;overflow:visible}
+
+/* Anchor the visually clipped MathML layer to its formula, not the page. */
+.katex{position:relative}.katex .katex-mathml{left:0;top:0}
