@@ -20,3 +20,5 @@
 资料目录按课程列出 142 份教材、课件、作业、试卷及配套讲解，每份都提供在线阅读和原件下载。另有 6 个阅读副本、题图和历史版本随本次发布归档。
 
 [按科目阅读或下载](MATERIALS.md) · [GitHub 资料发布页](https://github.com/g65f8vmz94-coder/microeconomics-atlas/releases/tag/course-library-2026-11-30) · [课程书房在线资料库](https://course-library-mingze.synb636.chatgpt.site/materials.html) · [文件大小与 SHA-256 清单](materials.json)
+
+[资料库原始目录](catalog.json)保留了原题与详解的配对、讲解入口、阅读副本和题图关系，可与资料原件一并还原。
