@@ -1,0 +1,1505 @@
+{
+  "edition": "龙永红第四版",
+  "items": [
+    {
+      "id": "topic-4-1",
+      "sourceSha256": "1b566cbc16af600c91ae2e500ce394043d50c1899a4687411f03114092e84748",
+      "publishedSha256": "f32b4002934fb8870ad282faa00768a7998f36c04349e6d7d856a9a4abfe23f5",
+      "printedPages": [
+        136,
+        137,
+        138,
+        139,
+        140
+      ],
+      "review": [
+        "对照印刷138页，区分等概率不放回抽样的相同边际分布和改变的条件分布；用3白2黑独立复核3/5和2/4。删去无来源的统一5%或10%阈值。",
+        "五个观测明确归属经管期中 A 卷第9题，撤掉给真题附加的灯泡寿命实验背景。自拟指数小题的具体读数另行标明。",
+        "连续情形按有总体密度和独立性推出联合密度；5个观测不被假定具有未给定的有限矩。"
+      ]
+    },
+    {
+      "id": "example-4-1",
+      "sourceSha256": "6041d1338df3aed8dc98263069fc60e6f016b31f8b3d05a1d47854c0a9f6240d",
+      "publishedSha256": "9d8b489370c6b04e71b3affd85628246f36ad301cb7abd9ccfe5a597abec2efb",
+      "printedPages": [
+        139
+      ],
+      "review": [
+        "核对式4.3的正规化常数、支撑及指数。将“可完成全部推断”限定为正态似然中对参数的信息。"
+      ]
+    },
+    {
+      "id": "example-4-2",
+      "sourceSha256": "41f53864bac7f133b7466cdf771400b33f0ba5fac15b82df7cd18993bcc4961d",
+      "publishedSha256": "41f53864bac7f133b7466cdf771400b33f0ba5fac15b82df7cd18993bcc4961d",
+      "printedPages": [
+        139
+      ],
+      "review": [
+        "核对式4.4的开参数域、二值支撑及有序样本序列概率。聚合为成功总数后才出现组合数。"
+      ]
+    },
+    {
+      "id": "example-4-3",
+      "sourceSha256": "ce16035b915f567dc4f4bd679158e2e8076047ded038fc3842aa3cd8696971b4",
+      "publishedSha256": "8c03acd8276901a684475ea4aad9a15df70504bfce981324d2649ffc490210c3",
+      "printedPages": [
+        139
+      ],
+      "review": [
+        "核对式4.5及经管期末 B6 原卷10个观测合计20；补上 λ>0 时样本全零取不到最大值的边界情形。"
+      ]
+    },
+    {
+      "id": "exercise-4-1-1",
+      "sourceSha256": "7990a68fd9b2f7b6a3f7bc0af3f3270da37c4f3690d679036cb83e2f71331ac8",
+      "publishedSha256": "7990a68fd9b2f7b6a3f7bc0af3f3270da37c4f3690d679036cb83e2f71331ac8",
+      "printedPages": [
+        140
+      ],
+      "review": [
+        "核对原题编码及书后简答。多重集保留3个白球和2个黑球，概率3/5与2/5。"
+      ],
+      "answerPages": [
+        285
+      ]
+    },
+    {
+      "id": "exercise-4-1-2",
+      "sourceSha256": "61909b8bec8c0ef10de4b69e0bf2078fb661e47899c4cabe0cb8403066f90fa4",
+      "publishedSha256": "61909b8bec8c0ef10de4b69e0bf2078fb661e47899c4cabe0cb8403066f90fa4",
+      "printedPages": [
+        140
+      ],
+      "review": [
+        "核对颜色、材质编码顺序、各格与边际概率。石/白格2/5，其他三格各1/5。"
+      ],
+      "answerPages": [
+        285
+      ]
+    },
+    {
+      "id": "exercise-4-1-3",
+      "sourceSha256": "8fc7b389d4222113ec2ae9d03a6877669ee5554a9f931e14d7a1acc05ab88613",
+      "publishedSha256": "8fc7b389d4222113ec2ae9d03a6877669ee5554a9f931e14d7a1acc05ab88613",
+      "printedPages": [
+        140
+      ],
+      "review": [
+        "核对有放回独立抽取四次的有序序列概率及总体构成。给定成功次数的序列与次数本身区分明确。"
+      ],
+      "answerPages": [
+        285
+      ]
+    },
+    {
+      "id": "exercise-4-1-4",
+      "sourceSha256": "ec0088f6e54741c8c4cfbc08108e0e7593fb25a806b4da61580c061e40b924af",
+      "publishedSha256": "de3d58ab0b8ce04f4cd0ef0248685a0f7a5e853371a2f9e6fea81619203f365b",
+      "printedPages": [
+        140
+      ],
+      "review": [
+        "核对指数总体采用速率参数 α、坐标支撑和归一化。将书后公式的原始代码样式改为排版数学。"
+      ],
+      "answerPages": [
+        285
+      ]
+    },
+    {
+      "id": "exercise-4-1-5",
+      "sourceSha256": "e5f21bdf534d004ce2235965b4b583ce62c98c05d575c3e2ef0315dbe1a7c74b",
+      "publishedSha256": "8510e8e470b1a23c44f1d8f3603af976539ab283120a0390dfce9f34ad860097",
+      "printedPages": [
+        140
+      ],
+      "review": [
+        "核对[0,1]闭支撑的联合密度，避免用“内部”排除本题约定保留的边界。"
+      ],
+      "answerPages": [
+        285
+      ]
+    },
+    {
+      "id": "exercise-4-1-6",
+      "sourceSha256": "1b3cf130920a223c6b7fff4ca850d36ead48bdf488f869bb278925365a399507",
+      "publishedSha256": "1b3cf130920a223c6b7fff4ca850d36ead48bdf488f869bb278925365a399507",
+      "printedPages": [
+        140
+      ],
+      "review": [
+        "核对几何分布从1起算。有效范围内两个概率式等价的前提是0<p<1。"
+      ],
+      "answerPages": [
+        286
+      ]
+    },
+    {
+      "id": "topic-4-2",
+      "sourceSha256": "3a217147e851a6c9f0e45b8a18d325dcecc53471090d9e12507bdfc9fcfc7b15",
+      "publishedSha256": "3e7228abab1b28864feaf46b45d89b405100238659e280e2592a4f7f0340020c",
+      "printedPages": [
+        140,
+        141,
+        142,
+        143
+      ],
+      "review": [
+        "把自由度解释为线性约束而非离差相互独立；用有限二阶矩下的平方和分解核对 n 与 n−1 两种分母。",
+        "补足正态简单随机样本、正方差、t 分布要求 n≥2 以及 S 为正几乎必然；1.96 对应的概率用近似号。",
+        "标识原卷观测与自拟四点练习，核对50/5=10、16/5=3.2、16/4=4、标准差2。限定教材枢轴量的单参数含义，核对课件经验分布和矩记号。"
+      ]
+    },
+    {
+      "id": "example-4-4",
+      "sourceSha256": "8885d7d6d2bcf439263de5861001d90a5c2215dbb11c1b39767ce51675bcf8c9",
+      "publishedSha256": "77e1618d7a92a9e264ceef1dc7cde84cf38da0a9abf33c6a7c3b8abccc52c6da",
+      "printedPages": [
+        141
+      ],
+      "review": [
+        "保留原题 n 而非 √n 的系数。删除「不是标准正态所以不是枢轴量」的错误判断，推导 U~N(0,n)，据印刷142页区分统计量与枢轴量。"
+      ]
+    },
+    {
+      "id": "example-4-5",
+      "sourceSha256": "1554de3fb9ba4d2c7a99622a32517564edb4c3863b8feb57e3f3b524da051132",
+      "publishedSha256": "a020d4a39cb56bd5801b1253043a248e894beb5a5398609f157e5b9006dca474",
+      "printedPages": [
+        142,
+        143
+      ],
+      "review": [
+        "核对已知正方差时标准正态枢轴与例5.12；补上未知方差改用 t 枢轴的 n≥2 条件，移除不必要的跨章式号。"
+      ]
+    },
+    {
+      "id": "exercise-4-2-1",
+      "sourceSha256": "04085651bd941e60a9407cd1bb38890a081cbb81c68d137f464c2590730897e1",
+      "publishedSha256": "c1979cb0853d8945f63f8df66f7884a50d719c010434634a4cce3b17985d6394",
+      "printedPages": [
+        143
+      ],
+      "review": [
+        "逐项核对上移缩放后的均值、方差、标准差三式。自拟整数校验数据还原为均值10005、方差20/3。"
+      ],
+      "answerPages": [
+        286
+      ]
+    },
+    {
+      "id": "exercise-4-2-2",
+      "sourceSha256": "db2c8a116696388973b5f43b57e5cd15c928329f7802790a2af5aaf6f0a01617",
+      "publishedSha256": "ecb1af7f8fd3bf495ea46cb1f29eece4aaf077de58a2feaca1d41bb50de13a61",
+      "printedPages": [
+        143
+      ],
+      "review": [
+        "书后无本题简答，按平方和恒等式核验。标明代入数据来自经管期中 A9；平方和516，二阶矩103.2。"
+      ]
+    },
+    {
+      "id": "exercise-4-2-3",
+      "sourceSha256": "70c6d1dc2d2cb14009d7760c563ef9ff305dc7d37cac6b3b078a735e45970754",
+      "publishedSha256": "955277d038d079c0418f95aa0c10d152cff4a2a8804d557bad2174035ff49a0b",
+      "printedPages": [
+        143
+      ],
+      "review": [
+        "书后未列此题简答。核对教材单一目标参数定义，厘清的是统计量的分布含参数；校正例5.13的尺度参数 θ 与演示速率 λ=1/θ。"
+      ]
+    },
+    {
+      "id": "topic-4-3",
+      "sourceSha256": "addf455776ff1eceb1411ccbdab7d1699dfcc4963c875e7063d35a9e1144a943",
+      "publishedSha256": "efc53fc129d0814d22746b7e78864acb052322a3c2ce21db7f3ffdf3bdfd505b",
+      "printedPages": [
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        297,
+        298,
+        302,
+        310
+      ],
+      "review": "单侧、双侧均注明对称中心和每侧尾概率；三种分布长表拆为带公式的小节，保留独立性、自由度、查表及巩固题；删去费希尔近似精度的绝对断言。 把并列数值改为可分行的列表，保留每一项，复验 320 像素阅读。"
+    },
+    {
+      "id": "example-4-6",
+      "sourceSha256": "468d1b30084754face1b23cfc64dcd6944e1f99ad522ad5340062b41935071ae",
+      "publishedSha256": "33c7b8d2e069876ba847ae56f20cbeb944ebcc5110fae927588ff8a3af386523",
+      "printedPages": [
+        144,
+        145,
+        294,
+        296
+      ],
+      "review": "核对印刷页145取值与附表2，舍入值一律用近似号；限定1.96用于标准正态，区分真题第9题应查的 t(4)。"
+    },
+    {
+      "id": "exercise-4-3-1",
+      "sourceSha256": "d7bb28d4e99c03825e54363fbf2c93a5c54ad919cd311acbc684cd5e0a9c2ab3",
+      "publishedSha256": "c739d69c89d27876fffe79d88004a15180147aa3dfe83a3365d23d60d2313b0d",
+      "printedPages": [
+        143,
+        144,
+        151
+      ],
+      "review": "保留(4.10)、(4.11)区间端点；分位点只要满足等式即可，连续为充分条件、严格单增仅关系到唯一性，补充正态方差枢轴量的前提。"
+    },
+    {
+      "id": "exercise-4-3-2",
+      "sourceSha256": "579ee25228a9eb8d17eeb861406f430936ee6b849062152edccb3ce8f52e3e4f",
+      "publishedSha256": "57a051ec692451354a8a5638ea387552ca96094d08747c18ef059b5501799303",
+      "printedPages": [
+        148,
+        149,
+        151,
+        302,
+        303
+      ],
+      "review": "核对右尾定义、连续性、倒数不等式与交换分子分母自由度；例中圆整查表数字标示为近似。"
+    },
+    {
+      "id": "exercise-4-3-3",
+      "sourceSha256": "f58e8ca97ca21ef8090490353617903820ab16d4cfb78390e995d892c5fb6985",
+      "publishedSha256": "a87b57b99fa3b8cf26fa2d69c2408f15b33a38cd3d02a99622e1ce4507cfe532",
+      "printedPages": [
+        151,
+        286
+      ],
+      "review": "核对一般分布和指数分布两种极值的完整分段式与独立性；指出 n=1 时极大值仍服从原指数分布。"
+    },
+    {
+      "id": "exercise-4-3-4",
+      "sourceSha256": "d5efdb9b789fda371d2b2a43849a892060a3c99b8161522f4e789498a3065907",
+      "publishedSha256": "01629e9479636ef566ccb3f2d07d08fbb19034b8fce2b7ae9f97a457cdac9d44",
+      "printedPages": [
+        146,
+        147,
+        151,
+        286
+      ],
+      "review": "核对卡方独立可加、正尺度变换雅可比、密度定义域和零点约定、形状/率参数与均值方差。"
+    },
+    {
+      "id": "exercise-4-3-5",
+      "sourceSha256": "2a6041d2bff6901540efe340c76937f0464140e7d80f6b067581e0b99186a8ce",
+      "publishedSha256": "78ca71c2e7cdfe5a8556573910c84c052cc655cfc10977759883f2c7f8268f0d",
+      "printedPages": [
+        146,
+        147,
+        151,
+        286
+      ],
+      "review": "核对原式中 c 乘在两个平方和之外，复算两组各三项的独立性、标准化、矩方程和自由度。"
+    },
+    {
+      "id": "exercise-4-3-6",
+      "sourceSha256": "2dcfaa9ed84402342832cdac85bec2f3a9101a4f87f096b738376ee5782da0ec",
+      "publishedSha256": "25cec5611e22b3691230b4ee76e0b7e90e5d7b91292c4984a7cd93e17fc5ea8e",
+      "printedPages": [
+        151,
+        286
+      ],
+      "review": "核对 λ>0、精确泊松律、标准化极限、独立性；将连续性校正的说法改为近似，删去必然更好的断言。"
+    },
+    {
+      "id": "exercise-4-3-7",
+      "sourceSha256": "79417d78071e57479be85f4bf224a106cc3f5bc960e96affa47f0809f5070744",
+      "publishedSha256": "69773d3a3bef32c465cd5fc4d94cd8b800e5a51e6d6167db9a79a56a4033789e",
+      "printedPages": [
+        151,
+        286,
+        294,
+        295
+      ],
+      "review": "按附表2左右相邻格复核三个读数；区分近似表值与分位数、将精确值改为较高精度近似。"
+    },
+    {
+      "id": "exercise-4-3-8",
+      "sourceSha256": "fd400e43b10ed1940178a5287619c58069a66a29d6a45cfd506944ea6d7e0162",
+      "publishedSha256": "2eb667a7a0e60018305687332d90c22f43c88748f9523ac386aa4a9dc9b6dbb6",
+      "printedPages": [
+        151,
+        286,
+        296
+      ],
+      "review": "书后印刷页286与原稿给442。正态分布函数独立反算的严格最小样本量为441；把书后442作为先取2.97的保守查表结果并排呈现；复验n=440、441的保证概率。"
+    },
+    {
+      "id": "exercise-4-3-9",
+      "sourceSha256": "556659006d746beeff193e50d1bacc339d680007cec6ebe2b7fb961d6d326804",
+      "publishedSha256": "3de020dbb3be0d512eafc6cad60a2999d47d95dcb45580f86534b14254b68e8c",
+      "printedPages": [
+        151,
+        286,
+        297,
+        298
+      ],
+      "review": "以附表3印刷297、298核对上下尾四个读数；平均值位置与近似概率均复核，替换跨不同尾水平比较为同水平自由度比较。"
+    },
+    {
+      "id": "exercise-4-3-10",
+      "sourceSha256": "71ee5afe7a2badd3a798a910113ec86a4828c25c6a978f3cae4fb1a1b8ffa348",
+      "publishedSha256": "1bb66c0aa8b63dbe32fc185def6abdca2d5c032a045e175289799f6ec3703cf6",
+      "printedPages": [
+        149,
+        151,
+        286,
+        302,
+        304,
+        306
+      ],
+      "review": "按附表4的分子自由度列、分母自由度行复查；保留原书用倒数表示的0.0684与0.0912，区分根据舍入表格求倒数和精确分位数。删除“大于0.5的所有上侧概率必使分位点小于1”错误结论。"
+    },
+    {
+      "id": "exercise-4-3-11",
+      "sourceSha256": "3e0ab75a38493e5d89da5ce9fc6804f1c1a38dc4f33083c257440b1caf3450f5",
+      "publishedSha256": "1b87152c24d03b4aa4da2e07df3d6496fc3b9ac60fc71971a0fef3637aff4029",
+      "printedPages": [
+        150,
+        151,
+        286,
+        310
+      ],
+      "review": "核对附表5印刷310的四个自由度/单尾概率配对；所有表内近似数标明精度。"
+    },
+    {
+      "id": "topic-4-4",
+      "sourceSha256": "21e4c9eff03dd8ec34a03d29602d12c19eee86c2a3fc0ccd5976c5c46d256931",
+      "publishedSha256": "a072f9c47bdfba0daaee3750ab7db0458a2ec4d44d2ae07b50a86c119426be35",
+      "printedPages": [
+        151,
+        152,
+        153,
+        154,
+        155,
+        156
+      ],
+      "review": [
+        "补明独立同分布、有限正方差以及双样本容量和独立性。",
+        "按印刷153页区分标准化量的理论分布和在两个未知参数下对均值的可计算性。",
+        "把自拟抽样练习 n=16 与经管真题 n=5 区分，双尾题保留精确分位数并说明表值舍入。"
+      ]
+    },
+    {
+      "id": "exercise-4-4-1",
+      "sourceSha256": "840a76e6867d347f144d6a0151287add60cc6e9ed5b32f8682d3c65ec5604d34",
+      "publishedSha256": "0719451a833661d2b4eaf48466ccb16557988c10654461fe9c65f83fe11ceeb5",
+      "printedPages": [
+        156
+      ],
+      "review": [
+        "补明两组函数都应可测，区分缺少定理保证和独立性必然失效。"
+      ]
+    },
+    {
+      "id": "exercise-4-4-2",
+      "sourceSha256": "822678aeb235b477a60e1b9f08ec63197250779317c156978f5cff0eee1f50cd",
+      "publishedSha256": "64564012802ba745e580856f9205503c73f4ecda8a2934ae4f6ff613918764b0",
+      "printedPages": [
+        156
+      ],
+      "review": "原求和含 X_(n+1)。独立线性组合和协方差两法均得 N(0,nσ²/(n+1))。",
+      "answerPages": [
+        286
+      ]
+    },
+    {
+      "id": "exercise-4-4-3",
+      "sourceSha256": "92e12b24d12b189a3eb35ea9c345d3cdcd7eb15722e9a8b70f64381cc105c9ec",
+      "publishedSha256": "2f8cbb868c27255b935aea56583e5ce36a89e0644448252cd94673faccd13ff8",
+      "printedPages": [
+        156
+      ],
+      "review": "原式分子前10项、分母后5项，系数1/2。分别标准化后得到 F(10,5)，顺序与参考答案一致。",
+      "answerPages": [
+        286
+      ]
+    },
+    {
+      "id": "exercise-4-4-4",
+      "sourceSha256": "93c7be29177f32909b2ee43ad2e51a208c165769dd4f39393f213a85880ac16b",
+      "publishedSha256": "03929f217e469cf098d37d547a3f23a9c12a084a37cd5236acf7f01294fa29b2",
+      "printedPages": [
+        156
+      ],
+      "review": "原式9个X与9个Y来自不同独立样本，分母是关于0的原始平方和。标准化后为 t(9)。",
+      "answerPages": [
+        286
+      ]
+    },
+    {
+      "id": "chapter-4-1",
+      "sourceSha256": "10faf8a785a63eaf41427c26e1737f8d5401379eccdabb97671acfbf8fd9583f",
+      "publishedSha256": "0ecc3c8f1414e9650d2f7dc56cc35412bf44934287a1bfeb6ae87fe75547af20",
+      "printedPages": [
+        157
+      ],
+      "review": [
+        "保留教材要求的切比雪夫保守保证 250。原稿称约68次即可，经独立二项求和仅约0.88575，已按近似和保证的区别修正。"
+      ],
+      "answerPages": [
+        286
+      ]
+    },
+    {
+      "id": "chapter-4-2",
+      "sourceSha256": "0d4da5d0b01c84846857aefac10f2c288adb1a691244dbae07d9e4237241f587",
+      "publishedSha256": "15f11b4635b8b38be8575b03017e5e0c3fb07f7efe08569ad7feeec21fc35f57",
+      "printedPages": [
+        157
+      ],
+      "review": [
+        "书后 ±0.63 仅为近似；修正原稿同时声称该区间保证0.90的矛盾。保留精确半宽 √0.4 和两位数向外取0.64。"
+      ],
+      "answerPages": [
+        286
+      ]
+    },
+    {
+      "id": "chapter-4-3",
+      "sourceSha256": "a025388d29f80d66dd389262f1038ca09a318fa22c33196d027a8172fe3634a3",
+      "publishedSha256": "1ed39a90aaa6f40544c2cb053fb98b35c5df0506ca01fa323d92832d9a8efbbc",
+      "printedPages": [
+        157
+      ],
+      "review": "原书写二阶原点矩存在；稿件补全 n≥2 及 σ²>0 后相关系数才有定义。已核对分子 −σ²/n、分母 (n−1)σ²/n 和 n=2。"
+    },
+    {
+      "id": "topic-5-1",
+      "sourceSha256": "4767602afc45b42ad5bece1afd06ff76b83d842f0ac35ad104018351a4fca7e4",
+      "publishedSha256": "031104e4ac774dfb7ff6d5c6d64c2c6674d0bae14f348fdcc3b5892dab1d9c25",
+      "printedPages": [
+        158,
+        159,
+        160,
+        161,
+        162,
+        163
+      ],
+      "review": [
+        "三小问逐项对照经管期末 B8 原卷，改回原题身份，最小方差只在原题的一参数族内。六个有号权重和为1，a=2/3时方差系数1/3，b=1/6，c=1/17。",
+        "区分 B7(2) 的参数平方 λ² 与 B8(2) 的均值平方 μ²。A7 的第一式补充无偏条件，并链接原题图。",
+        "按教材与课件区分方差较小和每个邻域概率的比较、有限二阶矩和 n≥2、单参数族与所有无偏估计、有限样本有偏与渐近无偏。"
+      ]
+    },
+    {
+      "id": "example-5-1",
+      "sourceSha256": "ecfcaa7fa022413b7d4788e61a84b568335b60a407ab2f3ae70cb6f92306ce39",
+      "publishedSha256": "02043a3501d8c0b0ada87723b9dcd17998b07912491b3bdb1f66bd41988d1b5e",
+      "printedPages": [
+        159
+      ],
+      "review": [
+        "核对九个观测顺序与尺度参数，求和1554，除以9得172.666…小时；首值168、中程数180。补全密度支持域与近似号。"
+      ]
+    },
+    {
+      "id": "example-5-2",
+      "sourceSha256": "7fe4ef841198638c57d8b01b7475ca903846bc0935f48fe7bfe46d69ca3af1d2",
+      "publishedSha256": "02353e25410b9b03c55901c6c3c9b935146147167ccb94644473cafad962a2c5",
+      "printedPages": [
+        159,
+        160
+      ],
+      "review": [
+        "核对原题三小问与不需正态的二阶矩前提；区分平方的期望和期望的平方，说明未修正方差在正方差模型下的负偏差。"
+      ]
+    },
+    {
+      "id": "example-5-3",
+      "sourceSha256": "9a1bebe438a1da43bfb30e005f3256f6653e2a5fff920bec9fc97c223aefe9ae",
+      "publishedSha256": "f2335fece4e9ce2b4f2e01ab3cd1a36c18d72a4d5b594b75d2e89c353c0a7596",
+      "printedPages": [
+        161
+      ],
+      "review": [
+        "二元素独立样本的两个估计均无偏，方差分别为 σ²/2、σ²。严格比较以总体方差有限且为正为前提。"
+      ]
+    },
+    {
+      "id": "example-5-4",
+      "sourceSha256": "010586c05fe83900778c1df0579dcc96f17f25447793a9db96d7e5c7105714a7",
+      "publishedSha256": "66e0a7748a1633cbe7dafb82438a1301587d1ae93855730b55aa15b11cbac936",
+      "printedPages": [
+        161,
+        162
+      ],
+      "review": [
+        "核对课件与教材的两量编号相反；本站按原书编号。中心取样本均值/已知均值1时自由度分别为 n−1、n；方差分别是 2σ⁴/(n−1)、2σ⁴/n。明确平方在期望内。"
+      ]
+    },
+    {
+      "id": "example-5-5",
+      "sourceSha256": "564429bc665fe1ba699da4543f68bad4bad6ee59912d7d0ea2280b5e5d607975",
+      "publishedSha256": "e6587ab66a3daf42bf51fe324c866d539b7d2d2b733f12cba2d3fcba3527371b",
+      "printedPages": [
+        162
+      ],
+      "review": [
+        "按印刷162保留 k=1,…,n 的原文范围，纠正稿内两处对题面的矛盾说法；强调固定阶数 k 再取样本容量的极限。"
+      ]
+    },
+    {
+      "id": "example-5-6",
+      "sourceSha256": "427a1a1da30bde584763b8d4f4fc562fb6cf1687c87c9a5593352385564a8819",
+      "publishedSha256": "c3044622c6177e336715bfffd1ed6f170cada625d24818186f82f656ab5f61f2",
+      "printedPages": [
+        162,
+        163
+      ],
+      "review": [
+        "检查精确卡方分布的正态、正方差前提，方差2σ⁴/(n−1)及切比雪夫上界；与课件第20页对照。"
+      ]
+    },
+    {
+      "id": "exercise-5-1-1",
+      "sourceSha256": "d88b381b7c58dd5574957cc26da0e86882638703be7370d1173ee4e16d1b0e91",
+      "publishedSha256": "38aea590e1c9c427581b294f6d22800e66a5c0ce83807a9ed385cb7f43e330ba",
+      "printedPages": [
+        163
+      ],
+      "review": [
+        "按题面 n−1 项相邻差核对 c=1/[2(n−1)]。相邻差并不独立；各自期望相加不需额外假设。"
+      ],
+      "answerPages": [
+        287
+      ]
+    },
+    {
+      "id": "exercise-5-1-2",
+      "sourceSha256": "26d762db06c994812864efc23baca2ef5799c955fc3e8e18da99e165c4dd8bf8",
+      "publishedSha256": "64a484d42f69423aa8ad426fa43fa3983f5919e949271c67958daa783fa5b56c",
+      "printedPages": [
+        163
+      ],
+      "review": [
+        "书后未列该证明。核对目标是伯努利成功概率 p 的平方。以 E[S²]=p(1−p) 消掉 E[样本均值平方] 中的 p(1−p)/n；两端退化伯努利仍成立。"
+      ]
+    },
+    {
+      "id": "exercise-5-1-3",
+      "sourceSha256": "bb7a5d87a03dfb065393b137c27d11da3b01bb398e7044420ae7f0695a535600",
+      "publishedSha256": "c4d5123614b651757a0ee07735a4f2b3861983db206279d2b17ac8be4472c818",
+      "printedPages": [
+        163
+      ],
+      "review": [
+        "书题三个独立 N(μ,1) 观测、三个估计量；权重和均1，平方和为1、1/3、3/2。与 A7 四个估计量及泊松总体区分，最优性明确限定比较族。"
+      ],
+      "answerPages": [
+        287
+      ]
+    },
+    {
+      "id": "topic-5-2",
+      "sourceSha256": "d13da4054150e176a21f0a708b958c8054f6bd0c99d068ab2d02cc68b35e43d7",
+      "publishedSha256": "4f4561e766a451ef1657bff1e0aa16d0cba61924c0535a32611822f80d8fbc23",
+      "printedPages": [
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169
+      ],
+      "review": "核对课件 ch4-3 第12页概率律与五项样本，求得似然最大于2/5。分清连续密度、支集和端点；修正唯一驻点即最大值、低阶矩总是方差较小等过度概括。对照经管2020期末B7原卷PDF第3页和2023—2024期中A8第2页，补出矩估计的参数域和不偏性反例，说明开区间二项全成、全败仅有上确界。"
+    },
+    {
+      "id": "example-5-7",
+      "sourceSha256": "de3c0a576da109c859dcf6d5276cc227a47437edf03ee3f9098265bbe8c2db43",
+      "publishedSha256": "1513799897df8c466feb7ca6b7bc4e581c8e7aa5399971966da98121602c2d32",
+      "printedPages": [
+        165,
+        166
+      ],
+      "review": "用离差平方和分解及剖面对数似然导数证明全局最大。全同样本的方差驻点不在参数空间，似然无界。对照印刷165—166页。"
+    },
+    {
+      "id": "example-5-8",
+      "sourceSha256": "9a97a2a86bc873453618ea325bce9b2c65afba48e51e240dec05dc68cddd5444",
+      "publishedSha256": "465c4aa37eb56b75230eda2c6fc11757551ad361c98e0f8359e152844d8f13d8",
+      "printedPages": [
+        158,
+        159,
+        166
+      ],
+      "review": "由印刷159页例5.1复查九项电子元件寿命共1554小时，与166页例5.8核对。由未舍入均值算得0.352582…，用172.7小时则为0.352653…，两者均约0.353。明确指数模型采用尺度参数。"
+    },
+    {
+      "id": "example-5-9",
+      "sourceSha256": "18defcb5a3931d243aea71c5867a98a3c06a39ea95e288eb98a9dc5a62cc4706",
+      "publishedSha256": "aa6e05c8c6b8cf9ac5e0f9e47d09bf949daabdd0adf46008d5a3a872a60ebfa4",
+      "printedPages": [
+        167
+      ],
+      "review": "核对正态的方差参数域与分母n。补出所有观测相同的矩方程在严格正方差参数域中无解，避免声称所有样本均有方差MLE。"
+    },
+    {
+      "id": "example-5-10",
+      "sourceSha256": "2cc4601458ea52f03ed253884573371d0c4e2f16081df44695948099151fdf9b",
+      "publishedSha256": "4604db8e55db18c2243a7bc370ecad3951d9fc0aa2be15014a06ffde3f1ea382",
+      "printedPages": [
+        167,
+        168
+      ],
+      "review": "核对二项已知m、两种比率矩估计及各自可计算的条件。所有观测等于m时第一式的分母也为零，第二式在所有常量样本上分母为零。区分开参数域和形式矩解。"
+    },
+    {
+      "id": "example-5-11",
+      "sourceSha256": "2b1503506ff97d0889c639517f830d530da174da44bf44d4a01ccf49017f99f1",
+      "publishedSha256": "a0954b3b37e8dfebb6060436c4ed5ff2e904c2adbe810ebc7cc743e272e778fa",
+      "printedPages": [
+        168,
+        169
+      ],
+      "review": "复核印刷168—169页伽马积分、支集及正的尺度参数。B₂仅能保证非负：全同样本得到0并落在参数空间外；矩方程不会自动满足拟合支集包含全部数据。"
+    },
+    {
+      "id": "exercise-5-2-1",
+      "sourceSha256": "5f47601bb6295d4ca2187d89de54739400b33080b6fca7f1aa707de51cac6624",
+      "publishedSha256": "7302894e25eb09becc0ac27f3b3124626a52f46c89518caa8fa4b2a33c919e3d",
+      "printedPages": [
+        169,
+        287
+      ],
+      "review": "四个子题逐项与印刷169、287页比对。第一问内点最大有严格凹性；第二问开参数空间全成或全败无MLE；第三问辨明伽马率参数并验证极大；第四问λ>0且全零只有上确界，矩方程无可行解。"
+    },
+    {
+      "id": "exercise-5-2-2",
+      "sourceSha256": "5e633d392963c04d533b9ea443e4559d42e123a2544e7189ac73bb5b8975ef28",
+      "publishedSha256": "dac2dcb6230ab783f0fe44100fa10af90140da0e7cd43a13934078aa3a438048",
+      "printedPages": [
+        169,
+        287
+      ],
+      "review": "教材原图169与书末287页：12个值之和29，零死亡估计0.0892185…。独立核查经管期末B6原卷PDF第3、6页：10个值合计20，两个估计分别为e⁻²与4。修正原稿声称方差拉高均值及把两卷数据误说成截取前十项。"
+    },
+    {
+      "id": "exercise-5-2-3",
+      "sourceSha256": "cfb29c26c7ecc311243a072a8c98a8938a7af8a340a3d1f76ec2df7917d52a57",
+      "publishedSha256": "bb727e9920383753ee2a495f522607740a99b8482c9713ad46da22e3d5468a9a",
+      "printedPages": [
+        169,
+        287
+      ],
+      "review": "核对总体标准差除以均值绝对值，样本二阶中心矩的分母为n。总体均值非零不保证本次样本均值非零，分别给出不可定义或落在参数域外的情形。"
+    },
+    {
+      "id": "topic-5-3",
+      "sourceSha256": "12564b03fed725d6d70e1748ee7e7a749ae0e45323f03bdb1911526be2ea4f94",
+      "publishedSha256": "4e6cdaae7d74487494b3276075162da446fbc08b8d37df3da8eeb2ab1559332a",
+      "printedPages": [
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        206
+      ],
+      "review": [
+        "核对两页原题及六页整理本的目标差异；实际统计量为均值10、方差4、自由度4，原题均值区间(7.517,12.483)，补充方差区间(1.436,33.029)。",
+        "补全独立抽样与有限正方差条件，纠正置信水平与固定区间的概率解释，限定最短区间比较范围。",
+        "为手机把四类长公式从一张宽表拆为短选择表和紧随的四行说明。附录5.1是单总体表，双总体对应课件11—12页。",
+        "核对课件第7、10页。第10页误用2.262，正确卡方分位数19.02277、2.70039，方差区间(45.42,319.95)。",
+        "手机实测后把 A9 的五项离差与平方逐项列出，分母和区间改为分步短式，同一原始样本。"
+      ]
+    },
+    {
+      "id": "example-5-12",
+      "sourceSha256": "f2ee9a13143e82d8cc447d825ae7c9770ad3aed4d1bd3d12e8671653a8d7c1db",
+      "publishedSha256": "c7274082ee4723a18e11fd5be413de5d9e38cae6bf6e1102fbc17c8c3132d0fd",
+      "printedPages": [
+        171
+      ],
+      "review": [
+        "最短性限定于给定双侧总尾概率的区间；标明1.96为舍入值。"
+      ]
+    },
+    {
+      "id": "example-5-13",
+      "sourceSha256": "91e7cd30bd49aa70b50f2fc10a05c8efda15d6d825da51ca37a22251cc73c8a7",
+      "publishedSha256": "1f5ac30735735042ee8f70faa5ae339c7fa55b1074bc86537ccc00994e7f629b",
+      "printedPages": [
+        172
+      ],
+      "review": [
+        "区分指数速率和尺度的两套记号。"
+      ]
+    },
+    {
+      "id": "example-5-14",
+      "sourceSha256": "0bd03e81a3d2b3104e56fd476b15b54b860f260db1673b1cb5f0495765e5da04",
+      "publishedSha256": "e3fd8f5059960dc55a2cce355d0d99124f41423be5beae2f4c9b356dcd00577d",
+      "printedPages": [
+        173,
+        174
+      ],
+      "review": [
+        "按频率定义陈述固定区间与方法覆盖率。"
+      ]
+    },
+    {
+      "id": "example-5-15",
+      "sourceSha256": "a8c7615d05935e4f714bf3658fa56422341fb8379031d70f6405e529faf56d74",
+      "publishedSha256": "e9b270c8c0b756e46ed6b4806a36142f957381779f2c4ae3c093676bb96d9449",
+      "printedPages": [
+        174
+      ],
+      "review": [
+        "核实教材p174确写44.88、45。删除对误差成因的臆测；精确计算及教材1.65近似均得最少44。95%时最少62。"
+      ]
+    },
+    {
+      "id": "example-5-16",
+      "sourceSha256": "678b29ce9feeebf0298a4eb259815cb50b522dd3cd94d4ed0a129096486e7155",
+      "publishedSha256": "9840b2551d2b58379542f060ab7b933dca601ac1707b4c8053382e61d224d0ab",
+      "printedPages": [
+        176
+      ],
+      "review": [
+        "表列临界值标注为近似。"
+      ]
+    },
+    {
+      "id": "example-5-17",
+      "sourceSha256": "9bac3612189d83cd9ce5b61060fa4c3ca23fb01b98105280a69e3222c90176db",
+      "publishedSha256": "7db33c4d93c95d167de262efb8c3ae49cd90dd056c246bf35a94842aaba5dbce",
+      "printedPages": [
+        176,
+        177
+      ],
+      "review": [
+        "二次式求根得到Wilson渐近区间，不能称精确覆盖。全零或全满时Wilson端点可达0或1；简化公式会退化。补明开区间内MLE的例外。"
+      ]
+    },
+    {
+      "id": "example-5-18",
+      "sourceSha256": "59ac34d9839f9f9bbdc30e66ae780840c4e4475fd45849b38a371858bfedb44c",
+      "publishedSha256": "8757d2ad6dfa6c4806e18710621628bf05a7d3161fe1f59e6f01147fefe5a706",
+      "printedPages": [
+        177
+      ],
+      "review": [
+        "用上网/未上网实有人数说明正态近似，并把绝对比例误差标作百分点。"
+      ]
+    },
+    {
+      "id": "example-5-19",
+      "sourceSha256": "2b6c52cecd0463ad231a7b73949ffe9a073fc8ac5811bdf09a5e61a5761dc12d",
+      "publishedSha256": "026c8fdc9e031f2f3e1619b4081e51e5f48602113c0e605b4557737d57a1d3da",
+      "printedPages": [
+        178
+      ],
+      "review": [
+        "纠正把教材2.56当作2.57583的两位舍入，按标准正态上侧0.005分位重算，端点保留两位仍相同。显式限定独立性与有限正方差。"
+      ]
+    },
+    {
+      "id": "exercise-5-3-1",
+      "sourceSha256": "d4a6e8757a3eb93d5b072b1aeef556fca566134f163167c5d897cd5667b6e993",
+      "publishedSha256": "5cf4ee85847de9ed132b2ca0fed912c4c2073e3df3aa8f3396d18f4053f06e6b",
+      "printedPages": [
+        178
+      ],
+      "review": [
+        "去除“密度总是严格递增”对n=1的反例及未经证明的额外最短性断言，直接用最大值枢轴量导出教材所求区间。"
+      ],
+      "answerPages": [
+        287
+      ]
+    },
+    {
+      "id": "exercise-5-3-2",
+      "sourceSha256": "8062b8767842d88e5817655715f92e5fdfb5a2c6c5adeaa08279253e63909cec",
+      "publishedSha256": "90cdcd55495675cfabfad7e6529c839c6f008dd523a955b0fca7477a57396556",
+      "printedPages": [
+        178
+      ],
+      "review": [
+        "修正把四位舍入数称为精确未舍入端点的表述。"
+      ],
+      "answerPages": [
+        287
+      ]
+    },
+    {
+      "id": "exercise-5-3-3",
+      "sourceSha256": "b474df3eadd1b21ea40ae9a95af91e66d6fd012abde4514a5ecdc31154ebabad",
+      "publishedSha256": "4d1cfdbf9f2a855938aa7c31e10b96b2bb79a89fb4f71d2d037556c82f11356f",
+      "printedPages": [
+        178
+      ],
+      "review": [
+        "使用未舍入的半宽0.2215126后再取端点三位，避免中间舍入改变答案。"
+      ],
+      "answerPages": [
+        287
+      ]
+    },
+    {
+      "id": "exercise-5-3-4",
+      "sourceSha256": "b1259b1a94eafc74bf6f7d4f091047c62548a780a4bf89be51244980448822a6",
+      "publishedSha256": "b8b90961783cb729c167ad6e7c15bd80a33804d28479852a186af4271df9718c",
+      "printedPages": [
+        178
+      ],
+      "review": [
+        "补充独立且同一销售比例模型，区分百分点与相对百分比。"
+      ],
+      "answerPages": [
+        287
+      ]
+    },
+    {
+      "id": "topic-5-4",
+      "sourceSha256": "303d6c383b1d24bc048606e0679751d96bcc8405a5bab37178de4510355fc4b8",
+      "publishedSha256": "7166cf98ff024fdc8ecaad31ef957465d4b46341faa5697c3e056abc00ba628f",
+      "printedPages": [
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185
+      ],
+      "review": [
+        "保留按教材的参数/非参数、两类错误、功效、临界域及 p 值，并区分单值原假设和复合原假设。明确功效是备择参数的函数、每个原假设值均须控制显著性水平，删去必须增大样本才可能提高功效的绝对断言。",
+        "区分书中严格拒绝域与配套自测含临界点的约定。自编样本注明独立，自测双尾 z=2.4、p=0.0163951；这里只有一个 p 值，可用于两个水平。对照废水图的固定样本。"
+      ]
+    },
+    {
+      "id": "example-5-20",
+      "sourceSha256": "eb6a0efc90fcc04f82b4d9a1a7f1a51df2bd2c25346249ecce2b0c05ff7b7527",
+      "publishedSha256": "6b13dde0f7237bb53c2a1ebbcfabd1f77a239f9e5d01e384a26308b6b8f9e200",
+      "printedPages": [
+        179,
+        180
+      ],
+      "review": [
+        "核实原书 X=0 记次品与 P(X=0)=p 一致，撤销作者将此列为印刷笔误的判断；用 I=1−X 和 K 连接后续记号。",
+        "核对原书197续算 0.3953；明确近似的预期次数2.4，重算精确单侧 p=0.4324134，同样不能拒绝，放行结论限定在题中规则。"
+      ]
+    },
+    {
+      "id": "example-5-21",
+      "sourceSha256": "c38d0e4ccf3f52432fb9286033ea44e7dc05879211de0f9b1f282815f428b687",
+      "publishedSha256": "d020a6fa66c997481797c4229e50eed483270593871bf657245525d35b7d5a50",
+      "printedPages": [
+        179,
+        180
+      ],
+      "review": [
+        "核对 9 个水样、历史均值18.2、均值17.4、标准差2.4 mg/kg 与降低方向。补出独立正态、方差未知的条件，解释复合零假设在边界确定拒绝域；该建模例本身未给检验水平。"
+      ]
+    },
+    {
+      "id": "example-5-22",
+      "sourceSha256": "e4878bfbdb5901276a3428d962a8af2dfde2d12269e7e14f7756eaa07fe73cf4",
+      "publishedSha256": "8ed18d857efa21ef54bc5beb6497922852c0961d54f5a1c37c93c67d0d316eee",
+      "printedPages": [
+        179,
+        180
+      ],
+      "review": [
+        "核对2019年1月出生的50名男婴。零假设是属于某一个正态分布（参数未指定），备择是整个正态分布族的补集；原题没有体重观测，不能开展数值判定。"
+      ]
+    },
+    {
+      "id": "example-5-23",
+      "sourceSha256": "32f987a7e8b63994ccf7282b462e1eedd5c204f4aea3fdecee646a03d89b87cb",
+      "publishedSha256": "7d4718169b7d572db87c8100514321a9abfd49e374b93982a3e3bcc743aa8692",
+      "printedPages": [
+        182
+      ],
+      "review": [
+        "题干中原书写“变化”，按其原模型和拒绝域核为单侧降低。核算 SE=0.8、t=−1、df8、上5%点1.859548。修正“宣称不可信”过度结论，强调证据不足。"
+      ]
+    },
+    {
+      "id": "example-5-23-prime",
+      "sourceSha256": "77de37456f488110436d3a3b172e0c8302b58ceea71f979a170e117e3603d9cd",
+      "publishedSha256": "04f580e2afefbb004201f5f4485e3eb477f49e5b05db1e4290f8ff86458b0c4f",
+      "printedPages": [
+        184
+      ],
+      "review": [
+        "核对特别编号5.23′与三个原题水平 .01、.05、.10；区分原书近似0.18与实际左尾0.17329675，三个临界值重算，均不拒绝。"
+      ]
+    },
+    {
+      "id": "exercise-5-4-1",
+      "sourceSha256": "14ab41fa506d8ea3f2c8fb012ec8571e11232d2239eeac77e124af66bd46b5b8",
+      "publishedSha256": "f9ffb8a218c9856a0a55da0ecc9833c705ef09282d498009cbe2ed3d7cd8bdf3",
+      "printedPages": [
+        185
+      ],
+      "review": [
+        "核对含等号的双侧拒绝域、已知方差9及25个独立观测；c=0.6Φ⁻¹(.975)=1.17597839，书后答案取1.176。"
+      ],
+      "answerPages": [
+        287
+      ]
+    },
+    {
+      "id": "exercise-5-4-2",
+      "sourceSha256": "5fa993b35344d06296d0b0c4fd6b4238211b4f7d9bb8f29ffe5724b1304441b4",
+      "publishedSha256": "2bb2b697f6d391544ce7838b98ae938c013faa3e292cd61ebb01883cccc71c1c",
+      "printedPages": [
+        185
+      ],
+      "review": [
+        "核对两种拒绝域 T=0、T≤1，H0 的和为Poisson(4)、H1 的和为Poisson(2)；四个错误概率依序 e⁻⁴、1−e⁻²、5e⁻⁴、1−3e⁻²。说明可加性使用独立观测。"
+      ],
+      "answerPages": [
+        287
+      ]
+    },
+    {
+      "id": "exercise-5-4-3",
+      "sourceSha256": "b38bc5cec58cee9e1b63c9fca6d72d24d3338cda98c13a5a9370829bb8faebc2",
+      "publishedSha256": "7603145b032908a2e15751bb206e161bfef7424eda6414d6d42a15bc42127bc1",
+      "printedPages": [
+        185
+      ],
+      "review": [
+        "对照印刷185原图：题干没有 x̄>μ₀ 假设，所印式缺绝对值。发布副本保留书上写法，说明 x̄≥μ₀ 时成立，一般式按 |x̄−μ₀| 写；负偏差反算验证 p≤1。"
+      ]
+    },
+    {
+      "id": "topic-5-5",
+      "sourceSha256": "86103f10ab6efc8681fc9537f9068dd3781738a5c11e20c3aa841c1c0813711f",
+      "publishedSha256": "b31ebd6c18a109c8a5ec4f6258a5f5fe52b53c19f54ee8eb84673f9708e708bb",
+      "printedPages": [
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191
+      ],
+      "review": [
+        "核对正文和附录5.2所有九种检验。原稿五列密表按选统计量、选方向拆为两个三列表，修正把绝对值写成范数的问题；明确卡方分布只在零假设边界取所列自由度。",
+        "独立复核非经管计院模拟卷第8题两问：原数据均值241.5、s=98.725883，已知σ时z=1.66，未知时t=1.681423，各自临界值1.644854、1.753050，得到相反判断。",
+        "连到教材例5.24的右尾图、原书图5.10的双侧尾和附录。核实作者自测 t=−1.3176、Q=12.96，两项各5%，明确单项和整体错误率之别。"
+      ]
+    },
+    {
+      "id": "example-5-24",
+      "sourceSha256": "d3d65376af93d7ba9f65443bd472e48354bd9cf091adb5804b027d00c6d93fba",
+      "publishedSha256": "07f1c8a4816b49f52027b861214288d0443df383497f84857c78edc24976fc19",
+      "printedPages": [
+        187
+      ],
+      "review": [
+        "复合H₀取边界1500，独立正态样本25个，已知σ²=40000，右尾z=1.875、p=.03039636；与教材及现有图的两个状态逐一核对。"
+      ]
+    },
+    {
+      "id": "example-5-25",
+      "sourceSha256": "62fe5dca90087e6b4b9f75339806803164a3a311ca7df0f64638cceb99b93d4f",
+      "publishedSha256": "fbe77f8f48ed9ad503b0bd4d4c031c774a47ff34fa361a7843089285c8bdf897",
+      "printedPages": [
+        189
+      ],
+      "review": [
+        "逐个复核七个含碳量原数，x̄=4.36、离差平方和=.210564、s²=.035094，重算Q=16.786033，区分原书预先舍入的16.789。",
+        "双侧等尾左右端1.237344和14.449375，观测在右拒绝域，p=.0202052；明确改进前标准与新工艺模型。"
+      ]
+    },
+    {
+      "id": "example-5-26",
+      "sourceSha256": "450da3f1803b831ce5b0d1143ca45f9abbf7f7bebbac26d4c397e4e53d4b0e97",
+      "publishedSha256": "29818301c793c9ce90544049e933681135e64eaa4d388969261198a02f709a55",
+      "printedPages": [
+        189,
+        190
+      ],
+      "review": [
+        "核对原题九个用牛顿表示的观测，纠正作者及印刷190的算术错误：总和5180，离差平方和6608/9，s²=826/9=91.77778，双侧t=−1.391778，右侧Q=413/36=11.472222。",
+        "两项都不拒绝，保持教材的决策，删除已证明无系统误差、生产线稳定的过度结论，注明两个5%分项检验的合并解释。"
+      ]
+    },
+    {
+      "id": "exercise-5-5-1",
+      "sourceSha256": "77179343b9246e51aed5304cec17c899071ac85887a867f82abc2c03f3e8979e",
+      "publishedSha256": "1c922d933615bda7bf4b6c9dbd9ee9c25fda399ef5db200d3b82b02de825d504",
+      "printedPages": [
+        190
+      ],
+      "review": [
+        "核对n=100、均值79600、目标80000、已知σ=4000及书后答案；双侧z=−1、p=.31731，不把不拒绝写成证明正常。"
+      ],
+      "answerPages": [
+        287
+      ]
+    },
+    {
+      "id": "exercise-5-5-2",
+      "sourceSha256": "5562b681eb58c2f2cc69d84d297fd7865eb3cca76a56ddb81c7b2315b5624c73",
+      "publishedSha256": "f68c2769c1896ec474819e10fd14acac6f55f141295b272ee963bd9fae8fc5a8",
+      "printedPages": [
+        190
+      ],
+      "review": [
+        "复核9个原始观测、旧均值51.2、正态且方差未知；x̄=54.5、s²=10.83、t=3.008299、df8、右尾p=.00842859。题面调增销售与书后简答确定方向，结论限定在平均销售额。"
+      ],
+      "answerPages": [
+        288
+      ]
+    },
+    {
+      "id": "exercise-5-5-3",
+      "sourceSha256": "566a89adcbabd109afc7b5ec9b0db00618dacb9252b593334041de826afc50bc",
+      "publishedSha256": "74f7014a94a7ac6309658b74650fbe4c9c9a35983b3f0b06d3146d122537414b",
+      "printedPages": [
+        190
+      ],
+      "review": [
+        "印刷190只给旧药的方差，附答288只列H₀:μ=20.8对H₁:μ>20.8，未指明新药方差不变。撤销错误归给教材的已知同方差假设。以独立正态新药样本、方差未知的t检验为主，明示U检验额外条件。",
+        "七原数 x̄=24.2、s²=5.27、t=3.918525, df6、p=.0039076。针对23.8的右侧t=.461；区分平均提高、超过3小时、恰增3小时。"
+      ],
+      "answerPages": [
+        288
+      ]
+    },
+    {
+      "id": "exercise-5-5-4",
+      "sourceSha256": "0409aa07229b3f8edd5fde994274f2b0d405729a62f087d5abcbc48ff4e8639b",
+      "publishedSha256": "6789b924780b4f307de58a3b91036345789c6a4cb88b5c2cfebad3c72ebde873",
+      "printedPages": [
+        190,
+        191
+      ],
+      "review": [
+        "原题跨印刷190—191，逐个复核10袋，x̄=998g、离差平方和8224、s²=913.7778、t=−.20922、Q=36.55111。均值双侧不拒绝，方差右侧拒绝。明确均值未显示偏离及逐项水平。"
+      ],
+      "answerPages": [
+        288
+      ]
+    },
+    {
+      "id": "exercise-5-5-5",
+      "sourceSha256": "9479a08b27819b8f7c3e654fdbf8cba0f0ecb04a8c48cb72f0b56fcc14baee14",
+      "publishedSha256": "2f47cc993280d710bf8babea3faae6b1df8a6b4485cfbd1987ec4629b11dfaeb",
+      "printedPages": [
+        191
+      ],
+      "review": [
+        "核对9个观测与1%水平，x̄=17.5、s²=.55；t=−2.02260、双侧临界3.35539；Q=48.88889、右侧临界20.09024。分别不拒绝均值假设、拒绝方差合格假设，按超标波动指出质量问题。"
+      ],
+      "answerPages": [
+        288
+      ]
+    },
+    {
+      "id": "topic-5-6",
+      "sourceSha256": "c6175f4dd3a21fe1e5374e0284624f5e9bff8f958bd5edc2044cb1d7d7ef5b72",
+      "publishedSha256": "ba58571c0374eb5197978a49603ae9d38bb96bcb6e17298b22b78ea048e7408d",
+      "printedPages": [
+        191,
+        192,
+        193,
+        194,
+        195,
+        209,
+        210,
+        303
+      ],
+      "review": "拆开六列表格，区分独立样本、合并与非合并方差及三种备择拒绝域，保留 F 分子分母及倒数顺序。教材印刷192式(5.12)分母分别用 n₁、n₂，标准 Welch–Satterthwaite 近似分别用 n₁−1、n₂−1；并列标明。附录5.3印刷209—210未列Welch行；巩固题F上侧临界值3.35核对附表4印刷303。"
+    },
+    {
+      "id": "example-5-27",
+      "sourceSha256": "72f7fe072121f9e75e01ebf989f4608763cff8021dd8287bcb5b828860efa703",
+      "publishedSha256": "08c0b57e2268e78ca1d375d9f2f673f778a85ba602b3a1676559ab5319d7bddf",
+      "printedPages": [
+        193,
+        294,
+        310
+      ],
+      "review": "核对30位男生、24位女生及已知标准差5.4、4.8。区分单侧复合零假设与用来校准临界值的等号边界，重算U=5.97137755；结论限定总体均值。"
+    },
+    {
+      "id": "example-5-28",
+      "sourceSha256": "a818971bc14e7d29d9c4493fbd195d0bf91124740e10bead9a8d16b769fb8dde",
+      "publishedSha256": "6404e01dd9b62c5c0f38aca9f86bfd69ef4864b2ade56f3e4d3ebb12d9bcc712",
+      "printedPages": [
+        193,
+        194,
+        195,
+        304,
+        310
+      ],
+      "review": "核对印刷193页两组15个原始观测、194页均值检验、195页方差检验，未舍入时s_p²=0.0041384615、t≈−2.40281、F≈1.64907。区分教材列示0.004173、−2.395、1.645与原始数据值。按分子7/分母6的顺序核对附表304，两侧临界点约0.195与5.70；未拒绝等方差不能证明等方差。"
+    },
+    {
+      "id": "exercise-5-6-1",
+      "sourceSha256": "15886217d1f1769b2acc17f34438bd153c376a65ad75f92d9910d091785797bc",
+      "publishedSha256": "03f9a5070de57f0c1e6989797edc6a9c255038995c1b975c93f4663a5c03e2cd",
+      "printedPages": [
+        195,
+        288,
+        310
+      ],
+      "review": "从题面逐项重算，两组合计分别472.2和380.0，离差平方和36.4和22.4，t≈1.74446，自由度9，双侧不拒绝。所有临界值为舍入近似。明确两组独立抽样与平均去污率的结论。"
+    },
+    {
+      "id": "exercise-5-6-2",
+      "sourceSha256": "057a0a1f763f739c952a723b86db50cec5f45aac500995128c9c4645c3bda178",
+      "publishedSha256": "e05135ad928a365b32c4ede34cbca07ecdb4585fd4bbe2eed30a49c80114e490",
+      "printedPages": [
+        195,
+        288,
+        302
+      ],
+      "review": "核查两组直径，方差比F=4.01470588、自由度(8,7)，右侧。该版印刷302页附表4分母第7行分子第8列实际印3.44；由F分布反算正确上侧0.05分位数3.725725…，原稿称从书表直接查得3.73不实。两值均不改变书末288页结论。 把并列数值改为可分行的列表，保留每一项，复验 320 像素阅读。"
+    },
+    {
+      "id": "exercise-5-6-3",
+      "sourceSha256": "da8e6859aea7dbae7e0e250191df982576a8e4581da99348a9bae9e8b870b1c2",
+      "publishedSha256": "09ee770cc3f3ae75651148b9b063355fd5b0330e38ea735533573d584e541c2a",
+      "printedPages": [
+        195,
+        288,
+        304,
+        310
+      ],
+      "review": "复算新旧提取率两组各9项，两步结果为F=1.54386，自由度(8,8)，t=−4.11691，自由度16。原题仅说同一质量、分别抽测，未给配对标识，依书末答案采用独立两样本。强调F未拒绝不证明方差相等。 把并列数值改为可分行的列表，保留每一项，复验 320 像素阅读。"
+    },
+    {
+      "id": "topic-5-7",
+      "sourceSha256": "def1807cfbf4a9e3fe9e4b47210bfb14c9a02f3696a1d0e814d43945de704367",
+      "publishedSha256": "08a61968c249846393b0802d1e83ef0fc132adb11dfabfb7f0141f3f4b4ff713",
+      "printedPages": [
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        298
+      ],
+      "review": "核对式5.14—5.17与自拟练习；说明独立同分布、0<p₀<1、高低尾、不存在非空整数拒绝域的情况；精确方法不限小样本，近似同时取决于np₀和n(1−p₀)。校验印刷197页3/60示例的边界期望2.4与精确单尾0.4324。卡方拟合有全指定正概率、充足期望频数和r−1自由度；补全均值有限正方差及左右拒绝域。"
+    },
+    {
+      "id": "example-5-29",
+      "sourceSha256": "629fdcdf11e43f9325704d76302b6a586f7a4ad4c4d1c1e2287e647e4c39f03b",
+      "publishedSha256": "d7895a12f7102c7b36803dfba20ca078471f6c7d1a17e0c37517006b646222c2",
+      "printedPages": [
+        196,
+        197
+      ],
+      "review": "教材197页明确印P(N≤15)=0.0468、P(N≤16)=0.1361。B(20,0.9)按精确有限求和（含端点）实为0.0431744953、0.1329533234；水平0.10、0.05都取k=15，不认定宣称不实。补核书边探究：反向H₀在p=.9时即使N=20，右尾亦约0.12158，非随机化右尾在两档水平无非空拒绝域。"
+    },
+    {
+      "id": "example-5-30",
+      "sourceSha256": "1dd88662c1cb1700a5e2d1430faf0e275123c7257c641c6bad1369ae9d92168f",
+      "publishedSha256": "376c26ce9dfa01059bce7aee349b63cc740a075a947cfe35829313de20997d89",
+      "printedPages": [
+        198,
+        199,
+        298
+      ],
+      "review": "核对独立抽样、每班8h、三班暴露时长可比、30次事故、11/6/13和各期望10。自由度2、右尾近似p=0.27253；区别“证据不足以判班次事故率不同”与“证明事故与班次无关”。"
+    },
+    {
+      "id": "example-5-31",
+      "sourceSha256": "e121a00fd6349ecb8c7863eb5c0e59a218c00f8cc8f6e09fb56d54020c25680e",
+      "publishedSha256": "35ff7601738b18cb0949f55d8d97a8d7a270ca11e389a3d21e7c32005da717b0",
+      "printedPages": [
+        178,
+        199,
+        200,
+        294,
+        310
+      ],
+      "review": "复核印刷178页例5.19、印刷200页例5.31。2年=17.52千小时，样本100、均值17.84、标准差1.25，单侧u₀.₀₁≈2.32635、观测2.56、近似p≈0.00523。双侧99%真正分位数约2.57583；书上2.56是另一个口径的勘误，未舍入双侧区间含17.52，不可用其舍入端点代替单侧检验。"
+    },
+    {
+      "id": "exercise-5-7-1",
+      "sourceSha256": "794457d443a124b5a65e5e4173235615afc9323be97b2466ff51c371e63d2bbe",
+      "publishedSha256": "0132fcbe615dc541f80ca360145545b4bf21690f7a8db4be2639866ab7e695f6",
+      "printedPages": [
+        196,
+        197,
+        200,
+        288,
+        294,
+        310
+      ],
+      "review": "复核59/100人、单侧边界0.5。未作连续性修正U=1.8的近似右尾0.03593；精确右尾P(N≥59)=0.0443130，P(N≥58)=0.0666053。59确为首个拒绝计数。"
+    },
+    {
+      "id": "exercise-5-7-2",
+      "sourceSha256": "a56d955a37523ccad0bc201d7e9f6fc34d53cacc693404b67f87df065c448213",
+      "publishedSha256": "464995b1b32f471455ca2eb4943050ad75e8e4b19724fa80957a51986c919b07",
+      "printedPages": [
+        198,
+        200,
+        288,
+        298
+      ],
+      "review": "核对六个频数14、12、20、16、11、17，原数相加90，Pearson统计量56/15，五个自由度，近似p=0.58841。该版附表3印刷298页读数为11.071；反分布值11.0704977；修正原稿声称该版表列11.070，避免不拒绝即证明均匀。"
+    },
+    {
+      "id": "topic-5-8",
+      "sourceSha256": "e20bf135b5b4494f8817fa77eafb6dc82a56802c107ba092ddb8585258a54501",
+      "publishedSha256": "229bae21ce585b770b05eedb41f9dfd16384291e0b304af027131d2ea95c2f9d",
+      "printedPages": [
+        200,
+        201,
+        202,
+        203
+      ],
+      "review": [
+        "明确独立观测、非空边际、期望频数与渐近卡方条件。",
+        "注明百名学生例为作者自拟，Pearson总量4、df=1、临界值约3.841。",
+        "收到题干说明顺序更新稿；逆向移动该段后与上一次原稿哈希完全吻合，复核发布正文适用。"
+      ]
+    },
+    {
+      "id": "example-5-32",
+      "sourceSha256": "56314778bfa15708bb0c6f0903e26514640751ac545d074a6afb67bc5c1149e0",
+      "publishedSha256": "e32cfd79dfde99fe386b2ef396419afbfa3a7e7586265212c3063a7df45e7f85",
+      "printedPages": [
+        200,
+        201
+      ],
+      "review": [
+        "四个观察数及其边际逐格核实。82.4%和35.1%限定为样本组内比例；表头与求和记号一致。"
+      ]
+    },
+    {
+      "id": "example-5-33",
+      "sourceSha256": "47d2e420bc392440ec5042067e5bdf3c38319bcb34561d338742e3e9c2e70a1b",
+      "publishedSha256": "f87ccd0f6203da2850981d974ae707a9d169ceb4cbdece219abdd8cde0243690",
+      "printedPages": [
+        200,
+        202,
+        203
+      ],
+      "review": [
+        "把完整观察表置于题干。四个期望约98.18、351.82、117.82、422.18；总量152.162719。",
+        "修正作者沿用教材把关联表述为家庭状况导致青少年犯罪的因果解释。"
+      ]
+    },
+    {
+      "id": "exercise-5-8-1",
+      "sourceSha256": "ce489e04be6b457715ccd711ca9d0368f265bfa45b757ec9a4b317ce0cda059e",
+      "publishedSha256": "8ca190851bd89c2781523b2f6660abbfa314376cd2caeb559527a72106ed627f",
+      "printedPages": [
+        203
+      ],
+      "review": [
+        "完整观察表(43,162;13,121)及百分比已核。修正错误中间分母435336820为435344560。",
+        "右尾概率约0.006278，df=1，最小期望22.136；与配套真数图independence-cells一致。"
+      ],
+      "answerPages": [
+        288
+      ]
+    },
+    {
+      "id": "exercise-5-8-2",
+      "sourceSha256": "fe81fdfbd667eefdfa4ce8ed0e4768a31e9211931d71c75544c5ed3b9c09de01",
+      "publishedSha256": "7b38845c778b8fdf961079031dfd7d3fa379944ee83b4b6b0b67cc3dc8de9a25",
+      "printedPages": [
+        203
+      ],
+      "review": [
+        "原题仅有两个低于70的分数段；结论限制于给定分组、统计关联。",
+        "补齐观察与期望/贡献对照表。逐格未舍入计算7.902269、df=3、p约0.048075；上侧5%临界值7.814728。"
+      ],
+      "answerPages": [
+        288
+      ]
+    },
+    {
+      "id": "chapter-5-1",
+      "sourceSha256": "897b9c026aa84c4cb51e9a76d88424b07454f3a1173c2adf5894d19604ddbdba",
+      "publishedSha256": "fe8a7b6a9a99e4feb59afa5291357513c5e3504efa3200c6403e8f5e4854e81d",
+      "printedPages": [
+        203
+      ],
+      "review": [
+        "用对数变换复核 MLE 的两式及原始矩解。补上全部观测相同时对数方差为零、参数空间要求正方差的边界。"
+      ],
+      "answerPages": [
+        288
+      ]
+    },
+    {
+      "id": "chapter-5-2",
+      "sourceSha256": "dd89f308952fd7a57deff0b14a69a55ad3c9f320754096121b78fde0b216db4a",
+      "publishedSha256": "c6cf04d74f2e4e49e07a2b5e151a474ad0ac84772edd11d45a1dd1a320e67670",
+      "printedPages": [
+        203
+      ],
+      "review": [
+        "按原书闭区间密度核对两个端点等于样本极值。样本极差为零时补明最大值不存在，矩解也落在参数域以外。"
+      ],
+      "answerPages": [
+        288
+      ]
+    },
+    {
+      "id": "chapter-5-3",
+      "sourceSha256": "da2814826934bbf7ffe5d0f7a4679e01aa1ca1bdab98d429d4b342988d85c288",
+      "publishedSha256": "f83197c27591026899b53b6cce83b9d409c98718280cfe0497b5344f2bc108cf",
+      "printedPages": [
+        203
+      ],
+      "review": [
+        "对独立观测重算权重和、平方和与有限样本方差，给出相对于等权平均的精确差，保留题给的非零均值。"
+      ]
+    },
+    {
+      "id": "chapter-5-4",
+      "sourceSha256": "55784a040de7a97924b824e428afc324b6338c0776923c25ad7dd6bb6267a225",
+      "publishedSha256": "41b5696e86185afcb7622e7acf0a918ec88f411b95930f349d08ac285a3843fc",
+      "printedPages": [
+        204
+      ],
+      "review": [
+        "核对题给权重为正、和为一。补上书中未排除的零方差情形，区分最小方差与唯一性。"
+      ]
+    },
+    {
+      "id": "chapter-5-5",
+      "sourceSha256": "85912e802cb83928d055ca6f86035b65ff6de80c00e6d290260bd93706089d89",
+      "publishedSha256": "660f885867f6380686fd3fb4f29090a1952ba8d4f63cdabc2910ab4c43739d0a",
+      "printedPages": [
+        204
+      ],
+      "review": [
+        "两组总体方差分别为1与4。复算固定总量下的连续极小值，给出与书后取整规则不同的整数反例 n=11。"
+      ],
+      "answerPages": [
+        288
+      ]
+    },
+    {
+      "id": "chapter-5-6",
+      "sourceSha256": "31049c205d4b7625fd97712258f735b62437954252bda750ab6538323c1a938d",
+      "publishedSha256": "4899c96210622450b28066407f0cc1a099e0421186285c0b2e35ab7a59b7ad55",
+      "printedPages": [
+        204
+      ],
+      "review": [
+        "由极值分布独立反演置信区间，保留书后两端点和覆盖率。去掉没有限定区间族的最短性断言，分开排两种等价表达。"
+      ],
+      "answerPages": [
+        288
+      ]
+    },
+    {
+      "id": "chapter-5-7",
+      "sourceSha256": "8495b6699e2ca72ed5d6ebf4b079813f9200926408e7113f09707a76e468826a",
+      "publishedSha256": "25cc28f7061692c0bdcb855591141b1e0b7e2869a057daeaa18f9c25d05636ad",
+      "printedPages": [
+        204
+      ],
+      "review": [
+        "真实显著性水平为Φ(−1.64)=0.05050258，区分书后的近似0.05。",
+        "最不利边界μ=13给n≥24.5811；n=24与25的β分别约0.01133与0.00914，最少25。"
+      ],
+      "answerPages": [
+        288,
+        289
+      ]
+    },
+    {
+      "id": "chapter-5-8",
+      "sourceSha256": "46d45166aa374f9c29331b04b4b88566f2ecf8d74fbb2c9132d1d753167f33b1",
+      "publishedSha256": "72d0670adbd200c37ae26b450ecba8464824515411decc8a3f8549728b36742b",
+      "printedPages": [
+        192,
+        204
+      ],
+      "review": [
+        "核对两独立正态样本、同一正方差及n1,n2≥2；加权类中最优权重与最小值2σ⁴/(n1+n2−2)正确；书末未列第8题。"
+      ]
+    },
+    {
+      "id": "chapter-5-9",
+      "sourceSha256": "a9a2af9a9cb16f967d8a89a2ccf06af0ad9b0d7267afd1c471adba4f8d288421",
+      "publishedSha256": "3e20b1dd3184673d7d6c56771cd9af84264c4dce95dc8b0e198e8eb50e2a706b",
+      "printedPages": [
+        186,
+        188,
+        204
+      ],
+      "review": [
+        "题干所引(5.7)为均值枢轴量，方差枢轴量对照应查(5.9)。",
+        "已知均值保留df=n；按上侧分位数核对双侧及左右尾拒绝条件。删除未加限定的功效更高断言。"
+      ],
+      "answerPages": [
+        289
+      ]
+    },
+    {
+      "id": "chapter-5-10",
+      "sourceSha256": "91b85c82e92be4d5ee6bfd94c32c08e6be09ee029d46c974e3ec3a375fa7aa4a",
+      "publishedSha256": "185d3a4b881b612e579e216b3fd82a454d39bf70e7ea2b4ae0848d942f16514c",
+      "printedPages": [
+        192,
+        194,
+        204
+      ],
+      "review": [
+        "题干所引(5.11)为均值差枢轴量，方差比对照应查(5.13)。",
+        "已知两均值的F枢轴量保留(n1,n2)；双侧和单侧临界方向、给定r0的缩放已复核。"
+      ],
+      "answerPages": [
+        289
+      ]
+    },
+    {
+      "id": "chapter-5-11",
+      "sourceSha256": "cc7cb6a0695020601bb49ffcd36a17b119a14a6d4ad4ce6b3fa0dba198ca4da5",
+      "publishedSha256": "32d2357add480392a1d97af373750c29fca2f0f4ab364e3f21679f084ec37df0",
+      "printedPages": [
+        169,
+        204
+      ],
+      "review": [
+        "题干保留4000张同有效期保单频数3288、642、66、4及两问。",
+        "总索赔786、MLE0.1965、U约−0.494975、双侧p约0.620618。修正作者将不拒绝解释为已证λ=0.2。"
+      ],
+      "answerPages": [
+        289
+      ]
+    },
+    {
+      "id": "chapter-5-12",
+      "sourceSha256": "fbb07e363ff644392c2f175bb29a2cee3939171256b42ffc2329c177c0179ce6",
+      "publishedSha256": "ed8f5b3af2980396aa78872434bd493f3ea09fea373bd5705f8d251dc5fa6fbc",
+      "printedPages": [
+        205
+      ],
+      "review": [
+        "核对六格登记与各年龄组死亡人数；补齐两问及对照期望和贡献，χ²=126.58373，自由度2。",
+        "区分书后把内含老年组的估计率39/564当常数的近似做法（U≈6.89264）与两个不重叠组22/85、17/479的单侧合并比例检验（U≈7.47924）。"
+      ],
+      "answerPages": [
+        289
+      ]
+    }
+  ]
+}

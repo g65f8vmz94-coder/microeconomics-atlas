@@ -1,0 +1,16 @@
+{
+  "bond-sale-price": [
+    "P_1=\\frac{80}{1.10}+\\frac{1080}{1.10^2}"
+  ],
+  "money-multiplier": [
+    "m=\\frac{1+c}{rr+e+c}",
+    "m=\\frac{1.375}{0.500}"
+  ],
+  "stock-one-period": [
+    "P_0=\\frac{D_1+P_1}{1+k}=\\frac{1+20}{1.15}"
+  ],
+  "gordon": [
+    "D_1=3(1+0.07)=3.21",
+    "P_0=\\frac{D_1}{k-g}=\\frac{3.21}{0.18-0.07}"
+  ]
+}

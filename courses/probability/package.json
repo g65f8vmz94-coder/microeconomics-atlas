@@ -1,0 +1,14 @@
+{
+  "name": "probability-between",
+  "version": "0.14.1",
+  "private": true,
+  "description": "概率之间：龙永红第四版概率论课程学习网站",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

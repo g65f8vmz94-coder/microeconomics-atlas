@@ -1,0 +1,70 @@
+.game-chart { --green: #245843; --green-light: var(--pale); --rust: #8b422b; display: grid; gap: .65rem; min-width: 0; }
+.game-chart > *, .game-chart .field, .game-chart select { min-width: 0; max-width: 100%; }
+.game-chart .game-controls > * + * { margin-top: .9rem; }
+.game-chart .game-source, .game-chart .quiet { color: var(--secondary); font-size: .91rem; }
+.game-chart .game-caption { font-size: 1.15rem; margin: 0; }
+.game-chart .game-check summary { cursor: pointer; min-height: 44px; padding-block: .6rem; color: var(--moss); font-weight: 650; }
+.game-chart .game-note { border-left: 3px solid var(--rust); background: #f8efe4; padding: .6rem .75rem; }
+.game-chart button, .game-chart select { font: inherit; min-height: 44px; color: var(--ink); background: var(--card); border: 1px solid #a0ad9f; border-radius: 4px; padding: .38rem .58rem; cursor: pointer; }
+.game-chart button[aria-pressed="true"] { background: var(--moss); color: white; }
+.game-chart .game-controls p { margin-bottom: 0; }
+.game-exercise-link { background: transparent; border: 0; color: var(--moss); min-height: 44px; font: inherit; cursor: pointer; padding-inline: 0; text-decoration: underline; }
+.game-chart [data-game-picker]:empty { display: none; }
+.game-chart .result, .game-chart .readout { margin-bottom: 0; }
+.game-chart .toolbar, .game-chart .links, .game-chart .presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.game-chart .toolbar button { font-size: .92rem; padding-inline: 11px; }
+.game-chart .field { display: grid; gap: 5px; font-size: .92rem; font-weight: 600; }
+.game-chart .field select { width: 100%; font-weight: 450; }
+.game-chart .matrix { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums; }
+.game-chart .matrix caption { text-align: left; font-size: .89rem; color: var(--muted); padding: 3px; }
+.game-chart .matrix th { font-size: .9rem; line-height: 1.4; }
+.game-chart .matrix thead th { color: var(--rust); }
+.game-chart .matrix th:first-child { width: 21%; }
+.game-chart .matrix tbody th { color: var(--green); }
+.game-chart .matrix td { padding: 0; }
+.game-chart .cell { display: flex; width: 100%; min-height: 62px; align-items: center; justify-content: center; gap: .22em; flex-wrap: wrap; padding: 6px 2px; position: relative; }
+.game-chart .cell[aria-pressed=true] { background: #eff5ee; color: var(--ink); border: 2px solid var(--green); }
+.game-chart .pay { font-size: clamp(1.05rem,2.5vw,1.42rem); font-weight: 600; font-variant-numeric: tabular-nums; }
+.game-chart .rmark { color: var(--green); text-decoration: underline 3px; text-underline-offset: 4px; }
+.game-chart .cmark { color: var(--rust); text-decoration: underline double 2px; text-underline-offset: 4px; }
+.game-chart .flag { background: #dbeadd; color: #174b35; border-radius: 3px; font: 600 .72rem/1.35 sans-serif; padding: 2px 4px; }
+.game-chart .readout, .game-chart .result { padding: 11px 14px; background: var(--green-light); border-left: 3px solid #688c74; border-radius: 0 4px 4px 0; overflow-wrap: anywhere; }
+.game-chart .result strong { color: var(--green); }
+.game-chart .result > p + p { margin-top: 5px; }
+.game-chart .controls-grid, .game-chart .branch-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.game-chart .control { display: grid; gap: 2px; min-width: 0; }
+.game-chart .control b { font-variant-numeric: tabular-nums; color: var(--green); }
+.game-chart input[type=range] { display: block; width: 100%; min-width: 0; min-height: 44px; margin: 0; accent-color: var(--green); }
+.game-chart .bar-list { display: grid; gap: 10px; }
+.game-chart .bar-label { display: flex; justify-content: space-between; gap: 8px; font-size: .92rem; }
+.game-chart .bar-track { height: 11px; border-radius: 3px; background: #e9e9df; overflow: hidden; }
+.game-chart .bar-track i { background: #4d8168; display: block; height: 100%; transition: width 160ms ease-out; }
+.game-chart .bar-row:nth-child(2) i { background: #ae6b49; }
+.game-chart .branch { border: 1px solid var(--line); border-top: 3px solid #b3b9af; border-radius: 5px; padding: 11px; }
+.game-chart .branch.chosen { border-color: #43765b; background: var(--green-light); }
+.game-chart .branch p { font-size: .92rem; padding-block: 3px; }
+.game-chart .branch .terminal { font-weight: 650; color: var(--green); }
+.game-chart .data-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .95rem; }
+.game-chart .data-table th, .game-chart .data-table td { border: 1px solid var(--line); text-align: center; padding: 7px 2px; overflow-wrap: anywhere; }
+.game-chart .data-table th { background: #eef1e8; }
+.game-chart .data-table tr.closed { color: #6c746d; text-decoration: line-through; background: #f2f0e9; }
+.game-chart .beach-wrap { margin-inline: 10px; padding-top: 22px; }
+.game-chart .beach { position: relative; height: 37px; border-radius: 4px; background: #e0c6a7; }
+.game-chart .territory { position: absolute; inset: 0 auto 0 0; background: #9fc6ac; border-radius: 4px 0 0 4px; }
+.game-chart .beach.coincident { background: repeating-linear-gradient(45deg,#9fc6ac 0 8px,#e0c6a7 8px 16px); }
+.game-chart .beach.coincident .territory { display: none; }
+.game-chart .marker { position: absolute; transform: translateX(-50%); top: -22px; border-bottom: 2px solid var(--green); line-height: 20px; color: var(--green); font-weight: 700; }
+.game-chart .marker.b { top: auto; bottom: -22px; border-bottom: 0; border-top: 2px solid var(--rust); color: var(--rust); }
+.game-chart .scale { display: flex; justify-content: space-between; margin-top: 25px; font-size: .85rem; color: var(--muted); }
+.game-chart .plot { display: block; width: min(100%,440px); height: auto; margin-inline: auto; }
+.game-chart .equation { font-size: 1.04rem; overflow-wrap: anywhere; }
+.game-chart .equations { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.game-chart .equations math { font-size: 1.15em; padding-block: 4px; }
+@media (max-width: 600px) {
+  .game-chart .controls-grid, .game-chart .branch-grid { grid-template-columns: minmax(0,1fr); }
+  .game-chart .toolbar { gap: 5px; }
+  .game-chart .toolbar button { padding-inline: 7px; }
+  .game-chart .matrix { border-spacing: 2px; }
+  .game-chart .matrix th:first-child { width: 21%; }
+  .game-chart .cell { min-height: 65px; }
+}

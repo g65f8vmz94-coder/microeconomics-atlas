@@ -1,0 +1,14 @@
+{
+  "name": "course-library-mingze",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/build-worker.mjs",
+    "test": "node --test tests/catalog.test.mjs tests/library.test.mjs tests/material-import.test.mjs",
+    "preview": "python3 scripts/preview.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

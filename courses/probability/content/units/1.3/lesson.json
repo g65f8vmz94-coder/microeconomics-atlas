@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "knowledgeId": "probability.classical-and-geometric",
+  "unitId": "probability.classical-and-geometric",
+  "sectionId": "1.3",
+  "title": "什么时候能“数个数”？无限多个点又怎么比大小？",
+  "shortTitle": "古典概型与几何概型",
+  "objective": "能先检验有限性与等可能性再使用古典概型计数，理解抽签公平性，并在连续区域中固定总体区域后用度量比求几何概率。",
+  "centralQuestion": "为什么2黑1白不能按{黑,白}算成1/2？连续时间无法数个数时，又凭什么用面积比算概率？",
+  "source": {
+    "kind": "textbook-example",
+    "sourceId": "long-2020-4",
+    "printedPages": [
+      16,
+      22
+    ],
+    "pdfPages": [
+      26,
+      32
+    ],
+    "itemId": "§1.3 主体、例1.16、例1.18",
+    "courseware": {
+      "sourceId": "guo-1-2",
+      "pdfPages": [
+        5,
+        20
+      ]
+    }
+  },
+  "conditions": [
+    {
+      "id": "cond-bag",
+      "label": "摸球前提（p.16想一想）",
+      "text": "袋中有3个大小相同的球：2个黑球、1个白球，从中随意取1个球。 每个球被抽中的机会相同。"
+    },
+    {
+      "id": "cond-draw-fair",
+      "label": "不放回抽签（例1.16）",
+      "text": "袋中有 a 个黑球、b 个白球，每次随意取1球且不放回，依次取完 a+b 个球。 每次在剩余球中等可能选取。"
+    },
+    {
+      "id": "cond-meeting",
+      "label": "会面规则（例1.18）",
+      "text": "甲、乙两人在 [0,60] 分钟内任意时刻等可能到达会面地点，先到者等候另一人 20 min，过时离开。 面积比模型明确假设：两人的到达时刻相互独立，且各自在该时间段均匀分布。"
+    }
+  ],
+  "symbols": [
+    {
+      "id": "omega",
+      "tex": "\\Omega",
+      "meaning": "样本空间（有限点集或连续区域）",
+      "scope": "§1.3"
+    },
+    {
+      "id": "m",
+      "tex": "m",
+      "meaning": "古典概型中使事件 A 发生的基本事件数",
+      "scope": "§1.3"
+    },
+    {
+      "id": "n",
+      "tex": "n",
+      "meaning": "古典概型中基本事件总数",
+      "scope": "§1.3"
+    },
+    {
+      "id": "SA",
+      "tex": "S(A)",
+      "meaning": "平面区域 A 的面积（或线段长度、立体体积）",
+      "scope": "几何概型"
+    },
+    {
+      "id": "x",
+      "tex": "x",
+      "meaning": "甲到达的时刻（分钟，0<=x<=60）",
+      "scope": "例1.18"
+    },
+    {
+      "id": "y",
+      "tex": "y",
+      "meaning": "乙到达的时刻（分钟，0<=y<=60）",
+      "scope": "例1.18"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f-classical",
+      "tex": "P(A) = \\frac{m}{n} = \\frac{A\\text{中元素个数}}{\\Omega\\text{中元素个数}}",
+      "symbolRefs": [
+        "m",
+        "n",
+        "omega"
+      ],
+      "conditionRefs": [
+        "cond-bag"
+      ],
+      "role": "definition"
+    },
+    {
+      "id": "f-fair-lot",
+      "tex": "P(\\text{第}i\\text{次取到黑球}) = \\frac{a\\cdot (a+b-1)!}{(a+b)!} = \\frac{a}{a+b}",
+      "symbolRefs": [],
+      "conditionRefs": [
+        "cond-draw-fair"
+      ],
+      "role": "calculation"
+    },
+    {
+      "id": "f-geometric",
+      "tex": "P(A) = \\frac{S(A)}{S(\\Omega)}",
+      "symbolRefs": [
+        "SA",
+        "omega"
+      ],
+      "conditionRefs": [
+        "cond-meeting"
+      ],
+      "role": "definition"
+    },
+    {
+      "id": "f-meeting-area",
+      "tex": "P(A) = \\frac{60^2 - 40^2}{60^2} = \\frac{2000}{3600} = \\frac{5}{9}",
+      "symbolRefs": [
+        "SA",
+        "omega",
+        "x",
+        "y"
+      ],
+      "conditionRefs": [
+        "cond-meeting"
+      ],
+      "role": "calculation"
+    }
+  ],
+  "model": {
+    "kind": "classical-and-2d-geometric",
+    "inputs": {
+      "bagBlack": 2,
+      "bagWhite": 1,
+      "meetingWindow": 60,
+      "waitLimit": 20
+    },
+    "fixed": [
+      "3个物理球各被等可能抽取",
+      "[0,60]×[0,60]正方形总面积 3600"
+    ],
+    "invariants": [
+      "总面积 S(\\Omega)=3600 不变",
+      "抽签第 i 次边缘概率恒为 a/(a+b)"
+    ]
+  },
+  "states": [
+    {
+      "id": "bag-physical",
+      "omegaSize": 3,
+      "pWhite": "1/3"
+    },
+    {
+      "id": "lot-order",
+      "ithProb": "a/(a+b)"
+    },
+    {
+      "id": "geo-square",
+      "totalArea": 3600,
+      "shadedArea": 3600
+    },
+    {
+      "id": "geo-band",
+      "totalArea": 3600,
+      "shadedArea": 2000,
+      "prob": "5/9"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-check-equiprobable",
+      "label": "核对等可能",
+      "question": "2黑1白的袋子，按{黑,白}算成 1/2 错在哪里？",
+      "conditionRefs": [
+        "cond-bag"
+      ],
+      "fromState": "bag-physical",
+      "toState": "bag-physical",
+      "persistentObject": "袋中3个完全对称的物理球",
+      "explanation": "古典概型要求基本事件有限且等可能。{黑,白}把2个黑球合并成1个结果，导致“黑”的概率是“白”的2倍，违背等可能前提。改用{黑1,黑2,白}后，每球等可能为 1/3。",
+      "formulaId": "f-classical",
+      "why": "只有在等可能样本空间中，元素个数比才等于概率比。",
+      "result": "取到白球的正确概率为 1/3。"
+    },
+    {
+      "id": "step-fair-lot",
+      "label": "抽签公平性",
+      "question": "不放回依次抽签时，后抽的人中黑球概率会变小吗？",
+      "conditionRefs": [
+        "cond-draw-fair"
+      ],
+      "fromState": "bag-physical",
+      "toState": "lot-order",
+      "persistentObject": "a+b 个球的全排列及其第 i 个位置",
+      "explanation": "考虑次序时，总共有 (a+b)! 种等可能排列。第 i 位放黑球有 a 种选法，其余位置有 (a+b-1)! 种排法，相除得 a/(a+b)，与 i 无关。",
+      "formulaId": "f-fair-lot",
+      "why": "分子和分母必须使用同一“有序”口径；在未知前面结果时，每个位置处于对称地位。",
+      "result": "第 i 次抽到黑球的无条件概率恒为 a/(a+b)。"
+    },
+    {
+      "id": "step-geo-domain",
+      "label": "固定总体区域",
+      "question": "到达时刻是连续实数，无法数个数时怎样定义概率？",
+      "conditionRefs": [
+        "cond-meeting"
+      ],
+      "fromState": "lot-order",
+      "toState": "geo-square",
+      "persistentObject": "边长为60的正方形区域 \\Omega=[0,60]×[0,60]",
+      "explanation": "将甲、乙到达时刻 (x, y) 映射到 60×60 正方形。等可能意味着落入任一区域的概率与面积成正比，总面积 S(\\Omega)=3600。",
+      "formulaId": "f-geometric",
+      "why": "用面积测度代替有限计数，同时保证 P(\\Omega)=1。",
+      "result": "样本空间总面积固定为 3600。"
+    },
+    {
+      "id": "step-geo-area",
+      "label": "计算会面面积",
+      "question": "“先到者等不超过20分钟”对应哪块区域，概率多大？",
+      "conditionRefs": [
+        "cond-meeting"
+      ],
+      "fromState": "geo-square",
+      "toState": "geo-band",
+      "persistentObject": "固定正方形内 |x-y|<=20 的带状会面区",
+      "explanation": "能会面等价于 |x-y|<=20。正方形减去左上和右下两个直角边为 40 的等腰直角三角形，阴影面积为 60^2 - 40^2 = 2000，除以 3600 得 5/9。",
+      "formulaId": "f-meeting-area",
+      "why": "用总面积减去两个空白三角形，比直接分割六边形阴影区更简单不易算错。",
+      "result": "两人能够会面的概率为 5/9。"
+    }
+  ],
+  "formal": {
+    "kind": "models-and-formulas",
+    "conditionRefs": [
+      "cond-bag",
+      "cond-meeting"
+    ],
+    "statement": "古典概型要求 \\Omega 有限且各样本点等可能，P(A)=m/n；几何概型要求可能区域的度量为有限正数，点落入子区域的概率与其度量成正比，P(A)=S(A)/S(\\Omega)。",
+    "reasoning": [
+      "抽签原理：不放回抽取第 i 次取得黑球的无条件概率等于 a/(a+b)，与次序无关。",
+      "零概率事件辨析：几何概型中任意单点面积为 0，故 P({\\omega})=0，但该单点仍可能发生，因此“概率为0”不等于“不可能事件”。"
+    ]
+  },
+  "visualRequirements": {
+    "studentStuckPoint": "误用合并后的不等可能样本空间计数；几何概型中不会把文字条件转化成平面不等式区域。",
+    "recommendedForm": "两段联动：样本点对照表（{黑,白} vs {黑1,黑2,白}） + 60×60 二维区域分割图（|x-y|<=20）",
+    "dataAndLogic": "二维区域图固定 x,y in [0,60]，绘制直线 y=x+20 和 y=x-20，高亮中间阴影区面积 2000 与两侧空白三角形面积各 800。",
+    "stepFocus": "第1步对比两套样本空间；第2步高亮排列第 i 位；第3步显示正方形总域；第4步切出带状会面区并计算 2000/3600。",
+    "invariants": "60×60 坐标轴范围与正方形边界始终不变。",
+    "textOrProofOnly": "“单点概率为 0 为何不意味着不可能发生”以及“不可数个 0 相加不适用公理 3”需用文字和概念辨析说明。"
+  },
+  "practice": [
+    {
+      "id": "pr-1-3-two-coins",
+      "title": "样本空间选择与等可能性检验",
+      "source": {
+        "kind": "textbook-exercise",
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          22
+        ],
+        "pdfPages": [
+          32
+        ],
+        "itemId": "练习1.3 题1"
+      },
+      "prompt": "投掷两枚均匀硬币，\\Omega_1={两正, 一正一反, 两反}，\\Omega_2={(正,正), (正,反), (反,正), (反,反)}。哪种表示符合古典概型假设？出现一正一反的概率是多少？",
+      "conditions": [
+        "两枚硬币均质地均匀，各自出现正反面等可能。",
+        "两枚硬币的投掷结果相互独立。"
+      ],
+      "symbols": [
+        {
+          "id": "O1",
+          "tex": "\\Omega_1",
+          "meaning": "不区分硬币的样本空间"
+        },
+        {
+          "id": "O2",
+          "tex": "\\Omega_2",
+          "meaning": "区分两枚硬币的样本空间"
+        }
+      ],
+      "goal": "识别等可能样本空间并计算一正一反的概率。",
+      "hint": "检查 \\Omega_1 中三个元素各自包含多少种真实物理结果。",
+      "options": [
+        {
+          "id": "o1-13",
+          "tex": "\\Omega_1 符合，概率为 1/3",
+          "feedback": "\\Omega_1 中“一正一反”实际对应2种结果，而“两正”“两反”各1种，三者不等可能。"
+        },
+        {
+          "id": "o2-12",
+          "tex": "\\Omega_2 符合，概率为 1/2",
+          "feedback": "正确。\\Omega_2 的4个基本结果等可能，一正一反占2个，概率为 2/4=1/2。"
+        },
+        {
+          "id": "both",
+          "tex": "两者都符合，概率分别为 1/3 和 1/2",
+          "feedback": "同一客观事件只有一个真实概率，样本空间选错才会算出错误的 1/3。"
+        },
+        {
+          "id": "o2-14",
+          "tex": "\\Omega_2 符合，概率为 1/4",
+          "feedback": "“一正一反”包含 (正,反) 和 (反,正) 两个样本点，不是1个。"
+        }
+      ],
+      "correctOptionId": "o2-12",
+      "answer": "\\Omega_2 符合古典概型假设（4个样本点等可能，各占 1/4）。出现一正一反包含 (正,反) 与 (反,正) 两种结果，概率为 2/4 = 1/2。",
+      "check": "总概率 1/4 + 2/4 + 1/4 = 1。"
+    },
+    {
+      "id": "pr-1-3-transfer-stick",
+      "title": "迁移检验：折棍成三角形（对称双区域几何概型）",
+      "isTransfer": true,
+      "transferNote": "从例1.18的单个带状区域 |x-y|<=20，迁移到需先按折断点顺序 x<y 与 x>y 拆成两个对称三角形区域的几何概型。",
+      "source": {
+        "kind": "textbook-exercise",
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          39
+        ],
+        "pdfPages": [
+          49
+        ],
+        "itemId": "习题一 题5"
+      },
+      "prompt": "一根长为 l 的棍子在任意两点折断，试计算得到的三段能围成三角形的概率。",
+      "conditions": [
+        "两折断点位置 x, y 在 (0, l) 上独立均匀选取。",
+        "三段能围成三角形当且仅当任意两段之和大于第三段（每段长度均小于 l/2）。",
+        "长度 l>0；两个折断点在整根棍子上独立、均匀选取。"
+      ],
+      "symbols": [
+        {
+          "id": "x",
+          "tex": "x",
+          "meaning": "第一个折断点距左端距离，0<x<l"
+        },
+        {
+          "id": "y",
+          "tex": "y",
+          "meaning": "第二个折断点距左端距离，0<y<l"
+        }
+      ],
+      "goal": "求出围成三角形的区域面积并除以总正方形面积 l^2。",
+      "hint": "分 x<y 与 x>y 两种情况写出三段长度，每种情况都会在正方形内围出一个直角三角形。",
+      "options": [
+        {
+          "id": "one-eighth",
+          "tex": "1/8",
+          "feedback": "你只算了 x<y 的半边区域面积 l^2/8，却除以了全正方形面积 l^2，漏掉了 x>y 的对称区域。"
+        },
+        {
+          "id": "correct",
+          "tex": "1/4",
+          "feedback": "正确。x<y 与 x>y 各贡献面积 l^2/8，合计 l^2/4，除以 l^2 得 1/4。"
+        },
+        {
+          "id": "one-half",
+          "tex": "1/2",
+          "feedback": "误把只要满足最大段小于 l 就算成三角形，实际上最大段必须小于 l/2。"
+        },
+        {
+          "id": "three-eighths",
+          "tex": "3/8",
+          "feedback": "边界条件列错。当 x<y 时需同时满足 x<l/2, y>l/2, y-x<l/2，面积仅为 l^2/8。"
+        }
+      ],
+      "correctOptionId": "correct",
+      "answer": "样本空间为正方形 0<x<l, 0<y<l，面积 l^2。当 x<y 时，三段长 x, y-x, l-y 均小于 l/2，对应区域为顶点 (0,l/2),(l/2,l/2),(l/2,l) 的三角形，面积 l^2/8；同理 x>y 时对称区域面积也为 l^2/8。故总概率为 (l^2/8 + l^2/8)/l^2 = 1/4 = 0.25。",
+      "check": "与教材印刷页272习题一答案 0.25 一致。"
+    }
+  ],
+  "workedSolutions": [
+    {
+      "id": "sol-1-3-birthday",
+      "source": {
+        "kind": "textbook-exercise",
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          22
+        ],
+        "pdfPages": [
+          32
+        ],
+        "itemId": "练习1.3 题5"
+      },
+      "prompt": "某班级有 n 个同学（n<=365），求至少有两位同学的生日在同一天的概率（设一年按365天计）。 模型假设：各位同学的生日相互独立，且在365天上均匀分布。",
+      "variables": [
+        {
+          "tex": "n",
+          "meaning": "班级同学人数（n<=365）"
+        },
+        {
+          "tex": "A",
+          "meaning": "至少有两位同学生日在同一天"
+        }
+      ],
+      "goal": "利用对立事件计算 P(A)。",
+      "steps": [
+        {
+          "step": 1,
+          "action": "确定总样本点数为 365^n",
+          "basis": "每位同学的生日有365种等可能选择，n 位同学构成有序组。"
+        },
+        {
+          "step": 2,
+          "action": "求对立事件 \\bar{A}（生日全不同）的样本点数为 P_{365}^n",
+          "basis": "从365天中选出 n 天并分配给 n 位同学，无重复。"
+        },
+        {
+          "step": 3,
+          "action": "P(A) = 1 - P_{365}^n / 365^n",
+          "basis": "应用对立事件性质 P(A)=1-P(\\bar{A})。"
+        }
+      ],
+      "answer": "1 - \\frac{\\mathrm{P}_{365}^n}{365^n}。",
+      "check": "n=1 时结果为 0；与教材印刷页271答案一致。",
+      "commonMistakes": [
+        "直接按“至少两人同天”正面分类计数，导致情况过多且容易重复。"
+      ]
+    }
+  ],
+  "reviewStatus": {
+    "source": "verified against long-2020-4 p.16-22 (PDF 26-32), p.39 (PDF 49), and p.271-272 (PDF 281-282)",
+    "calculation": "verified",
+    "rendering": "not-implemented",
+    "browser": "not-tested",
+    "learningEffect": "not-tested"
+  }
+}

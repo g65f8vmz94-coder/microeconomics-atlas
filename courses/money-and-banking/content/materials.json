@@ -1,0 +1,287 @@
+[
+  {
+    "id": "money-and-banking-09ec76b58308",
+    "title": "第一次作业（2026年12月2日截止）",
+    "group": "作业与复习重点",
+    "chapter": null,
+    "name": "货币金融学 第一次作业（DDL12.2）(2).pdf",
+    "pages": 5,
+    "localOnly": false,
+    "note": "2026 秋课程作业原题，含 15 道单选、9 道多选、12 道判断、4 道论述。配套答案尚未收录。",
+    "chapterQuestions": [
+      {
+        "chapter": 4,
+        "page": 1,
+        "questions": "单选 1–4，多选 1–2，判断 1–3，论述 1–2"
+      },
+      {
+        "chapter": 5,
+        "page": 1,
+        "questions": "单选 5–9，多选 3–4，判断 4–6，论述 3"
+      },
+      {
+        "chapter": 6,
+        "page": 2,
+        "questions": "单选 10–12，多选 5–7，判断 7–8"
+      },
+      {
+        "chapter": 7,
+        "page": 2,
+        "questions": "单选 13–15，多选 8–9，判断 9–12，论述 4"
+      }
+    ]
+  },
+  {
+    "id": "money-and-banking-70546f282a52",
+    "title": "第一次作业（2025年12月2日截止）",
+    "group": "作业与复习重点",
+    "chapter": null,
+    "name": "货币金融学 第一次作业(1).pdf",
+    "pages": 5,
+    "localOnly": false,
+    "note": "2025 秋课程作业原题。40 道题及选项与 2026 秋卷逐题相同，提交年份不同。配套答案尚未收录。",
+    "sameQuestionsAs": "money-and-banking-09ec76b58308"
+  },
+  {
+    "id": "money-and-banking-0e9e2590652a",
+    "title": "第一次作业（11月24日截止）",
+    "group": "作业与复习重点",
+    "chapter": null,
+    "name": "第一次作业(DDL11月24日)(1).pdf",
+    "pages": 9,
+    "localOnly": false,
+    "note": "题面未署年份。与 12 月 2 日卷题目不同，本卷收有配套答案。",
+    "relatedSource": "money-and-banking-2a45dc8dc825"
+  },
+  {
+    "id": "money-and-banking-d23c6bf3001e",
+    "title": "第二次作业（12月23日截止）",
+    "group": "作业与复习重点",
+    "chapter": null,
+    "name": "第二次作业（DDL12月23日）.pdf",
+    "pages": 8,
+    "localOnly": false,
+    "note": "题面未署年份。现有资料未收录独立答案。"
+  },
+  {
+    "id": "money-and-banking-3562278d45cd",
+    "title": "米什金《货币金融学》第12版",
+    "group": "教材",
+    "chapter": null,
+    "name": "米什金《货币金融学》（第12版）_9787300291345_15047928.pdf",
+    "pages": 526,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-2a45dc8dc825",
+    "title": "第一次作业答案版（对应11月24日截止卷）",
+    "group": "作业与复习重点",
+    "chapter": null,
+    "name": "第一次作业（答案版） .pdf",
+    "pages": 17,
+    "localOnly": false,
+    "note": "仅对应 11 月 24 日卷。原件含第 4、5 章的选择、判断和计算题解。",
+    "relatedSource": "money-and-banking-0e9e2590652a"
+  },
+  {
+    "id": "money-and-banking-8c098b899812",
+    "title": "第二章课后题详细解答",
+    "group": "题库与学习笔记",
+    "chapter": null,
+    "name": "02A-第二章-课后题详细解答.md",
+    "pages": null,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-d9f369cbd875",
+    "title": "米什金第12版笔记和课后习题详解",
+    "group": "题库与学习笔记",
+    "chapter": null,
+    "name": "米什金《货币金融学》（第12版）笔记和课后习题详解.pdf",
+    "pages": 361,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-30edf09d3a9b",
+    "title": "第 1 章 · 为什么研究货币、银行与金融市场",
+    "group": "教师课件",
+    "chapter": 1,
+    "name": "CH01_Overview.pdf",
+    "pages": 17,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-b709620b6b87",
+    "title": "第 2 章 · 金融体系概览",
+    "group": "教师课件",
+    "chapter": 2,
+    "name": "CH02_An Overview of the Financial System.pdf",
+    "pages": 26,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-24dc1f8af086",
+    "title": "第 3 章 · 货币是什么",
+    "group": "教师课件",
+    "chapter": 3,
+    "name": "CH03_What is money_2.pdf",
+    "pages": 16,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-7b6d3e168e8e",
+    "title": "第 4 章 · 理解利率",
+    "group": "教师课件",
+    "chapter": 4,
+    "name": "CH04 The meaning of interest rate.pdf",
+    "pages": 42,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-5bd2d37400bb",
+    "title": "第 5 章 · 利率行为",
+    "group": "教师课件",
+    "chapter": 5,
+    "name": "CH05_The Behavior of Interest Rates_class.pdf",
+    "pages": 58,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-d230e0a83bb2",
+    "title": "第 6 章 · 利率的风险结构与期限结构",
+    "group": "教师课件",
+    "chapter": 6,
+    "name": "CH06_The risk and Term Structure of Interest Rates.pdf",
+    "pages": 33,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-cfd8624d513c",
+    "title": "第 7 章 · 股票市场、理性预期理论与有效市场假说",
+    "group": "教师课件",
+    "chapter": 7,
+    "name": "CH07-The stock market the theory of rational expectations and the efficient market hypothesis.pdf",
+    "pages": 34,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-efb4d0750657",
+    "title": "第 9 章 · 银行业与金融机构管理",
+    "group": "教师课件",
+    "chapter": 9,
+    "name": "CH09_Bank and the Management of Financial Institutions.pdf",
+    "pages": 52,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-ed325cba6cd2",
+    "title": "第 13 章 · 中央银行与联邦储备体系",
+    "group": "教师课件",
+    "chapter": 13,
+    "name": "CH13_Central Bank and the Federal Reserve System2.pdf",
+    "pages": 22,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-0f4d4cc7a2c3",
+    "title": "第 14 章 · 货币供给过程",
+    "group": "教师课件",
+    "chapter": 14,
+    "name": "CH14_The Money Supply Process_all 2.pdf",
+    "pages": 75,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-cd977e499947",
+    "title": "第 15 章 · 货币政策工具",
+    "group": "教师课件",
+    "chapter": 15,
+    "name": "CH15_Tools of Monetary Policy.pdf",
+    "pages": 50,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-5bb8435ffaf0",
+    "title": "第 19 章 · 货币数量论、通货膨胀与货币需求",
+    "group": "教师课件",
+    "chapter": 19,
+    "name": "CH19_Quantity Theory Inflation and the Demand for Money 2.pdf",
+    "pages": 43,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-5c514d7f572c",
+    "title": "第 25 章 · 货币政策的传导机制",
+    "group": "教师课件",
+    "chapter": 25,
+    "name": "CH25_Transmission Mechanisms of Monetary Policy.pdf",
+    "pages": 28,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-0a8e2f18169c",
+    "title": "教师复习重点",
+    "group": "作业与复习重点",
+    "chapter": null,
+    "name": "货金复习重点.pdf",
+    "pages": 30,
+    "localOnly": false,
+    "note": "教师复习材料涉及第 1–7、9、13–15、19、25 章。考试范围以教师最新通知为准。"
+  },
+  {
+    "id": "money-and-banking-6adca03a7e5d",
+    "title": "米什金第12版配套题库",
+    "group": "题库与学习笔记",
+    "chapter": null,
+    "name": "米什金《货币金融学》（第12版）配套题库【章节题库+考研真题精选】.pdf",
+    "pages": 250,
+    "localOnly": false,
+    "note": ""
+  },
+  {
+    "id": "money-and-banking-f9e3520d847d",
+    "title": "第二次作业更正稿（2026年1月7日截止）",
+    "group": "作业与复习重点",
+    "chapter": null,
+    "name": "货币金融学 第二次作业（已更正） 2025.1.7.pdf",
+    "pages": 7,
+    "localOnly": false,
+    "note": "原文件封面截止日为 2026 年 1 月 7 日，与 12 月 23 日版分别编排。第 7 页第 7 题可复核一般货币乘数。"
+  },
+  {
+    "id": "money-and-banking-1c2d0dea28dc",
+    "title": "复习试卷及答案",
+    "group": "题库与学习笔记",
+    "chapter": null,
+    "name": "货币金融学期末考试试题1.pdf",
+    "pages": 5,
+    "localOnly": false,
+    "note": "文件夹收录的模拟复习卷和参考答案。卷面未署学校与年份，本班试卷身份待核。"
+  },
+  {
+    "id": "money-and-banking-3a8b054af78c",
+    "title": "货币金融学已审练习与逐步讲解",
+    "group": "题库与学习笔记",
+    "chapter": null,
+    "name": "货币金融学已审练习与逐步讲解.md",
+    "pages": null,
+    "localOnly": false,
+    "note": "本站 25 章、29 个互动单元的练习与题解汇编。12 月 2 日作业的配套详解另行登记。"
+  }
+]

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="按步核对两种状态的财富，写出公平保险与加价保险的完整证明。">
+<title>少交一元保费，会怎样？ · 习题 3.9 · 中微动态模型图谱</title>
+<style>{{stylesheet}}</style>
+</head>
+<body>
+<a class="skip problem-skip" href="#problem">跳到完整题目</a>
+<a class="skip ledger-skip" href="#ledger">跳到保险账本</a>
+<a class="skip proof-skip" href="#solution">跳到书写答案</a>
+<a class="skip practice-skip" href="#practice-title">跳到迁移练习</a>
+<header class="mast"><nav class="wrap" aria-label="课程导航"><a class="brand" href="index.html">中微动态模型图谱</a><a href="learn-03.html#problems">第三章习题 ↗</a><a href="review-3.html#p3.9">4h 速通批注 ↗</a></nav></header>
+<main class="wrap insurance-layout">
+<aside class="problem-card" id="problem" tabindex="-1" aria-labelledby="problem-title">
+  <header class="problem-head">
+    <p class="eyebrow">习题 3.9 · 题目条件 <span class="scroll-cue" aria-hidden="true">上下滑动读全题</span></p>
+    <h1 id="problem-title"><span>少交一元保费，</span><span>会怎样？</span></h1>
+  </header>
+  <div class="question-body" tabindex="0" role="region" aria-label="原题条件与两问"><p>一个人拥有财富 <tex>w</tex>，事故以概率 <tex>p</tex> 发生，造成损失 <tex>D</tex>。他可以选择保费 <tex>x</tex>，一旦出险，保险公司按给定的赔付系数 <tex>\lambda</tex> 支付 <tex>\lambda x</tex>。</p>
+  <p><b>（a）公平保险。</b>保险公司的期望利润为 <tex>x-p\lambda x</tex>。设费率使期望利润为零，即 <tex>\lambda=\frac{1}{p}</tex>。证明风险厌恶者选择 <tex>x=pD</tex> 可以达到最优，且无论事故是否发生，净财富相同。</p>
+  <p><b>（b）有加价的保险。</b>设 <tex>p\lambda&lt;1</tex>，保险公司出售保险可获正的期望利润。题目要求证明，严格风险厌恶者选择不足额保险，即 <tex>\lambda x&lt;D</tex>。</p>
+  <p class="source">据 Osborne–Rubinstein 原题译述，印刷页 43。<a href="https://doi.org/10.11647/OBP.0204">原著出版页 ↗</a></p></div>
+  <div class="problem-start"><a class="action primary" href="#ledger">进入保险账本 →</a></div>
+</aside>
+
+<div class="lesson-panel ledger-panel">
+<section class="worksheet" aria-labelledby="ledger">
+  <header class="sheet-head"><div><p class="eyebrow">手机维修算例</p><h2 id="ledger" tabindex="-1">两种日子的账本</h2></div>
+  </header>
+  {{steps}}
+  <p class="sr" id="announcement" role="status" aria-atomic="true"></p>
+</section>
+</div>
+<section class="lesson-panel proof-section" aria-labelledby="solution">
+  <header class="proof-head"><div><p class="eyebrow">习题 3.9</p><h2 id="solution" tabindex="-1">完整书写答案</h2></div><label class="notes-control"><input type="checkbox" id="notes" checked>显示思路旁注</label></header>
+  {{manuscript}}
+  <nav class="panel-nav" aria-label="答卷导航"><a href="#{{lastStep}}">← 回到最后一步</a><a class="action primary" href="#practice">做迁移练习 →</a></nav>
+</section>
+<section class="lesson-panel practice-panel" id="practice" tabindex="-1" aria-labelledby="practice-title">
+ <div class="practice">
+  <div><p class="eyebrow">迁移练习</p><h2 id="practice-title" tabindex="-1">换一份保单</h2><p>手上有 120 元，摔坏手机损失 24 元，事故概率一半。每交 1 元，出险赔 1.2 元。全保要交 20 元。如果只交 19 元，两种日子各剩多少？</p></div>
+  <form id="practice-form"><div class="answer-pair"><label>平安剩多少元<input name="safe" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off"></label><label>出险剩多少元<input name="accident" type="text" inputmode="decimal" enterkeyhint="next" autocomplete="off"></label></div>
+  <label class="method">在全保点少买一点，怎样判断效用变化？<select name="method"><option value="">选择做法</option><option value="mean">只比较平均财富</option><option value="slope">求期望效用在全保点的导数</option></select></label>
+  <div class="practice-actions"><button class="primary" type="submit" hidden disabled>核对我的账</button></div>
+  <p id="feedback" class="feedback" role="status"></p>
+  <details id="worked"><summary id="show-answer">看解题步骤</summary><strong>平安剩 101 元，出险剩 99.8 元。</strong><p>交 19 元后先剩 101 元。出险还要付 24 元修理费，同时收到 22.8 元赔款。在全保点两边都剩 100 元，少交一点的边际效用变化是 <tex>(1-0.5\times1.2)v'(100)=0.4v'(100)&gt;0</tex>。</p></details></form>
+ </div>
+ <nav class="panel-nav" aria-label="练习导航"><a href="#solution">← 回到书写答案</a></nav>
+</section>
+
+</main>
+<footer class="wrap foot"><div><strong>教材与算例</strong><p>Osborne–Rubinstein，《Models in Microeconomic Theory》，第 3 章习题 9，印刷页 43。手机维修情境、数值与讲解为本站自主构造。</p></div><nav aria-label="相关资源"><a id="download" href="insurance-3-9.html" download="习题3.9-保险的两本账.html">下载离线 HTML ↓</a><a href="https://github.com/g65f8vmz94-coder/microeconomics-atlas">开源代码 ↗</a><a href="lesson-3-5.html">回到第 3.5 节 ↗</a><a href="review-3.html#p3.9">4h 速通命题与批注 ↗</a></nav></footer>
+<script type="text/plain" id="amicro-license">{{license}}</script>
+<script>{{motion}}</script>
+<script>(()=>{ {{model}}
+{{player}}
+})();</script>
+</body></html>

@@ -1,0 +1,14 @@
+{
+  "name": "marxist-principles-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "audit:content": "node scripts/audit-course-content.mjs",
+    "test": "node --test tests/*.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

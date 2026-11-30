@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 1,
+  "knowledgeId": "probability.expectation-and-variance",
+  "unitId": "probability.expectation-and-variance",
+  "sectionId": "2.2",
+  "title": "买寿险看似“极大概率白交钱”，保险公司凭什么稳赚？",
+  "shortTitle": "随机变量的数字特征",
+  "objective": "掌握期望与方差的定义、存在条件及线性与平移缩放性质，理解随机变量函数期望公式与切比雪夫不等式的方差控制作用。",
+  "centralQuestion": "寿险客户极大概率不出险，保险公司为什么能稳定盈利？方差怎样量化单张保单面临的赔付风险？",
+  "source": {
+    "kind": "textbook-example",
+    "sourceId": "long-2020-4",
+    "printedPages": [
+      50,
+      62
+    ],
+    "pdfPages": [
+      60,
+      72
+    ],
+    "itemId": "§2.2 练习2.2 题3/4/10、例2.9、例2.17",
+    "note": "以教材为主，未找到对应原始课件"
+  },
+  "conditions": [
+    {
+      "id": "cond-policy-parameters",
+      "label": "保单收费与赔付规则",
+      "text": "每张保单收取保费 350 元；若客户不幸死亡则赔偿 250,000 元，平安生存则不赔付。"
+    },
+    {
+      "id": "cond-mortality-rate",
+      "label": "死亡与生存概率",
+      "text": "18 岁男青年死亡率为 p = 0.001064，生存概率为 1 - p = 0.998936。"
+    },
+    {
+      "id": "cond-rv-net-profit",
+      "label": "净收益随机变量",
+      "text": "公司净收益 X 在生存时为 +350 元，在死亡时为 350 - 250000 = -249650 元。"
+    },
+    {
+      "id": "cond-chebyshev-ineq",
+      "label": "切比雪夫不等式前提",
+      "text": "随机变量 X 的二阶矩与方差 D(X) = \\sigma^2 存在且有限，对任意 \\epsilon > 0 满足 P(|X - E(X)| >= \\epsilon) <= D(X)/\\epsilon^2。"
+    },
+    {
+      "id": "cond-finite-expectation",
+      "label": "期望存在的前提",
+      "text": "使用有限期望的运算时，要求 E(|X|)<\\infty；使用函数期望时要求 E(|g(X)|)<\\infty。"
+    }
+  ],
+  "symbols": [
+    {
+      "id": "X",
+      "tex": "X",
+      "meaning": "寿险保单的净收益（元）",
+      "scope": "练习2.2题3"
+    },
+    {
+      "id": "EX",
+      "tex": "E(X)",
+      "meaning": "X 的数学期望（长期平均水平）",
+      "scope": "§2.2"
+    },
+    {
+      "id": "DX",
+      "tex": "D(X)",
+      "meaning": "X 的方差（偏离均值的离差平方期望）",
+      "scope": "§2.2"
+    },
+    {
+      "id": "sigma",
+      "tex": "\\sigma",
+      "meaning": "X 的标准差 \\sqrt{D(X)}",
+      "scope": "§2.2"
+    },
+    {
+      "id": "epsilon",
+      "tex": "\\epsilon",
+      "meaning": "切比雪夫不等式中的正偏差门槛",
+      "scope": "定理2.3"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f-expectation-sum",
+      "tex": "E(X) = \\sum_{i} x_i p_i = 350\\times(1 - p) + (-249650)\\times p = 84",
+      "symbolRefs": [
+        "EX",
+        "X"
+      ],
+      "conditionRefs": [
+        "cond-policy-parameters",
+        "cond-mortality-rate",
+        "cond-rv-net-profit",
+        "cond-finite-expectation"
+      ],
+      "role": "calculation"
+    },
+    {
+      "id": "f-function-exp",
+      "tex": "E[g(X)] = \\sum_i g(x_i)p_i,\\quad E[|g(X)|]<\\infty",
+      "symbolRefs": [
+        "EX",
+        "X"
+      ],
+      "conditionRefs": [
+        "cond-rv-net-profit",
+        "cond-finite-expectation"
+      ],
+      "role": "theorem"
+    },
+    {
+      "id": "f-variance-formula",
+      "tex": "D(X) = E[(X - E(X))^2] = E(X^2) - [E(X)]^2",
+      "symbolRefs": [
+        "DX",
+        "EX",
+        "X"
+      ],
+      "conditionRefs": [
+        "cond-rv-net-profit",
+        "cond-chebyshev-ineq"
+      ],
+      "role": "definition"
+    },
+    {
+      "id": "f-chebyshev",
+      "tex": "P(|X - E(X)| \\ge \\epsilon) \\le \\frac{D(X)}{\\epsilon^2}",
+      "symbolRefs": [
+        "EX",
+        "DX",
+        "X",
+        "epsilon"
+      ],
+      "conditionRefs": [
+        "cond-chebyshev-ineq"
+      ],
+      "role": "theorem"
+    }
+  ],
+  "model": {
+    "kind": "discrete-expectation-variance-and-bound",
+    "inputs": {
+      "premium": 350,
+      "payout": 250000,
+      "deathRate": 0.001064,
+      "expectedProfit": 84,
+      "stdDev": 8150.41
+    },
+    "fixed": [
+      "保费 350 与理赔 250000",
+      "期望有限时线性性成立，不要求独立"
+    ],
+    "invariants": [
+      "方差始终非负",
+      "切比雪夫不等式对任意二阶矩存在的分布均成立"
+    ]
+  },
+  "states": [
+    {
+      "id": "state-discrete-probs",
+      "focus": "two-outcomes",
+      "desc": "高概率赚 350，极低概率赔 249650"
+    },
+    {
+      "id": "state-balance-center",
+      "focus": "expectation-84",
+      "desc": "加权天平平衡点在 84 元"
+    },
+    {
+      "id": "state-variance-spread",
+      "focus": "dispersion-std",
+      "desc": "离差平方期望高达 6643 万，标准差 8150 元"
+    },
+    {
+      "id": "state-chebyshev-tail",
+      "focus": "bounded-tail",
+      "desc": "三倍标准差外概率被限制在 1/9 之下"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-expectation-definition",
+      "label": "加权平均定中枢",
+      "question": "公司可能赚 350 也可能赔 249650，能直接简单平均吗？",
+      "conditionRefs": [
+        "cond-policy-parameters",
+        "cond-mortality-rate",
+        "cond-rv-net-profit",
+        "cond-finite-expectation"
+      ],
+      "fromState": "state-discrete-probs",
+      "toState": "state-balance-center",
+      "persistentObject": "概率加权平均值 E(X)",
+      "explanation": "不能简单平均，必须乘以各自发生的客观概率。350 乘以 99.8936% 加上 -249650 乘以 0.1064%，精确等于 84 元。",
+      "formulaId": "f-expectation-sum",
+      "why": "根据定义2.6，期望是概率测度下的分布重心，代表大量独立重复承保时的每单平均收益。",
+      "result": "算得保单的期望价值为 84 元。"
+    },
+    {
+      "id": "step-function-expectation",
+      "label": "求函数期望无需复合分布",
+      "question": "求 X^2 的期望时，需要先把 X^2 的概率分布函数推导出来吗？",
+      "conditionRefs": [
+        "cond-mortality-rate",
+        "cond-rv-net-profit",
+        "cond-finite-expectation"
+      ],
+      "fromState": "state-balance-center",
+      "toState": "state-variance-spread",
+      "persistentObject": "函数值 g(x) 与原概率乘积之和",
+      "explanation": "根据定理2.1，求 g(X) 期望直接用 \\sum g(x_i) p_i。算得 E(X^2) 约为 66437185，远大于 [E(X)]^2 = 84^2 = 7056。",
+      "formulaId": "f-function-exp",
+      "why": "非线性函数下 E[g(X)] 与 g(E[X]) 不等，但期望公式可直接作用于原概率空间。",
+      "result": "求得二阶原点矩 E(X^2) 约为 6643.7 万元^2。"
+    },
+    {
+      "id": "step-variance-calc",
+      "label": "离差平方衡量波动",
+      "question": "公司期望每单赚 84 元，但遇到出险会有巨额赔付，怎样量化这种偏离均值的剧烈程度？",
+      "conditionRefs": [
+        "cond-rv-net-profit"
+      ],
+      "fromState": "state-variance-spread",
+      "toState": "state-variance-spread",
+      "persistentObject": "中心化离差平方期望 D(X)",
+      "explanation": "方差定义为 E[(X - E(X))^2] = E(X^2) - [E(X)]^2。减去 7056 后方差仍高达 6643 万元^2，标准差约为 8150 元。",
+      "formulaId": "f-variance-formula",
+      "why": "方差去掉了正负偏差相消的缺陷，度量了随机变量在均值附近的离散离差。",
+      "result": "算得标准差为 8150 元，表明单张保单波动风险极大。"
+    },
+    {
+      "id": "step-chebyshev-limit",
+      "label": "切比雪夫锁定极端概率",
+      "question": "在未知分布具体形状时，能保证偏离均值超过 3 倍标准差的概率不大吗？",
+      "conditionRefs": [
+        "cond-chebyshev-ineq"
+      ],
+      "fromState": "state-variance-spread",
+      "toState": "state-chebyshev-tail",
+      "persistentObject": "对称区间外部的概率上界",
+      "explanation": "由切比雪夫不等式，偏离均值超过 3\\sigma 的概率 P(|X - \\mu| >= 3\\sigma) <= 1/3^2 = 1/9 ≈ 11.1%。",
+      "formulaId": "f-chebyshev",
+      "why": "切比雪夫不等式是仅凭一阶矩与二阶矩就能锁死尾部极端风险的通用数学工具。",
+      "result": "确立了区间 (\\mu - 3\\sigma, \\mu + 3\\sigma) 内概率至少有 88.9% 的保守底线。"
+    }
+  ],
+  "formal": {
+    "kind": "definitions-and-theorems",
+    "conditionRefs": [
+      "cond-chebyshev-ineq"
+    ],
+    "statement": "数学期望 E(X) 在级数/积分绝对收敛时存在；期望具有线性性 E(aX+bY)=aE(X)+bE(Y)；二阶矩有限时，方差 D(X)=E(X^2)-[E(X)]^2 满足 D(aX+b)=a^2 D(X)；当 k>0 且标准差为正时，切比雪夫不等式给出 P(|X-E(X)|>=k\\sigma) <= 1/k^2。",
+    "reasoning": [
+      "最小均方误差性质：E[(X-c)^2] = D(X) + (E(X)-c)^2，当且仅当 c=E(X) 时均方误差达到极小值 D(X)。",
+      "切比雪夫不等式证明利用了示性函数放缩与积分/级数截断。"
+    ]
+  },
+  "visualRequirements": {
+    "studentStuckPoint": "误以为 D(aX+b) 里的常数项 b 仍会保留；把数学期望与最可能发生的众数取值混淆。",
+    "recommendedForm": "期望概率天平平衡图 + 均方误差抛物线极小值图 + 切比雪夫尾部概率对照带",
+    "dataAndLogic": "投资收益分布数据 R in [0.01..0.06]，E(R)=0.037，Var(R)=0.000201；展示 Y=10(1+R) 时的 E(Y)=10.37 与 Var(Y)=0.0201。",
+    "stepFocus": "第1步展示加权天平支点；第2步展示函数期望无需复合分布；第3步展示抛物线极小值点；第4步展示两翼对称尾部概率上界 1/k^2。",
+    "invariants": "随机变量概率分布守恒，平移操作不改变离差形状。",
+    "textOrProofOnly": "期望存在必须要求绝对收敛、以及切比雪夫不等式的积分截断证明必须保留在文字中。"
+  },
+  "practice": [
+    {
+      "id": "pr-2-2-investment-income-variance",
+      "title": "投资收益率期望与总收入方差计算",
+      "source": {
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          62
+        ],
+        "pdfPages": [
+          72
+        ],
+        "itemId": "练习2.2题4"
+      },
+      "prompt": "投资某项目收益率 R 分布为：1%(0.1), 2%(0.1), 3%(0.2), 4%(0.3), 5%(0.2), 6%(0.1)。投资 10 万元，到期总收入 Y = 10(1 + R) 万元。求预期总收入 E(Y) 与收入方差 D(Y)。",
+      "conditions": [
+        "投资额 10 万元，总收入 Y = 10 + 10R 万元。",
+        "收益率 R 的分布律已知，各概率之和为 1。"
+      ],
+      "symbols": [
+        {
+          "id": "R",
+          "tex": "R",
+          "meaning": "项目收益率"
+        },
+        {
+          "id": "Y",
+          "tex": "Y",
+          "meaning": "投资 10 万元的到期总收入（万元）"
+        },
+        {
+          "id": "EY",
+          "tex": "E(Y)",
+          "meaning": "总收入期望"
+        },
+        {
+          "id": "DY",
+          "tex": "D(Y)",
+          "meaning": "总收入方差"
+        }
+      ],
+      "goal": "求 E(R) 和 D(R)，再利用线性变换性质计算 E(Y) 和 D(Y)。",
+      "hint": "E(Y) = 10 + 10 E(R)；D(Y) = 10^2 D(R) = 100 D(R)。",
+      "options": [
+        {
+          "id": "opt-correct",
+          "tex": "E(Y) = 10.37 \\text{ 万元},\\quad D(Y) = 0.0201 \\text{ 万元}^2",
+          "feedback": "正确。E(R) = 0.037，E(Y) = 10(1+0.037) = 10.37 万元；D(R) = 0.000201，D(Y) = 100 × 0.000201 = 0.0201 万元^2。"
+        },
+        {
+          "id": "opt-wrong-scale",
+          "tex": "E(Y) = 10.37 \\text{ 万元},\\quad D(Y) = 0.201 \\text{ 万元}^2",
+          "feedback": "错误。方差缩放倍数是 a^2 = 10^2 = 100，不是 1000。"
+        },
+        {
+          "id": "opt-only-profit",
+          "tex": "E(Y) = 0.37 \\text{ 万元},\\quad D(Y) = 0.0201 \\text{ 万元}^2",
+          "feedback": "错误。0.37 万元是净利润 10R 的期望，漏掉了本金 10 万元。"
+        },
+        {
+          "id": "opt-no-scale",
+          "tex": "E(Y) = 10.37 \\text{ 万元},\\quad D(Y) = 0.000201 \\text{ 万元}^2",
+          "feedback": "错误。未对收益率方差乘以本金倍数的平方 100，单位不匹配。"
+        }
+      ],
+      "correctOptionId": "opt-correct",
+      "answer": "E(R) = 0.037，E(Y) = 10 + 10(0.037) = 10.37 万元；E(R^2) = 0.00157，D(R) = 0.00157 - 0.037^2 = 0.000201，D(Y) = 10^2 D(R) = 0.0201 万元^2。",
+      "check": "与教材印刷页 274 参考答案 10.37, 0.0201 完全一致。"
+    },
+    {
+      "id": "pr-2-2-transfer-chebyshev-tail",
+      "title": "未知分布的切比雪夫极端偏差概率估计",
+      "isTransfer": true,
+      "transferNote": "从具体分布的数值计算迁移到在分布未知时利用切比雪夫不等式对偏离均值的尾部概率进行保守估计。",
+      "source": {
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          62
+        ],
+        "pdfPages": [
+          72
+        ],
+        "itemId": "练习2.2题10的数值变式"
+      },
+      "prompt": "精密仪器指标 X 均值为 100，方差为 4（标准差为 2），分布未知。利用切比雪夫不等式估计该指标落在区间 (94, 106) 内的概率下界及偏离不少于 6 的概率上界。",
+      "conditions": [
+        "E(X) = 100，D(X) = 4，分布形式任意。"
+      ],
+      "symbols": [
+        {
+          "id": "X",
+          "tex": "X",
+          "meaning": "仪器指标"
+        },
+        {
+          "id": "sigma",
+          "tex": "\\sigma",
+          "meaning": "标准差 2"
+        }
+      ],
+      "goal": "由切比雪夫不等式计算 P(|X - 100| < 6) 的概率下界。",
+      "hint": "偏差门槛 \\epsilon = 6 = 3\\sigma，P(|X - \\mu| >= 3\\sigma) <= 1/3^2 = 1/9。",
+      "options": [
+        {
+          "id": "opt-correct",
+          "tex": "区间内至少 \\frac{8}{9} \\approx 88.9\\%,\\quad 偏离至多 \\frac{1}{9} \\approx 11.1\\%",
+          "feedback": "正确。\\epsilon = 6 = 3\\sigma，由切比雪夫不等式直接得出尾部至多 4/36 = 1/9，区间内至少 8/9。"
+        },
+        {
+          "id": "opt-normal-confuse",
+          "tex": "区间内至少 99.7\\%,\\quad 偏离至多 0.3\\%",
+          "feedback": "错误。这是正态分布特有的 3\\sigma 规则，题目未假设正态分布，只能用普适的切比雪夫界。"
+        },
+        {
+          "id": "opt-wrong-2sigma",
+          "tex": "区间内至少 \\frac{3}{4} = 75\\%,\\quad 偏离至多 \\frac{1}{4} = 25\\%",
+          "feedback": "错误。这是 \\epsilon = 2\\sigma = 4 时的界限，本题区间半宽为 6。"
+        },
+        {
+          "id": "opt-linear-bound",
+          "tex": "区间内至少 \\frac{5}{6} \\approx 83.3\\%,\\quad 偏离至多 \\frac{1}{6} \\approx 16.7\\%",
+          "feedback": "错误。切比雪夫不等式分母是 \\epsilon^2，不是一次方。"
+        }
+      ],
+      "correctOptionId": "opt-correct",
+      "answer": "令 \\epsilon = 6，P(|X - 100| >= 6) <= D(X)/6^2 = 4/36 = 1/9；区间 (94, 106) 内概率 P(|X - 100| < 6) >= 1 - 1/9 = 8/9 ≈ 88.89%。",
+      "check": "下界 88.9% 符合所有具有该一、二阶矩的分布特征，逻辑严密。"
+    }
+  ],
+  "workedSolutions": [
+    {
+      "id": "sol-2-2-life-insurance",
+      "source": {
+        "kind": "textbook-exercise",
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          61
+        ],
+        "pdfPages": [
+          71
+        ],
+        "itemId": "练习2.2 题3"
+      },
+      "prompt": "寿险保单在被保险人死亡时支付 250000 元，保费 350 元。18 岁男性死亡率为 0.001064。求对寿险公司而言该保单的期望价值及其实际统计含义。",
+      "variables": [
+        {
+          "tex": "X",
+          "meaning": "寿险公司的单单净收益（元）"
+        }
+      ],
+      "goal": "建立收益分布律，计算 E(X) 并阐述保险统计规律。",
+      "steps": [
+        {
+          "step": 1,
+          "action": "列出净收益分布：生存概率 0.998936 净赚 +350 元；死亡概率 0.001064 净赔 350 - 250000 = -249650 元",
+          "basis": "被保险人预先交纳 350 元保费，死亡时赔付 250000 元。"
+        },
+        {
+          "step": 2,
+          "action": "计算期望 E(X) = 350 - 250000 × 0.001064 = 350 - 266 = 84 元",
+          "basis": "根据离散型随机变量数学期望定义。"
+        },
+        {
+          "step": 3,
+          "action": "统计含义：单单收益具有离散两极性，但承保海量保单时平均利润以极大概率稳定在 84 元",
+          "basis": "大数定律保证了期望值是长期经营的确定性中枢。"
+        }
+      ],
+      "answer": "该保单对寿险公司的期望价值为 84 元。含义是：单张保单面临高额赔付波动，但在大量承保时，保费中的 266 元用于平抑平均理赔，84 元为期望毛利（不是每张保单的确定收益）。",
+      "check": "350 - 266 = 84，与教材印刷页 274 练习 2.2 题 3 答案完全一致。",
+      "commonMistakes": [
+        "出险时只算赔偿 250000 元，忘记被保险人已交纳 350 元保费。"
+      ]
+    }
+  ],
+  "reviewStatus": {
+    "source": "verified against long-2020-4 p.50-62 (PDF 60-72) and p.274 (PDF 284)",
+    "calculation": "verified",
+    "rendering": "not-implemented",
+    "browser": "not-tested",
+    "learningEffect": "not-tested"
+  }
+}

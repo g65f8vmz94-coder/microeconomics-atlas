@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "unitId": "probability.common-discrete-distributions",
+  "sectionId": "2.3",
+  "knowledgeId": "probability.common-discrete-distributions",
+  "title": "常用的离散型分布",
+  "shortTitle": "常用离散分布",
+  "objective": "掌握两点分布、二项分布、泊松分布、几何分布与超几何分布的定义、分布律、数字特征及应用背景，深刻理解泊松定理的近似原理与几何分布的无记忆性。",
+  "centralQuestion": "现实中千差万别的离散计数问题（次品数、首中等待、稀有事故发生数），如何抽象为标准分布模型？",
+  "conditions": [
+    {
+      "id": "cond-bernoulli-trials",
+      "label": "伯努利试验序列",
+      "text": "试验只有两种可能对立结果 A 与 \\bar{A}，每次试验 P(A)=p 保持不变且试验相互独立。"
+    },
+    {
+      "id": "cond-rare-events",
+      "label": "稀有事件大样本条件",
+      "text": "试验次数 n 充分大，单次发生概率 p 很小，且乘积 np \\to  \\lambda (常数 > 0)。"
+    },
+    {
+      "id": "cond-memoryless-discrete",
+      "label": "离散无记忆性条件",
+      "text": "对任意正整数 m, n，条件概率满足 P(X > m+n | X > m) = P(X > n)。"
+    },
+    {
+      "id": "cond-sampling-ratio",
+      "label": "不放回大总体条件",
+      "text": "从 N 件中等可能、不放回抽 n 件，其中 M 件为目标类。超几何分布是精确模型；固定 n、N 趋于无穷且 M/N 趋于 p 时趋近二项分布。抽样比小只是近似的经验线索，不是误差保证。"
+    },
+    {
+      "id": "cond-poisson-parameter",
+      "label": "泊松参数与取值",
+      "text": "参数为正，随机变量取非负整数。",
+      "symbolRefs": []
+    }
+  ],
+  "symbols": [
+    {
+      "id": "sym-n",
+      "meaning": "试验次数或抽取的样本总数",
+      "scope": "正整数",
+      "tex": "n"
+    },
+    {
+      "id": "sym-p",
+      "meaning": "单次伯努利试验中目标事件发生的概率",
+      "scope": "(0, 1)",
+      "tex": "p"
+    },
+    {
+      "id": "sym-lambda",
+      "meaning": "泊松分布参数，表示单位时间/空间内稀有事件发生的平均强度",
+      "scope": "\\lambda > 0",
+      "tex": "\\lambda"
+    },
+    {
+      "id": "sym-k",
+      "meaning": "目标事件发生的次数或首次成功的试验序号",
+      "scope": "非负整数或正整数",
+      "tex": "k"
+    },
+    {
+      "id": "sym-N",
+      "tex": "N",
+      "meaning": "总体件数",
+      "scope": "正整数"
+    },
+    {
+      "id": "sym-M",
+      "tex": "M",
+      "meaning": "总体中目标类件数",
+      "scope": "0≤M≤N"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "form-binomial-pmf",
+      "label": "二项分布律 B(n, p)",
+      "conditionRefs": [
+        "cond-bernoulli-trials"
+      ],
+      "symbolRefs": [
+        "sym-n",
+        "sym-p",
+        "sym-k"
+      ],
+      "tex": "P(X = k) = C_n^k p^k (1-p)^{n-k}, \\quad k = 0, 1, \\dots, n"
+    },
+    {
+      "id": "form-poisson-pmf",
+      "label": "泊松分布律 P(\\lambda)",
+      "conditionRefs": [
+        "cond-poisson-parameter"
+      ],
+      "symbolRefs": [
+        "sym-lambda",
+        "sym-k"
+      ],
+      "tex": "P(X = k) = \\frac{\\lambda^k}{k!} e^{-\\lambda}, \\quad k = 0, 1, 2, \\dots"
+    },
+    {
+      "id": "form-poisson-theorem",
+      "label": "泊松定理（二项分布极限）",
+      "conditionRefs": [
+        "cond-rare-events"
+      ],
+      "symbolRefs": [
+        "sym-n",
+        "sym-lambda",
+        "sym-k"
+      ],
+      "tex": "\\lim_{n \\to \\infty} C_n^k p_n^k (1-p_n)^{n-k} = \\frac{\\lambda^k}{k!} e^{-\\lambda}, \\quad (np_n \\to \\lambda)"
+    },
+    {
+      "id": "form-geometric-pmf",
+      "label": "几何分布律 G(p)",
+      "conditionRefs": [
+        "cond-bernoulli-trials"
+      ],
+      "symbolRefs": [
+        "sym-p",
+        "sym-k"
+      ],
+      "tex": "P(X = k) = (1-p)^{k-1} p, \\quad k = 1, 2, \\dots"
+    },
+    {
+      "id": "form-hypergeometric-pmf",
+      "label": "超几何分布律 H(N, M, n)",
+      "conditionRefs": [
+        "cond-sampling-ratio"
+      ],
+      "symbolRefs": [
+        "sym-n",
+        "sym-k",
+        "sym-N",
+        "sym-M"
+      ],
+      "tex": "P(X = k) = \\frac{C_M^k C_{N-M}^{n-k}}{C_N^n},\\quad \\max(0,n-N+M)\\le k\\le\\min(n,M)"
+    }
+  ],
+  "states": [
+    {
+      "id": "state-single-trial",
+      "label": "单次试验：0-1 两点分布"
+    },
+    {
+      "id": "state-repeated-trials",
+      "label": "独立重复：二项分布 B(n, p)"
+    },
+    {
+      "id": "state-wait-time",
+      "label": "等待首次发生：几何分布与无记忆性"
+    },
+    {
+      "id": "state-rare-limit",
+      "label": "稀有大样本：泊松分布与泊松定理"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-bernoulli-to-binomial",
+      "fromState": "state-single-trial",
+      "toState": "state-repeated-trials",
+      "label": "从单次 0-1 试验扩展到 n 次独立重复（二项分布）",
+      "question": "当单次试验只有成功（概率 p）与失败（概率 1-p）且独立重复 n 次时，恰好成功 k 次的概率为什么必然含有组合数 C_n^k？",
+      "explanation": "每次特定的成功/失败序列（例如前 k 次成功、后 n-k 次失败）根据独立性其概率均为 p^k (1-p)^{n-k}。在 n 次试验中选出 k 次成功的不同试验位置共有 C_n^k 种互不相容的方式，故总概率为各类互斥路径概率之和。",
+      "why": "利用了各次试验的独立性（概率相乘）以及事件互斥的可加性，组合数统计了'在不同时序发生'的等可能路径总数。",
+      "result": "确立了二项分布公式 P(X=k) = C_n^k p^k (1-p)^{n-k}，其均值为 np，方差为 np(1-p)。",
+      "conditionRefs": [
+        "cond-bernoulli-trials"
+      ],
+      "symbolRefs": [
+        "sym-n",
+        "sym-p",
+        "sym-k"
+      ],
+      "formulaId": "form-binomial-pmf"
+    },
+    {
+      "id": "step-hypergeometric-contrast",
+      "fromState": "state-repeated-trials",
+      "toState": "state-repeated-trials",
+      "label": "辨析抽取模式：有放回（二项）与不放回（超几何）的收敛",
+      "question": "从含 M 个次品的 N 个产品中不放回抽取 n 个，与有放回抽取有何区别？何时可以将超几何分布近似看作二项分布？",
+      "explanation": "不放回抽样中，每次抽出的次品概率随历史结果改变，样本间不独立，严格遵循超几何分布；当产品总体容量 N 极大且抽样比 n/N 很小（如小于 10%）时，每次抽取导致次品率的变化微乎其微，超几何分布极限收敛于二项分布 B(n, M/N)。",
+      "why": "利用有限总体到无限总体的极限过渡：当 N, M \\to  \\infty 且 M/N \\to  p 时，超几何概率比式经代数化简其极限严格等于 C_n^k p^k (1-p)^{n-k}。",
+      "result": "明确了放回与不放回的物理本质：小总体不放回必须用超几何，大总体低抽样比可用二项分布简化计算。",
+      "conditionRefs": [
+        "cond-sampling-ratio"
+      ],
+      "symbolRefs": [
+        "sym-n",
+        "sym-k"
+      ],
+      "formulaId": "form-hypergeometric-pmf"
+    },
+    {
+      "id": "step-geometric-wait-memoryless",
+      "fromState": "state-repeated-trials",
+      "toState": "state-wait-time",
+      "label": "建模首次成功等待时间：几何分布与'永远如初'的无记忆性",
+      "question": "已失败 m 次后，再等待超过 n 次的概率，为什么与一开始等待超过 n 次的概率相同？",
+      "explanation": "首次在第 k 次成功意味着前 k-1 次全部失败且第 k 次成功，概率为 (1-p)^{k-1} p。由于每次试验独立且'无历史包袱'，条件概率 P(X > m+n | X > m) = P(X > m+n)/P(X > m) = (1-p)^{m+n}/(1-p)^m = (1-p)^n = P(X > n)。",
+      "why": "几何分布尾概率 P(X > k) = (1-p)^k 具有指数衰减性质，使得过去经历的 m 次失败对未来的试验结果不产生任何累积影响。",
+      "result": "P(X=k)=(1-p)^{k-1}p，E(X)=1/p。这里 X 取正整数，且 0<p<1；无记忆性描述尾概率。",
+      "conditionRefs": [
+        "cond-bernoulli-trials",
+        "cond-memoryless-discrete"
+      ],
+      "symbolRefs": [
+        "sym-p",
+        "sym-k"
+      ],
+      "formulaId": "form-geometric-pmf"
+    },
+    {
+      "id": "step-poisson-approximation",
+      "fromState": "state-repeated-trials",
+      "toState": "state-rare-limit",
+      "label": "稀有事件的大样本极限：从二项分布跨越到泊松分布",
+      "question": "当试验总次数 n 极其庞大（如几千上万次），而单次事故概率 p 极微小（如万分之几）时，如何摆脱巨大组合数 C_n^k 的计算困境？",
+      "explanation": "根据泊松定理，令 \\lambda = np 保持稳定，当 n \\to  \\infty, p \\to  0 时，二项分布展开项经泰勒极限处理，精确收敛到 (\\lambda^k / k!) e^{-\\lambda}。此时分布完全由单一参数 \\lambda 决定，且均值与方差奇迹般地同时等于 \\lambda。",
+      "why": "代数推导中利用了极限 (1 - \\lambda/n)^n \\to  e^{-\\lambda} 以及阶乘项比值的渐近性质，将离散复合阶乘简化为指数衰减项与泊松幂级数。",
+      "result": "掌握泊松分布 P(X=k) = (\\lambda^k / k!) e^{-\\lambda} 及泊松定理，建立起工业质检、事故统计中稀有事件的标准分析工具。",
+      "conditionRefs": [
+        "cond-rare-events"
+      ],
+      "symbolRefs": [
+        "sym-n",
+        "sym-lambda",
+        "sym-k"
+      ],
+      "formulaId": "form-poisson-theorem"
+    }
+  ],
+  "practice": [
+    {
+      "id": "pr-2-3-binomial-poisson-approx",
+      "prompt": "【教材练习 2.3 题 8 改编】某计算机硬件工厂生产某种型号微型芯片，每块芯片有 0.1% 的概率为次品，各芯片质量相互独立。现抽取 1000 块芯片，求其中'至少有两块是次品'的概率。若分别用二项分布精确式与泊松近似计算，下列说法正确的是：",
+      "options": [
+        {
+          "id": "opt-A",
+          "text": "二项分布精确模型下 X \\sim  B(1000, 0.001)；泊松近似参数 \\lambda = np = 1，泊松近似值为 1 - 2 e^{-1} \\approx 0.26424",
+          "feedback": "正确！总数 n=1000，p=0.001，\\lambda = np = 1。至少两件次品概率 P(X >= 2) = 1 - P(X=0) - P(X=1) = 1 - e^{-1} - 1*e^{-1} = 1 - 2/e \\approx 0.2642411，与二项分布精确值 1 - 0.999^1000 - 1000*0.001*0.999^999 极其接近。"
+        },
+        {
+          "id": "opt-B",
+          "text": "泊松近似参数应为 \\lambda = 1000 * (1 - 0.001) = 999，计算结果接近 0",
+          "feedback": "错误！泊松分布近似的是'稀有事件'（即次品出现，p很小），参数 \\lambda = np = 1，而不是合格品总数。"
+        },
+        {
+          "id": "opt-C",
+          "text": "由于 n=1000 很大，'至少两件次品'的对立面只需排除 X=0，得到 1 - e^{-1} \\approx 0.632",
+          "feedback": "错误！'至少两件'即 X >= 2，其对立面包含 X=0 和 X=1 两个点，漏扣了恰好 1 件次品的概率。"
+        },
+        {
+          "id": "opt-D",
+          "text": "泊松定理要求 n \\to  \\infty，在有限样本 n=1000 下绝对误差超过 0.1，无法作为工程近似",
+          "feedback": "错误！当 n=1000, p=0.001 时，泊松近似误差处于 10^{-4} 甚至更小量级，非常适合工程计算。"
+        }
+      ],
+      "correctOptionId": "opt-A",
+      "isTransfer": false,
+      "answer": "二项精确分布为 X \\sim  B(1000, 0.001)，对立事件为 {X=0} 与 {X=1}。泊松定理条件满足（n=1000 充分大，p=0.001 极小），取 \\lambda = np = 1。故 P(X >= 2) = 1 - P(X=0) - P(X=1) \\approx 1 - e^{-1} - 1*e^{-1} = 1 - 2/e \\approx 0.26424。",
+      "title": "二项分布与泊松近似",
+      "source": {
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          70
+        ],
+        "pdfPages": [
+          80
+        ],
+        "itemId": "练习2.3题8 · 原题数据，改为选择题"
+      }
+    },
+    {
+      "id": "pr-2-3-transfer-hypergeom-vs-binom",
+      "prompt": "【迁移检验题：模型选型与方差修正】某质检库中共有 10,000 件产品，其中包含 500 件次品。现从中随机抽取 50 件进行不放回抽样检测，记次品数为 X。下列关于该场景模型选型与方差特性的分析，哪一项最为准确？",
+      "options": [
+        {
+          "id": "opt-A",
+          "text": "严格模型为超几何分布 H(10000, 500, 50)；因抽样比 n/N = 50/10000 = 0.5% < 10%，可用二项分布 B(50, 0.05) 高精度近似，且超几何方差略小于二项方差",
+          "feedback": "正确！超几何分布方差为 Var_H(X) = n p (1-p) * (N-n)/(N-1)。由于 (N-n)/(N-1) < 1（称为有限总体修正系数），不放回抽样的方差严格小于二项分布方差；当抽样比仅 0.5% 时，修正系数约为 0.995，二项近似非常精确。"
+        },
+        {
+          "id": "opt-B",
+          "text": "因为是不放回抽样，无论总体容量多大，都绝不能用二项分布近似，必须强行计算组合数",
+          "feedback": "错误！当 N 极大且抽样比极低时，每次取走一件产品对剩余次品率的扰动在数值上完全可以忽略，大样本二项近似是概率统计标准方法。"
+        },
+        {
+          "id": "opt-C",
+          "text": "超几何分布与二项分布不仅均值相等（都是 np = 2.5），其方差在任何总体容量下也严格相等",
+          "feedback": "错误！超几何分布的方差包含有限总体修正因子 (N-n)/(N-1) < 1，只有在 N \\to  \\infty 时两者方差才极限一致。"
+        },
+        {
+          "id": "opt-D",
+          "text": "由于抽样件数 n=50 较小，应该使用参数 \\lambda = 2.5 的泊松分布作为第一基础模型，不能使用二项分布",
+          "feedback": "错误！基础的第一层真实物理模型是不放回的超几何分布，放回/大总体对应二项分布；泊松分布是当 p 趋于 0 时的二级近似。"
+        }
+      ],
+      "correctOptionId": "opt-A",
+      "isTransfer": true,
+      "answer": "抽样场景为有限总体不放回抽样，真实分布为超几何分布。但在总体 N=10000 极大、抽样比 n/N = 0.005 极小的背景下，条件转移满足大总体近似定理。利用二项分布 B(50, 0.05) 可替代计算，其数学期望同为 np = 2.5，超几何方差由于不放回信息更新略微低于二项方差（乘以修正因子 (N-n)/(N-1)）。",
+      "title": "不放回抽样的模型",
+      "source": {
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          69
+        ],
+        "pdfPages": [
+          79
+        ],
+        "itemId": "超几何与二项比较：自拟数值题"
+      }
+    }
+  ],
+  "workedSolutions": [
+    {
+      "id": "sol-2-3-instrument-test-binomial",
+      "source": {
+        "kind": "textbook-exercise",
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          69
+        ],
+        "pdfPages": [
+          79
+        ],
+        "itemId": "练习2.3 题3"
+      },
+      "prompt": "某工厂生产的每台仪器以概率 0.7 可直接出厂，以概率 0.3 需进一步调试；经调试后以概率 0.8 可出厂，以概率 0.2 不合格不能出厂。现该厂独立生产 n (n >= 2) 台仪器。试求：(1) 能出厂的仪器数 X 的概率分布；(2) n 台仪器能全部出厂的概率；(3) 至少有两台仪器不能出厂的概率；(4) 不能出厂的仪器数 Y 的数学期望和方差。",
+      "variables": [
+        {
+          "tex": "X",
+          "meaning": "生产的 n 台仪器中最终能出厂的仪器数"
+        },
+        {
+          "tex": "Y",
+          "meaning": "生产的 n 台仪器中不能出厂的仪器数 (Y = n - X)"
+        },
+        {
+          "tex": "p",
+          "meaning": "单台仪器经生产或调试后最终合格出厂的综合概率"
+        }
+      ],
+      "goal": "利用全概率公式确定单件合格率，进而建立 n 重伯努利二项分布模型，计算极端尾概率与数字特征。",
+      "steps": [
+        {
+          "title": "第一步：求单台仪器最终能出厂的综合概率 p",
+          "content": "设事件 A 为'单台仪器最终能出厂'，B 为'该仪器可直接出厂'。由全概率公式：\nP(A) = P(B) P(A|B) + P(B_bar) P(A|B_bar) = 0.7 \\times 1 + 0.3 \\times 0.8 = 0.7 + 0.24 = 0.94。\n单台仪器不能出厂的概率为 q = 1 - p = 1 - 0.94 = 0.06。"
+        },
+        {
+          "title": "第二步：确定能出厂仪器数 X 的分布律及全部出厂概率",
+          "content": "由于各台仪器生产及调试过程相互独立，能出厂的仪器数 X 服从二项分布 X \\sim  B(n, 0.94)。\n(1) X 的分布律为：\nP(X = k) = C_n^k (0.94)^k (0.06)^{n-k}, \\quad k = 0, 1, 2, \\dots, n。\n(2) n 台仪器全部出厂即 X = n，代入得：\nP(X = n) = C_n^n (0.94)^n (0.06)^0 = (0.94)^n。"
+        },
+        {
+          "title": "第三步：计算至少有两台仪器不能出厂的概率",
+          "content": "设不能出厂的仪器数为 Y = n - X，则 Y \\sim  B(n, 0.06)。'至少有两台不能出厂'即事件 {Y >= 2}。\n考虑其对立事件 {Y = 0} 与 {Y = 1}：\nP(Y = 0) = (0.94)^n\nP(Y = 1) = C_n^1 (0.06)^1 (0.94)^{n-1} = 0.06 n (0.94)^{n-1}。\n因此所求概率为：\nP(Y >= 2) = 1 - P(Y = 0) - P(Y = 1) = 1 - (0.94)^n - 0.06 n (0.94)^{n-1}。"
+        },
+        {
+          "title": "第四步：求不能出厂仪器数 Y 的期望和方差",
+          "content": "由于 Y 服从二项分布 Y \\sim  B(n, 0.06)，直接应用二项分布数字特征公式：\nE(Y) = n q = 0.06 n，\nVar(Y) = n q (1 - q) = n \\times 0.06 \\times 0.94 = 0.0564 n。"
+        }
+      ],
+      "answer": "(1) X 的分布律为 P(X=k) = C_n^k (0.94)^k (0.06)^{n-k} (k=0,1,...,n)；\n(2) 全部出厂概率为 (0.94)^n；\n(3) 至少两台不能出厂概率为 1 - (0.94)^n - 0.06 n (0.94)^{n-1}；\n(4) E(Y) = 0.06 n, Var(Y) = 0.0564 n。",
+      "check": "当 n=2 时，不能出厂至少两台即两台都不合格，概率为 (0.06)^2 = 0.0036。代入公式 1 - 0.94^2 - 0.12*0.94 = 1 - 0.8836 - 0.1128 = 0.0036，严格吻合教材参考答案（印刷页 274）。",
+      "commonMistakes": "容易忽视第一阶段 0.3 调试仪器中还有 80% 可出厂，误把合格率直接算作 0.7；或在计算至少两台不能出厂时遗漏 Y=1 的对立项。"
+    }
+  ],
+  "source": {
+    "kind": "textbook-section",
+    "sourceId": "long-2020-4",
+    "printedPages": [
+      63,
+      69
+    ],
+    "pdfPages": [
+      73,
+      79
+    ],
+    "itemId": "§2.3",
+    "note": "课件对应位置见课程目录。"
+  }
+}

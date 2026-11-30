@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "unitId": "probability.functions-of-random-variable",
+  "sectionId": "2.5",
+  "knowledgeId": "probability.functions-of-random-variable",
+  "title": "随机变量函数的分布",
+  "shortTitle": "随机变量函数分布",
+  "objective": "掌握离散型随机变量函数分布律的合并法则；熟练掌握连续型随机变量函数求分布的通用分布函数法（CDF 逆像积分法）；深刻理解并应用严格单调可导变换的公式法与分段非单调变换（如平方变换）的求导技巧。 补充掌握对数正态密度、任意实数阶矩及参数辨析。",
+  "centralQuestion": "当已知输入随机变量 X 的统计规律时，经过确定性物理或数学函数 Y = g(X) 变换后，输出变量 Y 的概率密度与分布函数如何推导？",
+  "conditions": [
+    {
+      "id": "cond-discrete-mapping",
+      "label": "离散多对一映射条件",
+      "text": "随机变量 X 仅取可列个离散值，函数 g(x) 确定，可能有多个不同的 x_k 映射到同一个 y 值。"
+    },
+    {
+      "id": "cond-strict-monotone-diff",
+      "label": "严格单调可导条件",
+      "text": "函数 g(x) 在 X 的可能取值区间上处处严格单调增（或单调减），且导数连续非零，存在光滑反函数 h(y) = g^{-1}(y)。"
+    },
+    {
+      "id": "cond-piecewise-monotone",
+      "label": "分段非单调条件",
+      "text": "函数 g(x) 在全局非单调（如二次函数 g(x) = x^2），但可划分为有限个严格单调子区间，需通过累积分布逆像区间分解求解。"
+    },
+    {
+      "id": "cond-lognormal-transform",
+      "label": "对数正态指数变换条件",
+      "text": "设随机变量 Y \\sim N(\\mu, \\sigma^2)（\\mu \\in \\mathbb{R}, \\sigma > 0），定义 X = e^Y。则 X 为严格正值随机变量（X > 0），且 \\ln X 服从正态分布 N(\\mu, \\sigma^2)。注意 \\mu 与 \\sigma^2 是 \\ln X 的均值与方差，而非 X 的均值与方差。"
+    },
+    {
+      "id": "cond-cdf-measurable",
+      "label": "分布函数法的条件",
+      "text": "g 为可测函数。用密度积分时 X 需有密度；由分布函数求 Y 的密度时要求其分布绝对连续。",
+      "symbolRefs": []
+    }
+  ],
+  "symbols": [
+    {
+      "id": "sym-g",
+      "meaning": "随机变量间的确定性变换函数，Y = g(X)",
+      "scope": "实函数",
+      "tex": "g(x)"
+    },
+    {
+      "id": "sym-h",
+      "meaning": "单调函数 g(x) 的反函数，即 x = h(y) = g^{-1}(y)",
+      "scope": "实函数",
+      "tex": "h(y)"
+    },
+    {
+      "id": "sym-FY",
+      "meaning": "因变量随机变量 Y 的累积分布函数",
+      "scope": "[0, 1]",
+      "tex": "F_Y(y)"
+    },
+    {
+      "id": "sym-fY",
+      "meaning": "连续型因变量随机变量 Y 的概率密度函数",
+      "scope": "非负实数",
+      "tex": "f_Y(y)"
+    },
+    {
+      "id": "sym-lognormal-x",
+      "meaning": "对数正态随机变量 X = e^Y（其中 Y = \\ln X \\sim N(\\mu, \\sigma^2)）",
+      "scope": "(0, \\infty)",
+      "tex": "X = e^Y"
+    },
+    {
+      "id": "sym-lognormal-y",
+      "tex": "Y=\\ln X",
+      "meaning": "本段的正态变量；Y为变换前的变量，X为指数变换后的变量",
+      "scope": "对数正态部分"
+    },
+    {
+      "id": "sym-lognormal-parameters",
+      "tex": "\\mu,\\sigma^2",
+      "meaning": "ln X的均值与方差；σ>0",
+      "scope": "对数正态部分"
+    },
+    {
+      "id": "sym-lognormal-moment-order",
+      "tex": "k",
+      "meaning": "矩的阶数，任意有限实数",
+      "scope": "对数正态矩公式"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "form-cdf-method-universal",
+      "label": "分布函数通用法则（CDF 法）",
+      "conditionRefs": [
+        "cond-cdf-measurable"
+      ],
+      "symbolRefs": [
+        "sym-g",
+        "sym-FY",
+        "sym-fY"
+      ],
+      "tex": "F_Y(y)=P(g(X)\\le y)"
+    },
+    {
+      "id": "form-monotone-pdf-formula",
+      "label": "严格单调变换概率密度公式",
+      "conditionRefs": [
+        "cond-strict-monotone-diff"
+      ],
+      "symbolRefs": [
+        "sym-h",
+        "sym-fY"
+      ],
+      "tex": "f_Y(y) = f_X(h(y)) |h'(y)| \\quad (\\alpha < y < \\beta)"
+    },
+    {
+      "id": "form-linear-transform-pdf",
+      "label": "线性尺度平移密度变换",
+      "conditionRefs": [
+        "cond-strict-monotone-diff"
+      ],
+      "symbolRefs": [
+        "sym-fY"
+      ],
+      "tex": "f_Y(y) = \\frac{1}{|a|} f_X\\left(\\frac{y-b}{a}\\right) \\quad (Y = aX + b, a \\ne 0)"
+    },
+    {
+      "id": "form-square-transform-pdf",
+      "label": "二次平方非单调变换密度公式",
+      "conditionRefs": [
+        "cond-piecewise-monotone"
+      ],
+      "symbolRefs": [
+        "sym-fY"
+      ],
+      "tex": "f_Y(y)=\\begin{cases}\\dfrac{f_X(\\sqrt{y})+f_X(-\\sqrt{y})}{2\\sqrt{y}},& y>0,\\\\0,& y\\le0.\\end{cases}"
+    },
+    {
+      "id": "form-lognormal-pdf",
+      "label": "对数正态分布概率密度函数",
+      "conditionRefs": [
+        "cond-lognormal-transform",
+        "cond-strict-monotone-diff"
+      ],
+      "symbolRefs": [
+        "sym-lognormal-x",
+        "sym-lognormal-y",
+        "sym-lognormal-parameters"
+      ],
+      "tex": "f_X(x) = \\begin{cases} \\frac{1}{\\sqrt{2\\pi}\\sigma x} \\exp\\left( -\\frac{(\\ln x - \\mu)^2}{2\\sigma^2} \\right), & x > 0 \\\\ 0, & x \\le 0 \\end{cases}"
+    },
+    {
+      "id": "form-lognormal-moments",
+      "label": "对数正态分布的 k 阶矩与均值方差公式",
+      "conditionRefs": [
+        "cond-lognormal-transform"
+      ],
+      "symbolRefs": [
+        "sym-lognormal-x",
+        "sym-lognormal-parameters",
+        "sym-lognormal-moment-order"
+      ],
+      "tex": "\\begin{gathered}E(X^k)=e^{k\\mu+k^2\\sigma^2/2},\\quad k\\in\\mathbb R\\\\E(X)=e^{\\mu+\\sigma^2/2}\\\\\\operatorname{Var}(X)=e^{2\\mu+\\sigma^2}(e^{\\sigma^2}-1)\\end{gathered}"
+    },
+    {
+      "id": "form-lognormal-mean-comparison",
+      "label": "指数期望与期望的指数之比",
+      "tex": "\\frac{E(e^Y)}{e^{E(Y)}}=e^{\\sigma^2/2}>1",
+      "conditionRefs": [
+        "cond-lognormal-transform"
+      ],
+      "symbolRefs": [
+        "sym-lognormal-y",
+        "sym-lognormal-parameters"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "state-discrete-merge",
+      "label": "离散归并：原像映射与同值概率合并"
+    },
+    {
+      "id": "state-cdf-integral-region",
+      "label": "连续根本法：分布函数逆像不等式求解"
+    },
+    {
+      "id": "state-monotone-stretch",
+      "label": "单调公式法：反函数代入与微分拉伸校正"
+    },
+    {
+      "id": "state-piecewise-branch",
+      "label": "分段多分枝：对称双侧展开与求导"
+    },
+    {
+      "id": "state-lognormal-exp",
+      "label": "指数单调映射：从正态母体到乘性偏态分布"
+    },
+    {
+      "id": "state-lognormal-moments",
+      "label": "同一正态变量，通过配方求矩；k为任意有限实数"
+    },
+    {
+      "id": "state-lognormal-parameter-meaning",
+      "label": "区分ln X的参数与X的均值、方差；μ固定、σ>0"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-discrete-mapping-merge",
+      "fromState": "state-discrete-merge",
+      "toState": "state-discrete-merge",
+      "label": "离散型随机变量函数：原像查找与同值合并",
+      "question": "已知离散型变量 X 的概率分布律，当函数 Y = g(X) 存在多对一映射时，Y 的分布律如何规范计算？",
+      "explanation": "将 X 的每个可能取值 x_k 分别代入计算出 y_k = g(x_k)。如果若干个不同的取值点对应相同的输出值 y，则由互斥事件的可加性，将这些输入点的概率累加合并：P(Y = y) = \\sum_{g(x_k) = y} P(X = x_k)。",
+      "why": "事件 {Y = y} 在样本空间中的等价原像是 \\bigcup_{g(x_k) = y} {X = x_k}，互斥集合的并集概率等于各子事件概率之和。",
+      "result": "掌握离散型变量函数分布求法：代入、去重、同值项概率合并。",
+      "conditionRefs": [
+        "cond-discrete-mapping"
+      ],
+      "symbolRefs": [
+        "sym-g"
+      ],
+      "formulaId": "form-cdf-method-universal"
+    },
+    {
+      "id": "step-cdf-method-universal",
+      "fromState": "state-discrete-merge",
+      "toState": "state-cdf-integral-region",
+      "label": "分布函数法（CDF 法）：连续型随机变量函数求分布的通用根本法则",
+      "question": "面对任何形式的连续随机变量函数 Y = g(X)，为什么求累积分布函数 F_Y(y) 是最安全、不易出错的根本出发点？",
+      "explanation": "根据定义，F_Y(y) = P(Y <= y) = P(g(X) <= y)。解关于 x 的不等式 g(x) <= y，将 Y 的取值事件转化为 X 落在某一几何区域 D_y 中的概率：F_Y(y) = \\int_{D_y} f_X(x) dx。最后对 y 求导即得密度 f_Y(y) = F'_Y(y)。",
+      "why": "无需假设 g(x) 处处单调或处处可逆，通过直接刻画不等式集合的几何形态，能彻底规避反函数多解和积分边界倒错问题。",
+      "result": "确立求连续函数分布的万能两步法：第一步求 CDF 不等式积分，第二步对分布函数求导得 PDF。",
+      "conditionRefs": [],
+      "symbolRefs": [
+        "sym-g",
+        "sym-FY",
+        "sym-fY"
+      ],
+      "formulaId": "form-cdf-method-universal"
+    },
+    {
+      "id": "step-monotone-derivative-formula",
+      "fromState": "state-cdf-integral-region",
+      "toState": "state-monotone-stretch",
+      "label": "严格单调可导变换公式：为什么反函数导数必须加绝对值 |h'(y)|？",
+      "question": "当 y = g(x) 处处严格单调且导数连续非零时，密度公式 f_Y(y) = f_X(h(y)) |h'(y)| 是如何推导出来的？绝对值号起到了什么关键作用？",
+      "explanation": "若 g 单调递增，F_Y(y) = P(X <= h(y)) = F_X(h(y))，求导得 f_Y(y) = f_X(h(y)) h'(y)（此时 h'(y) > 0）；若 g 单调递减，F_Y(y) = P(X >= h(y)) = 1 - F_X(h(y))，求导得 f_Y(y) = -f_X(h(y)) h'(y)。由于递减时 h'(y) < 0，故 -h'(y) = |h'(y)|。统一写为绝对值形式。",
+      "why": "微分几何视角下，|h'(y)| 即一维雅可比行列式（Jacobian），代表微元区间的尺度拉伸/压缩比例，保证概率微元守恒 f_Y(y)|dy| = f_X(x)|dx|。",
+      "result": "掌握单调变换公式 f_Y(y) = f_X(h(y)) |h'(y)|，尤其切勿遗漏 Y 的有效值域区间。",
+      "conditionRefs": [
+        "cond-strict-monotone-diff"
+      ],
+      "symbolRefs": [
+        "sym-h",
+        "sym-fY"
+      ],
+      "formulaId": "form-monotone-pdf-formula"
+    },
+    {
+      "id": "step-square-branch-differentiation",
+      "fromState": "state-monotone-stretch",
+      "toState": "state-piecewise-branch",
+      "label": "分段非单调变换：以二次平方变换 Y = X^2 为例的双分支解构",
+      "question": "当 Y = X^2 时，函数在 x=0 处改变单调性，不能直接套用单调公式，此时如何严格拆解为左右对称分支？",
+      "explanation": "当 y <= 0 时显然 F_Y(y) = 0；当 y > 0 时，不等式 X^2 <= y 等价于 -\\sqrt{y} <= X <= \\sqrt{y}。因此 F_Y(y) = F_X(\\sqrt{y}) - F_X(-\\sqrt{y})。利用复合函数链式法则对 y 求导：f_Y(y) = f_X(\\sqrt{y}) \\frac{1}{2\\sqrt{y}} - f_X(-\\sqrt{y}) \\left(-\\frac{1}{2\\sqrt{y}}\\right) = \\frac{1}{2\\sqrt{y}} [f_X(\\sqrt{y}) + f_X(-\\sqrt{y})]。",
+      "why": "应用了微积分的变限积分求导法则与链式法则，负号经下限求导负负得正，呈现对称分支相加。",
+      "result": "掌握平方变换的密度公式（公式 form-square-transform-pdf），并以此作为构造自由度为 1 的卡方分布 \\chi^2(1) 的理论基础。",
+      "conditionRefs": [
+        "cond-piecewise-monotone"
+      ],
+      "symbolRefs": [
+        "sym-FY",
+        "sym-fY"
+      ],
+      "formulaId": "form-square-transform-pdf"
+    },
+    {
+      "id": "step-lognormal-transform-moments",
+      "label": "指数变换：密度里的1/x",
+      "question": "为什么从正态变量变成对数正态变量后，密度中多了1/x？",
+      "explanation": "本段令 Y\\sim N(\\mu,\\sigma^2)，X=e^Y。X只取正数。对x>0，F_X(x)=P(Y≤\\ln x)，对x求导时反函数\\ln x贡献1/x；对x≤0，分布函数与可选密度值均为0。",
+      "why": "概率质量在对应区间内保持不变。微分关系dx=x dy说明局部长度改变，因此密度需乘反函数导数；有限区间的长度应使用指数端点差计算。",
+      "result": "得到带完整支持域的对数正态密度；μ、σ²仍属于\\ln X。",
+      "conditionRefs": [
+        "cond-lognormal-transform",
+        "cond-strict-monotone-diff"
+      ],
+      "symbolRefs": [
+        "sym-lognormal-x",
+        "sym-lognormal-y",
+        "sym-lognormal-parameters"
+      ],
+      "formulaId": "form-lognormal-pdf",
+      "fromState": "state-piecewise-branch",
+      "toState": "state-lognormal-exp"
+    },
+    {
+      "id": "step-lognormal-moments",
+      "label": "配方：把矩积分变成正态积分",
+      "question": "为什么配方后，剩余的积分恰好等于1？",
+      "explanation": "E(X^k)=E(e^{kY})。指数中ky与正态核合并后，中心从μ移到μ+kσ²，方差仍为σ²。提出常数\\exp(kμ+k²σ²/2)后，余下是一个完整正态密度在实轴上的积分。",
+      "why": "对任意有限实数k，移位后的均值仍有限、方差仍为正；该正态密度全轴积分为1。因此负数阶和非整数阶也适用。",
+      "result": "E(X^k)=\\exp(k\\mu+k^2\\sigma^2/2)。依次取k=1、2即可求均值和方差。",
+      "conditionRefs": [
+        "cond-lognormal-transform"
+      ],
+      "symbolRefs": [
+        "sym-lognormal-x",
+        "sym-lognormal-parameters",
+        "sym-lognormal-moment-order"
+      ],
+      "formulaId": "form-lognormal-moments",
+      "fromState": "state-lognormal-exp",
+      "toState": "state-lognormal-moments"
+    },
+    {
+      "id": "step-lognormal-parameter-meaning",
+      "label": "参数：先求均值，再做指数？",
+      "question": "为什么E(e^Y)大于e^{E(Y)}？",
+      "explanation": "本题E(Y)=μ。刚求得E(e^Y)=\\exp(μ+σ²/2)，而e^{E(Y)}=\\exp(μ)。两者比值为\\exp(σ²/2)>1；例如演示参数μ=0、σ=1时分别约1.6487与1。",
+      "why": "指数函数严格凸；本题Y为非退化正态变量，且其指数期望已由积分证为有限，满足严格Jensen不等式的条件。比较不同σ时须保持μ固定。",
+      "result": "不能把μ、σ²直接当成X的均值与方差；取期望和做非线性变换通常不能交换。",
+      "conditionRefs": [
+        "cond-lognormal-transform"
+      ],
+      "symbolRefs": [
+        "sym-lognormal-x",
+        "sym-lognormal-parameters"
+      ],
+      "formulaId": "form-lognormal-mean-comparison",
+      "fromState": "state-lognormal-moments",
+      "toState": "state-lognormal-parameter-meaning"
+    }
+  ],
+  "practice": [
+    {
+      "id": "pr-2-5-continuous-monotone",
+      "prompt": "【教材练习 2.5 题 4 改编】设随机变量 X 服从参数为 \\lambda 的指数分布 E(\\lambda)，密度函数为 f_X(x) = \\lambda e^{-\\lambda x} \\mathbf{1}_{(0, \\infty)}(x)。现对 X 进行线性正向拉伸与平移变换，令 Y = \\alpha X + \\beta（其中 \\alpha > 0，\\beta 为实常数）。试求 Y 的概率密度函数 f_Y(y)，下列结论正确的是：",
+      "options": [
+        {
+          "id": "opt-A",
+          "text": "当 y >= \\beta 时，f_Y(y) = \\frac{\\lambda}{\\alpha} e^{-\\frac{\\lambda}{\\alpha}(y-\\beta)}；当 y < \\beta 时，f_Y(y) = 0",
+          "feedback": "正确！反函数为 x = h(y) = (y - \\beta) / \\alpha，导数 h'(y) = 1/\\alpha。当 x > 0 时对应 y - \\beta > 0 即 y > \\beta。代入单调公式 f_Y(y) = f_X((y-\\beta)/\\alpha) * (1/\\alpha) = (\\lambda/\\alpha) e^{-(\\lambda/\\alpha)(y-\\beta)} (y >= \\beta)。完全吻合教材参考答案（印刷页 275）。"
+        },
+        {
+          "id": "opt-B",
+          "text": "对所有实数 y，f_Y(y) = \\lambda e^{-\\lambda (y-\\beta)}，定义域无需改变",
+          "feedback": "错误！遗漏了平移变换对随机变量定义域下界的改变（X > 0 导致 Y > \\beta），且遗漏了雅可比导数缩放因子 1/\\alpha。"
+        },
+        {
+          "id": "opt-C",
+          "text": "f_Y(y) = \\alpha \\lambda e^{-\\alpha \\lambda (y-\\beta)} \\mathbf{1}_{(\\beta, \\infty)}(y)",
+          "feedback": "错误！反函数的导数为 dx/dy = 1/\\alpha，缩放因子在分母上，而不是乘以 \\alpha。"
+        },
+        {
+          "id": "opt-D",
+          "text": "因为指数分布只在正半轴有定义，当 \\beta < 0 时该线性变换在数学上不合法",
+          "feedback": "错误！随机变量的线性变换 Y = \\alpha X + \\beta 对任意实数 \\beta 均良定，平移后 Y 的取值下界即为 \\beta。"
+        }
+      ],
+      "correctOptionId": "opt-A",
+      "isTransfer": false,
+      "answer": "由于 \\alpha > 0，函数 g(x) = \\alpha x + \\beta 严格单调递增。反函数为 x = h(y) = (y - \\beta)/\\alpha，导数 h'(y) = 1/\\alpha。由原变量 X 的取值范围 x > 0，得到 Y 的取值范围 y > \\beta。应用公式法：f_Y(y) = f_X(h(y)) |h'(y)| = \\frac{\\lambda}{\\alpha} e^{-\\frac{\\lambda}{\\alpha}(y-\\beta)} (y > \\beta)，当 y <= \\beta 时 f_Y(y) = 0。",
+      "title": "线性变换后的密度",
+      "source": {
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          83
+        ],
+        "pdfPages": [
+          93
+        ],
+        "itemId": "练习2.5题4"
+      }
+    },
+    {
+      "id": "pr-2-5-transfer-square-branch",
+      "prompt": "【迁移检验题：平方非单调变换与卡方分布引申】设随机变量 X 服从区间 [-1, 1] 上的连续均匀分布 U(-1, 1)，密度函数为 f_X(x) = \\frac{1}{2} \\mathbf{1}_{[-1, 1]}(x)。现令 Y = X^2，试分析 Y 的概率密度函数 f_Y(y)，并迁移对比当 X \\sim  N(0, 1) 时平方变换的异同：",
+      "options": [
+        {
+          "id": "opt-A",
+          "text": "均匀平方变换的支撑为 [0,1]；由双分支展开法 f_Y(y) = \\frac{1}{2\\sqrt{y}} [f_X(\\sqrt{y}) + f_X(-\\sqrt{y})] = \\frac{1}{2\\sqrt{y}} [\\frac{1}{2} + \\frac{1}{2}] = \\frac{1}{2\\sqrt{y}} (0 < y < 1)；若 X \\sim  N(0, 1)，代入相同方法即可推得卡方分布 \\chi^2(1)",
+          "feedback": "正确！对于 X \\sim  U(-1, 1)，x \\in [-1, 1] 使得 \\pm \\sqrt{y} 均落在定义域内，密度为 1/2，代入平方公式得 f_Y(y) = \\frac{1}{2\\sqrt{y}} (0 < y < 1)。当 X \\sim  N(0, 1) 时，f_X(x) = \\frac{1}{\\sqrt{2\\pi}} e^{-x^2/2}，代入得 f_Y(y) = \\frac{1}{\\sqrt{2\\pi y}} e^{-y/2}，恰为自由度为 1 的卡方分布密度。"
+        },
+        {
+          "id": "opt-B",
+          "text": "因为 X 的密度在 [-1, 1] 上是常数 1/2，平方后 Y 的密度也必定是在 [0, 1] 上的常数 1",
+          "feedback": "错误！平方变换是非线性的，会导致靠近 0 点处的概率微元被高度压缩集中，导致密度在 y \\to  0+ 处趋于无穷大（奇异性），绝对不是均匀分布。"
+        },
+        {
+          "id": "opt-C",
+          "text": "直接对反函数 x = \\sqrt{y} 求导得 dx/dy = \\frac{1}{2\\sqrt{y}}，因此密度仅有右分支 \\frac{1}{4\\sqrt{y}}",
+          "feedback": "错误！遗漏了负半轴分支 x = -\\sqrt{y} 的贡献，由于 X^2 <= y 对应 [-\\sqrt{y}, \\sqrt{y}]，必须两侧分支相加。"
+        },
+        {
+          "id": "opt-D",
+          "text": "由于密度在 y \\to  0+ 处无穷发散（\\lim_{y\\to 0^+} f_Y(y) = +\\infty），该函数不满足连续随机变量密度的性质",
+          "feedback": "错误！连续型随机变量的概率密度允许在个别点趋于无穷大，只要广义积分 \\int_0^1 \\frac{1}{2\\sqrt{y}} dy = [\\sqrt{y}]_0^1 = 1 完备收敛即可。"
+        }
+      ],
+      "correctOptionId": "opt-A",
+      "isTransfer": true,
+      "answer": "Y = X^2 在全局非单调。当 y \\in (0, 1) 时，F_Y(y) = P(X^2 <= y) = P(-\\sqrt{y} <= X <= \\sqrt{y}) = F_X(\\sqrt{y}) - F_X(-\\sqrt{y})。两端对 y 求导：f_Y(y) = \\frac{1}{2\\sqrt{y}} [f_X(\\sqrt{y}) + f_X(-\\sqrt{y})] = \\frac{1}{2\\sqrt{y}} [1/2 + 1/2] = \\frac{1}{2\\sqrt{y}} (0 < y < 1)。若 X \\sim  N(0, 1)，代入同样推导即产生 f_Y(y) = \\frac{1}{\\sqrt{2\\pi}} y^{-1/2} e^{-y/2}，即自由度为 1 的卡方分布 \\chi^2(1)。",
+      "title": "平方变换的两条分支",
+      "source": {
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          83
+        ],
+        "pdfPages": [
+          93
+        ],
+        "itemId": "练习2.5题3与平方变换拓展"
+      }
+    },
+    {
+      "id": "pr-2-5-lognormal-stock-return",
+      "title": "对数正态资产价格与连续复合收益率",
+      "prompt": "已知某股票一年以后的价格 X 服从参数为 (\\mu, \\sigma^2) 的对数正态分布，当前价格为 P_0 = 10 元，且已知期望价格 E(X) = 15 元，方差 \\operatorname{Var}(X) = 4 元²。根据连续复合收益率定义 r = \\ln(X / P_0) = \\ln X - \\ln 10，试问连续复合年收益率 r 服从的正态分布参数为（教材印刷页 83 练习 2.5 题 8）：",
+      "options": [
+        {
+          "id": "opt-A",
+          "text": "r \\sim N\\left(\\ln 1.5 - \\frac{1}{2}\\ln\\frac{229}{225}, \\; \\ln\\frac{229}{225}\\right)",
+          "feedback": "正确！由对数正态分布期望与方差公式：E(X) = e^{\\mu + \\sigma^2/2} = 15，Var(X) = [E(X)]^2 (e^{\\sigma^2} - 1) = 225 (e^{\\sigma^2} - 1) = 4。解得 e^{\\sigma^2} = 229/225，故 \\sigma^2 = \\ln(229/225)。进一步 \\mu = \\ln 15 - \\frac{1}{2}\\sigma^2 = \\ln 15 - \\frac{1}{2}\\ln(229/225)。因为连续复合年收益率 r = \\ln X - \\ln 10 = Y - \\ln 10，其均值为 E(r) = \\mu - \\ln 10 = \\ln(15/10) - \\frac{1}{2}\\ln(229/225) = \\ln 1.5 - \\frac{1}{2}\\ln(229/225)，方差为 Var(r) = \\sigma^2 = \\ln(229/225)。完全吻合教材参考答案（印刷页 275 / PDF 页 285）。"
+        },
+        {
+          "id": "opt-B",
+          "text": "r \\sim N\\left(\\ln 1.5, \\; \\frac{4}{225}\\right)",
+          "feedback": "错误。e^{σ²}-1=4/225是精确等式；只有在小参数近似下才有σ²≈4/225。本题要求精确参数，还必须保留均值修正项−σ²/2。"
+        },
+        {
+          "id": "opt-C",
+          "text": "r \\sim N(\\ln 15 - \\ln 10, \\; 4)",
+          "feedback": "错误！误将 X 自身的方差 4 当作 \\ln X 的方差 \\sigma^2，混淆了 X 与 \\ln X 的数字特征。"
+        },
+        {
+          "id": "opt-D",
+          "text": "r \\sim N\\left(\\ln 1.5 + \\frac{1}{2}\\ln\\frac{229}{225}, \\; \\ln\\frac{229}{225}\\right)",
+          "feedback": "错误！均值公式中 \\mu = \\ln(EX) - \\frac{1}{2}\\sigma^2 符号为负号，误写成了正号。"
+        }
+      ],
+      "correctOptionId": "opt-A",
+      "isTransfer": true,
+      "answer": "正确答案为 A。根据对数正态模型，E(X) = e^{\\mu + \\sigma^2/2} = 15，Var(X) = [E(X)]^2(e^{\\sigma^2} - 1) = 4。导出 e^{\\sigma^2} = 229/225 \\implies \\sigma^2 = \\ln(229/225)。从而 \\mu = \\ln 15 - \\frac{1}{2}\\ln(229/225)。年收益率 r = \\ln X - \\ln 10 = Y - \\ln 10 服从正态分布，E(r) = \\mu - \\ln 10 = \\ln 1.5 - \\frac{1}{2}\\ln(229/225)，Var(r) = \\sigma^2 = \\ln(229/225)。",
+      "source": {
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          83
+        ],
+        "pdfPages": [
+          93
+        ],
+        "itemId": "练习2.5题8（选择题改编）"
+      }
+    }
+  ],
+  "workedSolutions": [
+    {
+      "id": "sol-2-5-circle-area-perimeter",
+      "source": {
+        "kind": "textbook-exercise",
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          82,
+          83
+        ],
+        "pdfPages": [
+          92,
+          93
+        ],
+        "itemId": "练习2.5 题1"
+      },
+      "prompt": "在某精密工业加工过程中测量加工圆形垫片的半径 R，其概率分布律为：R 取值 10, 11, 12, 13 的概率分别为 0.1, 0.4, 0.3, 0.2。试求：(1) 圆的周长 Y = 2\\pi R 的概率分布律；(2) 圆的面积 S = \\pi R^2 的概率分布律；(3) 分别求周长与面积的数学期望 E(Y) 与 E(S)，并验证是否有 E(S) = \\pi [E(R)]^2。",
+      "variables": [
+        {
+          "tex": "R",
+          "meaning": "圆形垫片的测量半径（离散随机变量）"
+        },
+        {
+          "tex": "Y",
+          "meaning": "圆的周长，线性函数 Y = 2\\pi R"
+        },
+        {
+          "tex": "S",
+          "meaning": "圆的面积，二次非线性函数 S = \\pi R^2"
+        }
+      ],
+      "goal": "熟练掌握离散型随机变量函数分布律的求法，深刻理解线性变换期望的保序性与非线性变换期望不等式 E[g(R)] != g(E[R])。",
+      "steps": [
+        {
+          "title": "第一步：求周长 Y = 2\\pi R 的概率分布律",
+          "content": "函数 g(r) = 2\\pi r 为严格单调递增映射，每个 r 对应唯一的 y 值：\nr=10 \\implies y=20\\pi, \\quad P(Y = 20\\pi) = 0.1；\nr=11 \\implies y=22\\pi, \\quad P(Y = 22\\pi) = 0.4；\nr=12 \\implies y=24\\pi, \\quad P(Y = 24\\pi) = 0.3；\nr=13 \\implies y=26\\pi, \\quad P(Y = 26\\pi) = 0.2。\n无重复值需要合并，概率和为 0.1+0.4+0.3+0.2 = 1.0。"
+        },
+        {
+          "title": "第二步：求面积 S = \\pi R^2 的概率分布律",
+          "content": "函数 h(r) = \\pi r^2 在 r > 0 时严格单调递增，对应唯一的 s 值：\nr=10 \\implies s=100\\pi, \\quad P(S = 100\\pi) = 0.1；\nr=11 \\implies s=121\\pi, \\quad P(S = 121\\pi) = 0.4；\nr=12 \\implies s=144\\pi, \\quad P(S = 144\\pi) = 0.3；\nr=13 \\implies s=169\\pi, \\quad P(S = 169\\pi) = 0.2。\n概率分布律完备归一。"
+        },
+        {
+          "title": "第三步：计算数字特征并检验期望不等式",
+          "content": "计算半径期望：E(R) = 10\\times 0.1 + 11\\times 0.4 + 12\\times 0.3 + 13\\times 0.2 = 1.0 + 4.4 + 3.6 + 2.6 = 11.6。\n周长期望：E(Y) = 2\\pi E(R) = 23.2\\pi。\n计算 R^2 期望：E(R^2) = 100\\times 0.1 + 121\\times 0.4 + 144\\times 0.3 + 169\\times 0.2 = 10 + 48.4 + 43.2 + 33.8 = 135.4。\n面积期望：E(S) = \\pi E(R^2) = 135.4\\pi。\n对比：\\pi [E(R)]^2 = \\pi (11.6)^2 = 134.56\\pi。\n由于方差 Var(R) = E(R^2) - [E(R)]^2 = 135.4 - 134.56 = 0.84 > 0，故 E(S) = 135.4\\pi > \\pi [E(R)]^2 = 134.56\\pi，两者严格不相等！"
+        }
+      ],
+      "answer": "(1) 周长 Y 的分布律：取值 20\\pi, 22\\pi, 24\\pi, 26\\pi，对应概率分别为 0.1, 0.4, 0.3, 0.2；\n(2) 面积 S 的分布律：取值 100\\pi, 121\\pi, 144\\pi, 169\\pi，对应概率分别为 0.1, 0.4, 0.3, 0.2；\n(3) E(Y) = 23.2\\pi，E(S) = 135.4\\pi。由于 Var(R) > 0，E(S) = \\pi E(R^2) = \\pi ([E(R)]^2 + Var(R)) > \\pi [E(R)]^2，故 E(S) != \\pi [E(R)]^2。",
+      "check": "核对教材参考答案（印刷页 275 / PDF 页 285）：第 1 题答案给出 Y 取值 20\\pi, 22\\pi, 24\\pi, 26\\pi 与 S 取值 100\\pi, 121\\pi, 144\\pi, 169\\pi，概率完全一致！",
+      "commonMistakes": "初学者常误认为面积的期望等于平均半径算出圆的面积，即错误写出 E(S) = \\pi [E(R)]^2 = 134.56\\pi，忽略了方差带来的正向方差溢价 \\pi Var(R) = 0.84\\pi。"
+    },
+    {
+      "id": "sol-2-5-lognormal-derivation-and-moments",
+      "source": {
+        "kind": "textbook-example",
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          81,
+          82
+        ],
+        "pdfPages": [
+          91,
+          92
+        ],
+        "itemId": "例2.30与例2.31"
+      },
+      "prompt": "设随机变量 Y \\sim N(\\mu, \\sigma^2)（\\mu \\in \\mathbb{R}, \\sigma > 0），令 X = e^Y。试求：(1) X 的累积分布函数 F_X(x) 与概率密度函数 f_X(x)，并说明为什么密度中会出现 1/x 因子；(2) 通过正态积分配方法，完整推导 X 的任意实数 k 阶矩 E(X^k)；(3) 给出 X 的数学期望 E(X) 与方差 \\operatorname{Var}(X)，并用琴生不等式严格解释为什么 E(e^Y) > e^{E(Y)}。",
+      "variables": [
+        {
+          "tex": "Y",
+          "meaning": "服从正态分布 N(\\mu, \\sigma^2) 的母体变量"
+        },
+        {
+          "tex": "X",
+          "meaning": "对数正态随机变量 X = e^Y > 0"
+        },
+        {
+          "tex": "k",
+          "meaning": "矩的阶数，k \\in \\mathbb{R}"
+        }
+      ],
+      "goal": "熟练掌握指数单调变换求密度的全过程，掌握通过配方求解正态指数矩的核心积分方法，透彻辨析正态参数与对数正态自身数字特征的区别与琴生不等式凸性溢价。",
+      "steps": [
+        {
+          "title": "第一步：推导分布函数与概率密度函数（例2.30）",
+          "content": "当 x \\le 0 时，由于 X = e^Y > 0 恒成立，事件 {X \\le x} 为不可能事件，故 F_X(x) = 0。\n当 x > 0 时，利用自然对数单调严格递增性解不等式：\nF_X(x) = P(X \\le x) = P(e^Y \\le x) = P(Y \\le \\ln x) = \\Phi\\left(\\frac{\\ln x - \\mu}{\\sigma}\\right)\n两端对 x 求导（利用复合函数求导链式法则）：\nf_X(x) = F'_X(x) = \\frac{1}{\\sqrt{2\\pi}\\sigma} \\exp\\left( -\\frac{(\\ln x - \\mu)^2}{2\\sigma^2} \\right) \\cdot \\frac{d(\\ln x)}{dx} = \\frac{1}{\\sqrt{2\\pi}\\sigma x} \\exp\\left( -\\frac{(\\ln x - \\mu)^2}{2\\sigma^2} \\right) \\quad (x > 0)\n几何直觉：反函数 y = \\ln x 的导数是 dy/dx = 1/x。当 x 变大时，e^y 的增长极快，导致 x 轴上的微元 dx 对应 y 轴上的微元 dy = dx / x 被严重压缩。为保证微元概率守恒 f_X(x) dx = f_Y(y) dy，必须乘以雅可比因子 1/x。"
+        },
+        {
+          "title": "第二步：正态积分配方推导任意 k 阶矩（例2.31）",
+          "content": "由随机变量函数的数学期望公式：\nE(X^k) = E(e^{kY}) = \\int_{-\\infty}^\\infty e^{ky} \\frac{1}{\\sqrt{2\\pi}\\sigma} e^{-\\frac{(y-\\mu)^2}{2\\sigma^2}} \\, dy = \\frac{1}{\\sqrt{2\\pi}\\sigma} \\int_{-\\infty}^\\infty \\exp\\left( ky - \\frac{(y-\\mu)^2}{2\\sigma^2} \\right) \\, dy\n对指数部分进行完全平方配方：\nky - \\frac{(y-\\mu)^2}{2\\sigma^2} = -\\frac{y^2 - 2\\mu y + \\mu^2 - 2k\\sigma^2 y}{2\\sigma^2} = -\\frac{y^2 - 2(\\mu + k\\sigma^2)y + \\mu^2}{2\\sigma^2}\n= -\\frac{[y - (\\mu + k\\sigma^2)]^2 - (\\mu + k\\sigma^2)^2 + \\mu^2}{2\\sigma^2} = -\\frac{[y - (\\mu + k\\sigma^2)]^2}{2\\sigma^2} + k\\mu + \\frac{k^2\\sigma^2}{2}\n将不含积分变量 y 的常数因子提至积分号外：\nE(X^k) = \\exp\\left( k\\mu + \\frac{k^2\\sigma^2}{2} \\right) \\cdot \\frac{1}{\\sqrt{2\\pi}\\sigma} \\int_{-\\infty}^\\infty \\exp\\left( -\\frac{[y - (\\mu + k\\sigma^2)]^2}{2\\sigma^2} \\right) \\, dy\n被积函数恰为正态分布 N(\\mu + k\\sigma^2, \\sigma^2) 的概率密度函数，在 (-\\infty, +\\infty) 上的全积分为 1。因此：\nE(X^k) = \\exp\\left( k\\mu + \\frac{k^2\\sigma^2}{2} \\right) \\quad (\\forall k \\in \\mathbb{R})\n对于任意有限实数 k（即使 k 为负数或分数），该矩均有限且解析存在！"
+        },
+        {
+          "title": "第三步：求均值、方差并对比琴生不等式",
+          "content": "取 k = 1：E(X) = \\exp(\\mu + \\sigma^2/2)；\n取 k = 2：E(X^2) = \\exp(2\\mu + 2\\sigma^2)；\n计算方差：\n\\operatorname{Var}(X) = E(X^2) - [E(X)]^2 = e^{2\\mu + 2\\sigma^2} - (e^{\\mu + \\sigma^2/2})^2 = e^{2\\mu + 2\\sigma^2} - e^{2\\mu + \\sigma^2} = e^{2\\mu + \\sigma^2}(e^{\\sigma^2} - 1)\n琴生不等式验证：因为指数函数 g(y) = e^y 满足 g''(y) = e^y > 0，是严格下凸函数。根据琴生不等式（Jensen's inequality），对于非退化随机变量 Y（\\sigma > 0）：\nE(X) = E(e^Y) > e^{E(Y)} = e^\\mu\n两者之比为 E(e^Y) / e^{E(Y)} = e^{\\sigma^2/2} > 1。这项正向凸性溢价来自于对数正态分布显著的右偏长尾特性——正向极端值被指数放大，强烈推高了整体算术平均水平。"
+        }
+      ],
+      "answer": "(1) 当x≤0时，F_X(x)=f_X(x)=0；当x>0时，F_X(x)=\\Phi((\\ln x-\\mu)/\\sigma)，f_X(x)=\\frac{1}{\\sqrt{2\\pi}\\sigma x}\\exp(-\\frac{(\\ln x-\\mu)^2}{2\\sigma^2})。1/x来自反函数导数。\n(2) E(X^k)=\\exp(k\\mu+k^2\\sigma^2/2)，对任意有限实数k成立。\n(3) E(X)=e^{\\mu+\\sigma^2/2}，Var(X)=e^{2\\mu+\\sigma^2}(e^{\\sigma^2}-1)。由于σ>0，E(e^Y)/e^{E(Y)}=e^{\\sigma^2/2}>1。",
+      "check": "教材例2.30、2.31（印刷81—82 / PDF91—92）给出密度及矩公式；完整配方和严格Jensen条件为本站展开说明。",
+      "commonMistakes": "初学者极易误认为 E(X) = e^\\mu，将指数的均值与均值的指数混为一谈；或者误将正态参数 \\mu, \\sigma^2 当作 X 自身的期望和方差。",
+      "title": "对数正态密度与矩的完整推导"
+    }
+  ],
+  "source": {
+    "kind": "textbook-section",
+    "sourceId": "long-2020-4",
+    "printedPages": [
+      78,
+      84
+    ],
+    "pdfPages": [
+      88,
+      94
+    ],
+    "itemId": "§2.5",
+    "note": "课件对应位置见课程目录。"
+  }
+}

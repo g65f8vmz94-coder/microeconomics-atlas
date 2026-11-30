@@ -1,0 +1,27 @@
+[
+  {
+    "chapter": 1,
+    "sections": [
+      "s5",
+      "s7"
+    ],
+    "delivery": "ch01-career.md"
+  },
+  {
+    "chapter": 1,
+    "sections": [
+      "s8",
+      "s9",
+      "s10",
+      "s11"
+    ],
+    "delivery": "ch01-appendix.md"
+  },
+  {
+    "chapter": 22,
+    "sections": [
+      "s7"
+    ],
+    "delivery": "ch22-international-cycles.md"
+  }
+]

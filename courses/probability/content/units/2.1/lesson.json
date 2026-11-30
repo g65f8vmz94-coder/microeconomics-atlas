@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "knowledgeId": "probability.random-variables-and-cdf",
+  "unitId": "probability.random-variables-and-cdf",
+  "sectionId": "2.1",
+  "title": "抛硬币赌博后，手里的钱如何变成“阶梯状”函数？",
+  "shortTitle": "随机变量及其分布",
+  "objective": "能将随机试验样本结果映射为随机变量数值并合并等值概率；理解累积分布函数（CDF）的定义与三大性质；能处理离散阶梯跳跃与连续概率密度的区间面积积分。",
+  "centralQuestion": "为什么赌博后手里的钱要定义为随机变量？它的累积分布函数为什么会呈现出“左闭右开”的台阶形状？",
+  "source": {
+    "kind": "textbook-example",
+    "sourceId": "long-2020-4",
+    "printedPages": [
+      40,
+      49
+    ],
+    "pdfPages": [
+      50,
+      59
+    ],
+    "itemId": "§2.1 练习2.1 题4、例2.6、例2.8",
+    "courseware": {
+      "sourceId": "guo-2-1",
+      "pdfPages": [
+        1,
+        19
+      ],
+      "secondarySourceId": "guo-2-2",
+      "secondaryPdfPages": [
+        20,
+        36
+      ]
+    }
+  },
+  "conditions": [
+    {
+      "id": "cond-fair-coin",
+      "label": "均匀硬币试验",
+      "text": "抛掷一枚质地均匀的硬币，样本空间 \\Omega = \\{H, T\\}，正面与反面出现的概率均为 1/2。"
+    },
+    {
+      "id": "cond-gambling-rule",
+      "label": "赌博结算规则",
+      "text": "甲初始 30 元、乙初始 20 元。若出正面，甲赢 10 元、乙输 10 元；若出反面，甲输 10 元、乙赢 10 元。"
+    },
+    {
+      "id": "cond-cdf-definition",
+      "label": "分布函数定义",
+      "text": "对任意实数 x \\in (-\\infty, +\\infty)，分布函数定义为 F(x) = P(X \\le x)。"
+    },
+    {
+      "id": "cond-continuous-uniform",
+      "label": "区间连续均匀投点",
+      "text": "在区间 [a, b] 上等可能投点，点落入任意子区间的概率与子区间长度成正比，概率密度 f(x) = 1/(b-a)。"
+    }
+  ],
+  "symbols": [
+    {
+      "id": "X",
+      "tex": "X",
+      "meaning": "投掷一次后甲拥有的赌本（元）",
+      "scope": "例2.1题4"
+    },
+    {
+      "id": "Y",
+      "tex": "Y",
+      "meaning": "投掷一次后乙拥有的赌本（元）",
+      "scope": "例2.1题4"
+    },
+    {
+      "id": "omega",
+      "tex": "\\Omega",
+      "meaning": "试验样本空间 \\{H, T\\}",
+      "scope": "全书"
+    },
+    {
+      "id": "F",
+      "tex": "F(x)",
+      "meaning": "随机变量 X 的累积分布函数 P(X \\le x)",
+      "scope": "§2.1"
+    },
+    {
+      "id": "f",
+      "tex": "f(x)",
+      "meaning": "连续型随机变量 X 的概率密度函数",
+      "scope": "§2.1"
+    },
+    {
+      "id": "P",
+      "tex": "P(\\cdot)",
+      "meaning": "概率测度",
+      "scope": "全书"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f-pmf-table",
+      "tex": "P(X = 20) = \\frac{1}{2},\\quad P(X = 40) = \\frac{1}{2}",
+      "symbolRefs": [
+        "X",
+        "P"
+      ],
+      "conditionRefs": [
+        "cond-fair-coin",
+        "cond-gambling-rule"
+      ],
+      "role": "calculation"
+    },
+    {
+      "id": "f-cdf-piecewise",
+      "tex": "F_X(x) = \\begin{cases} 0, & x < 20 \\\\ \\frac{1}{2}, & 20 \\le x < 40 \\\\ 1, & x \\ge 40 \\end{cases}",
+      "symbolRefs": [
+        "F",
+        "X"
+      ],
+      "conditionRefs": [
+        "cond-gambling-rule",
+        "cond-cdf-definition"
+      ],
+      "role": "definition"
+    },
+    {
+      "id": "f-jump-property",
+      "tex": "P(X = x_0) = F(x_0) - F(x_0 - 0)",
+      "symbolRefs": [
+        "P",
+        "X",
+        "F"
+      ],
+      "conditionRefs": [
+        "cond-cdf-definition"
+      ],
+      "role": "property"
+    },
+    {
+      "id": "f-density-integral",
+      "tex": "F(x) = \\int_{-\\infty}^x f(t)\\,dt,\\qquad P(a < X \\le b) = \\int_a^b f(x)\\,dx",
+      "symbolRefs": [
+        "F",
+        "f",
+        "P",
+        "X"
+      ],
+      "conditionRefs": [
+        "cond-continuous-uniform",
+        "cond-cdf-definition"
+      ],
+      "role": "definition"
+    }
+  ],
+  "model": {
+    "kind": "discrete-stepped-cdf-and-continuous-pdf",
+    "inputs": {
+      "gamblingOutcomes": [
+        {
+          "name": "反面 T",
+          "prob": 0.5,
+          "jiaX": 20,
+          "yiY": 30
+        },
+        {
+          "name": "正面 H",
+          "prob": 0.5,
+          "jiaX": 40,
+          "yiY": 10
+        }
+      ],
+      "uniformA": 0,
+      "uniformB": 1
+    },
+    "fixed": [
+      "硬币正反等概率 0.5",
+      "分布函数全实轴有界 [0, 1]"
+    ],
+    "invariants": [
+      "分布函数在跃度点处右连续",
+      "连续型单点积分概率为 0"
+    ]
+  },
+  "states": [
+    {
+      "id": "state-sample-space",
+      "focus": "omega-points",
+      "desc": "观察硬币正面 H 与反面 T"
+    },
+    {
+      "id": "state-pmf-table",
+      "focus": "values-and-probs",
+      "desc": "甲取值 20 与 40 各占 0.5"
+    },
+    {
+      "id": "state-stepped-cdf",
+      "focus": "stepped-function",
+      "desc": "分段阶梯曲线在 20 与 40 处跳跃"
+    },
+    {
+      "id": "state-continuous-curve",
+      "focus": "smooth-integral",
+      "desc": "连续积分面积平滑上升至 1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "step-rv-mapping",
+      "label": "抽象为数量映射",
+      "question": "我们关心的不是硬币的物理朝向，而是甲手里的最终钱数，如何数学化？",
+      "conditionRefs": [
+        "cond-fair-coin",
+        "cond-gambling-rule"
+      ],
+      "fromState": "state-sample-space",
+      "toState": "state-pmf-table",
+      "persistentObject": "样本空间到实数的映射关系",
+      "explanation": "定义实值函数 X(\\omega)：若 \\omega = H 则 X = 40，若 \\omega = T 则 X = 20。概率直接由原样本点赋予，得到离散分布列。",
+      "formulaId": "f-pmf-table",
+      "why": "根据定义2.1，随机变量就是样本空间上的实值函数，使得我们可以进行代数运算和区间分析。",
+      "result": "确定了 X 的取值为 20 和 40，概率各为 1/2。"
+    },
+    {
+      "id": "step-cdf-scan",
+      "label": "扫描累积分布",
+      "question": "沿数轴向右移动门槛 x，累积概率 P(X <= x) 怎样分段变化？",
+      "conditionRefs": [
+        "cond-fair-coin",
+        "cond-gambling-rule",
+        "cond-cdf-definition"
+      ],
+      "fromState": "state-pmf-table",
+      "toState": "state-stepped-cdf",
+      "persistentObject": "数轴门槛 x 与累积概率 F_X(x)",
+      "explanation": "x < 20 时没有可能结果落入，值为 0；20 <= x < 40 时反面结果落入，值为 1/2；x >= 40 时两个结果均落入，值为 1。",
+      "formulaId": "f-cdf-piecewise",
+      "why": "依据事件包含关系，门槛 x 越往右，事件 \\{X \\le x\\} 包含的样本点越多，函数单调不减。",
+      "result": "形成了分三段的单调不减阶梯曲线。"
+    },
+    {
+      "id": "step-right-continuity",
+      "label": "辨析右连续性",
+      "question": "在跳跃点 x = 20 处，F_X(20) 属于下层台阶 0 还是上层台阶 1/2？",
+      "conditionRefs": [
+        "cond-cdf-definition"
+      ],
+      "fromState": "state-stepped-cdf",
+      "toState": "state-stepped-cdf",
+      "persistentObject": "跳跃点 x = 20 处的单侧极限",
+      "explanation": "因为定义是 P(X <= x) 带有等号，当 x=20 时点 20 已被包含，故 F_X(20) = 1/2。从右侧趋近该点极限等于函数值，即右连续。",
+      "formulaId": "f-jump-property",
+      "why": "CDF 约定包含闭端点，单点概率 P(X = x_0) 恰好等于右极限（函数值）与左极限之差。",
+      "result": "阶梯必须左闭右开，跳跃点为实心点，下方为空心圈。"
+    },
+    {
+      "id": "step-continuous-density-area",
+      "label": "连续面积与单点概率",
+      "question": "当取值充满连续区间时，为什么必须用密度积分而非单点求和？",
+      "conditionRefs": [
+        "cond-continuous-uniform",
+        "cond-cdf-definition"
+      ],
+      "fromState": "state-stepped-cdf",
+      "toState": "state-continuous-curve",
+      "persistentObject": "曲线下方的积分阴影面积",
+      "explanation": "连续变量不可数，单点积分 \\int_c^c f(x)dx = 0，单点概率恒为 0。概率由区间的曲边梯形面积决定，面积可由积分计算。",
+      "formulaId": "f-density-integral",
+      "why": "连续概率测度的不可数可加性要求用积分替代离散级数求和，单点概率为 0 不代表该点不可能发生。",
+      "result": "建立了离散阶梯跳跃与连续曲面积分的统一概率度量观。"
+    }
+  ],
+  "formal": {
+    "kind": "definitions-and-theorems",
+    "conditionRefs": [
+      "cond-cdf-definition"
+    ],
+    "statement": "随机变量 X 是定义在 (\\Omega, \\mathscr{F}, P) 上的实值可测函数；其分布函数 F(x) = P(X \\le x) 满足单调不减、有界性与右连续性；连续型变量满足 F(x) = \\int_{-\\infty}^x f(t)dt，其密度函数满足非负性与归一性。",
+    "reasoning": [
+      "区间概率公式 P(a < X \\le b) = F(b) - F(a) 来源于事件分解 \\{X \\le b\\} = \\{X \\le a\\} \\cup \\{a < X \\le b\\}。",
+      "单点跃度公式 P(X = x_0) = F(x_0) - F(x_0 - 0) 表明离散分布函数的跳跃高度即为单点概率质量。"
+    ]
+  },
+  "visualRequirements": {
+    "studentStuckPoint": "离散 CDF 台阶的跳跃点空心圈与实心点位置混淆；误以为连续型密度函数高度 f(x) 不能大于 1。",
+    "recommendedForm": "离散阶梯 CDF 交互图联动连续 PDF 阴影积分面积图",
+    "dataAndLogic": "离散部分绘制 x in [0, 60] 上在 20 和 40 处跳跃的阶梯函数，标出 (20, 0.5) 和 (40, 1.0) 处的闭合实心点；连续部分展示均匀或双边指数密度曲线与滑动区间面积。",
+    "stepFocus": "第1步展示离散映射点；第2步展示从左往右累积的台阶；第3步放大展示 x=20 处实心点与空心圈；第4步平滑转变为连续阴影面积。",
+    "invariants": "总概率归一化值 1.0，数轴刻度比例保持不变。",
+    "textOrProofOnly": "连续型单点概率为 0 却并非不可能事件的本质，以及任意博雷尔集原像的可测性说明必须保留在正文文本中。"
+  },
+  "practice": [
+    {
+      "id": "pr-2-1-discrete-cdf-points",
+      "title": "离散分布函数跳跃点与区间概率求法",
+      "source": {
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          49
+        ],
+        "pdfPages": [
+          59
+        ],
+        "itemId": "练习2.1题6、8改编"
+      },
+      "prompt": "已知随机变量 X 的分布函数为：F(x) 在 x < -5 时为 0；在 -5 <= x < -2 时为 1/5；在 -2 <= x < 0 时为 3/10；在 0 <= x < 2 时为 1/2；在 x >= 2 时为 1。求 P(|X| < 3) 与 P(X = 0)。",
+      "conditions": [
+        "F(x) 是右连续单调不减的离散分布函数，跳跃点为 -5, -2, 0, 2。"
+      ],
+      "symbols": [
+        {
+          "id": "F",
+          "tex": "F(x)",
+          "meaning": "X 的累积分布函数"
+        },
+        {
+          "id": "X",
+          "tex": "X",
+          "meaning": "离散型随机变量"
+        }
+      ],
+      "goal": "利用 F(x) 的左极限与右极限计算对称区间概率和单点概率。",
+      "hint": "P(|X| < 3) = P(-3 < X < 3) = F(3-0) - F(-3)；单点概率等于该点跃度 F(0) - F(0-0)。",
+      "options": [
+        {
+          "id": "opt-correct",
+          "tex": "P(|X| < 3) = \\frac{4}{5},\\quad P(X = 0) = \\frac{1}{5}",
+          "feedback": "正确。F(3-0)=1，F(-3)=1/5，相减得 4/5；在 0 处跳跃高度为 1/2 - 3/10 = 1/5。"
+        },
+        {
+          "id": "opt-no-left-limit",
+          "tex": "P(|X| < 3) = \\frac{7}{10},\\quad P(X = 0) = \\frac{1}{2}",
+          "feedback": "错误。把 P(X=0) 误写成了 F(0) 的总高度 1/2，忘记减去左侧台阶 3/10。"
+        },
+        {
+          "id": "opt-wrong-jump",
+          "tex": "P(|X| < 3) = \\frac{4}{5},\\quad P(X = 0) = \\frac{3}{10}",
+          "feedback": "错误。把左极限 3/10 误当成了单点概率，单点概率应是右侧高度减左侧高度。"
+        },
+        {
+          "id": "opt-all-one",
+          "tex": "P(|X| < 3) = 1,\\quad P(X = 0) = \\frac{1}{5}",
+          "feedback": "错误。误以为 |X|<3 包含了所有可能，实际上在 x=-5 处还有 1/5 的概率落在该区间之外。"
+        }
+      ],
+      "correctOptionId": "opt-correct",
+      "answer": "P(|X| < 3) = F(3-0) - F(-3) = 1 - 1/5 = 4/5；P(X = 0) = F(0) - F(0-0) = 1/2 - 3/10 = 1/5。",
+      "check": "全部跳跃点概率之和：1/5 + 1/10 + 1/5 + 1/2 = 1，与教材印刷页273参考答案一致。"
+    },
+    {
+      "id": "pr-2-1-transfer-density-norm",
+      "title": "连续型概率密度归一化与对称区间积分",
+      "isTransfer": true,
+      "transferNote": "从有限离散跳跃求和迁移到无限全实数域上的反常积分归一化，并结合绝对值分段积分求区间概率。",
+      "source": {
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          50
+        ],
+        "pdfPages": [
+          60
+        ],
+        "itemId": "练习2.1题12(1)改编：区间改为(-1,2]"
+      },
+      "prompt": "设连续型随机变量 X 的概率密度函数为 f(x) = a e^{-|x|} (-\\infty < x < +\\infty)，求待定常数 a，并计算 P(-1 < X <= 2)。",
+      "conditions": [
+        "f(x) 在 (-\\infty, +\\infty) 上非负且积分归一为 1。"
+      ],
+      "symbols": [
+        {
+          "id": "a",
+          "tex": "a",
+          "meaning": "待定常数"
+        },
+        {
+          "id": "f",
+          "tex": "f(x)",
+          "meaning": "双边指数概率密度函数"
+        }
+      ],
+      "goal": "由全域积分求 a，并分段计算定积分求区间概率。",
+      "hint": "被积函数为偶函数，全域积分为 2a \\int_0^{+\\infty} e^{-x} dx；计算区间积分时以 0 为界拆成两段。",
+      "options": [
+        {
+          "id": "opt-correct",
+          "tex": "a = \\frac{1}{2},\\quad P(-1 < X \\le 2) = 1 - \\frac{1}{2}(e^{-1} + e^{-2})",
+          "feedback": "正确。偶函数全域积分 2a = 1 得 a = 1/2；拆分为 [-1, 0] 与 [0, 2] 积分相加即得 1 - (e^{-1}+e^{-2})/2。"
+        },
+        {
+          "id": "opt-one-sided",
+          "tex": "a = 1,\\quad P(-1 < X \\le 2) = 1 - (e^{-1} + e^{-2})",
+          "feedback": "错误。归一化时只积了正半轴，漏算了负半轴的对称面积，导致 a 扩大为 1。"
+        },
+        {
+          "id": "opt-wrong-integral",
+          "tex": "a = \\frac{1}{2},\\quad P(-1 < X \\le 2) = \\frac{1}{2}(e^{-1} - e^{-2})",
+          "feedback": "错误。定积分端点符号计算错误，未正确处理原点两侧不同的原函数。"
+        },
+        {
+          "id": "opt-double-a",
+          "tex": "a = 2,\\quad P(-1 < X \\le 2) = 1 - 2(e^{-1} + e^{-2})",
+          "feedback": "错误。归一化公式写反，误将 a = 1/2 算成 a = 2。"
+        }
+      ],
+      "correctOptionId": "opt-correct",
+      "answer": "由 \\int_{-\\infty}^{+\\infty} a e^{-|x|}dx = 2a \\int_0^{+\\infty} e^{-x}dx = 2a = 1 得 a = 1/2。P(-1 < X <= 2) = (1/2) \\int_{-1}^0 e^x dx + (1/2) \\int_0^2 e^{-x} dx = (1/2)(1 - e^{-1}) + (1/2)(1 - e^{-2}) = 1 - (e^{-1} + e^{-2})/2。",
+      "check": "归一化后全轴积分为1。本题将教材区间上端点改为2，区间概率应按本题积分计算，不能直接照抄教材原题答案。"
+    }
+  ],
+  "workedSolutions": [
+    {
+      "id": "sol-2-1-gambling-cdf",
+      "source": {
+        "kind": "textbook-exercise",
+        "sourceId": "long-2020-4",
+        "printedPages": [
+          49
+        ],
+        "pdfPages": [
+          59
+        ],
+        "itemId": "练习2.1 题4"
+      },
+      "prompt": "甲、乙两人分别拥有赌本 30 元和 20 元，投掷均匀硬币赌博：出正面甲赢 10 元乙输 10 元；出反面甲输 10 元乙赢 10 元。分别用随机变量 X, Y 表示投掷一次后甲、乙两人的赌本，求其概率分布与分布函数，并画出两人的分布函数图形。",
+      "variables": [
+        {
+          "tex": "X",
+          "meaning": "甲在投掷一次后的最终赌本"
+        },
+        {
+          "tex": "Y",
+          "meaning": "乙在投掷一次后的最终赌本"
+        }
+      ],
+      "goal": "建立样本点到实际金额的映射，写出分布律与全实轴分段分布函数。",
+      "steps": [
+        {
+          "step": 1,
+          "action": "确定取值与概率：X(H)=40, X(T)=20，Y(H)=10, Y(T)=30，概率均为 1/2",
+          "basis": "硬币质地均匀，正面与反面等可能出现。"
+        },
+        {
+          "step": 2,
+          "action": "扫描 X 的分段累积概率：x < 20 时为 0；20 <= x < 40 时为 1/2；x >= 40 时为 1",
+          "basis": "分布函数定义 F_X(x) = P(X <= x)。"
+        },
+        {
+          "step": 3,
+          "action": "同理写出 Y 的分布函数：y < 10 时为 0；10 <= y < 30 时为 1/2；y >= 30 时为 1",
+          "basis": "分布函数定义 F_Y(y) = P(Y <= y)。"
+        }
+      ],
+      "answer": "X 的概率分布为 P(X=20)=1/2, P(X=40)=1/2；F_X(x) 在 x < 20 时为 0，在 20 <= x < 40 时为 1/2，在 x >= 40 时为 1。Y 的概率分布为 P(Y=10)=1/2, P(Y=30)=1/2；F_Y(y) 在 y < 10 时为 0，在 10 <= y < 30 时为 1/2，在 y >= 30 时为 1。",
+      "check": "两者在跃度点均严格满足右连续，与教材参考答案印刷页 273 题 4 完全一致。",
+      "commonMistakes": [
+        "把净输赢金额（+10, -10）当成最终赌本，漏掉了初始赌资 30 元与 20 元的基准。"
+      ]
+    }
+  ],
+  "reviewStatus": {
+    "source": "verified against long-2020-4 p.40-49 (PDF 50-59) and p.273 (PDF 283)",
+    "calculation": "verified",
+    "rendering": "not-implemented",
+    "browser": "not-tested",
+    "learningEffect": "not-tested"
+  }
+}
