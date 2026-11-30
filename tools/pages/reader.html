@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>资料阅览 · 课程书房</title>
+  <link rel="icon" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./assets/library.css">
+  <link rel="stylesheet" href="./assets/pages.css">
+  <script type="module" src="./assets/pages-reader.mjs"></script>
+</head>
+<body class="pages-reader">
+  <header class="reader-bar">
+    <nav aria-label="资料阅览导航">
+      <a id="back" href="./materials.html">返回资料库</a>
+      <span class="reader-options">
+        <a id="original" hidden>下载原件</a>
+        <a id="standalone" target="_blank" rel="noopener noreferrer" hidden>独立打开<span aria-hidden="true"> ↗</span></a>
+      </span>
+    </nav>
+  </header>
+  <main class="reader-body">
+    <h1 id="title" class="visually-hidden">资料阅览</h1>
+    <p id="reader-status" role="status">正在打开资料…</p>
+    <iframe title="资料正文与翻页控件" id="reader-frame" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+    <noscript>请启用 JavaScript 打开所选资料，也可以<a href="@@LIBRARY@@/materials.html">在资料服务选取原件</a>。</noscript>
+  </main>
+</body>
+</html>

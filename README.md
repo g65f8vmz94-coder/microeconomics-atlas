@@ -2,7 +2,7 @@
 
 六门课的在线学习入口、课程源码和配套资料。
 
-[打开课程书房](https://course-library-mingze.synb636.chatgpt.site/) · [下载整套源码 ZIP](https://github.com/g65f8vmz94-coder/microeconomics-atlas/archive/refs/heads/course-library.zip) · [课程书房源码](courses/course-library) · [讲稿与审核](https://course-library-mingze.synb636.chatgpt.site/course-status.html)
+[打开课程书房 · GitHub Pages](https://g65f8vmz94-coder.github.io/microeconomics-atlas/) · [课程书房原站](https://course-library-mingze.synb636.chatgpt.site/) · [下载整套源码 ZIP](https://github.com/g65f8vmz94-coder/microeconomics-atlas/archive/refs/heads/course-library.zip) · [课程书房源码](courses/course-library) · [讲稿与审核](https://course-library-mingze.synb636.chatgpt.site/course-status.html)
 
 ## 课程
 
@@ -22,3 +22,14 @@
 [按科目阅读或下载](MATERIALS.md) · [GitHub 资料发布页](https://github.com/g65f8vmz94-coder/microeconomics-atlas/releases/tag/course-library-2026-11-30) · [课程书房在线资料库](https://course-library-mingze.synb636.chatgpt.site/materials.html) · [文件大小与 SHA-256 清单](materials.json)
 
 [资料库原始目录](catalog.json)保留了原题与详解的配对、讲解入口、阅读副本和题图关系，可与资料原件一并还原。
+
+## GitHub Pages 构建
+
+在本分支的仓库根目录运行以下命令，可以在空目录中生成并检查同一份可发布网站。使用 Python 3.9 或更高版本。
+
+```sh
+python3 tools/build-pages.py --output _site
+python3 tools/check-pages.py _site
+```
+
+网站从 `gh-pages` 分支根目录发布。六科主入口沿用原学习网址；资料目录、返回导航和三个备用课程可以直接在 Pages 使用。
